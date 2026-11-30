@@ -1,0 +1,2 @@
+PASS: language switching, English catalogue, blocked power, legal power, grouped creature collection and progression preview, French history
+PASS: FR host / EN guest share game state and independently translated event streams (mock transport)

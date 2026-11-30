@@ -1,6 +1,6 @@
-# TEMELENS — Web prototype v1.2.1 (resolution update)
+# TEMELENS — Web prototype v1.2.2 (resolution update)
 
-A static French-language browser implementation of the TEMELENS collection game. The game rules and catalogue are a JavaScript port of the recovered Python v1.1 engine and catalogue, with the latest v1.2 changes. This is a prototype for playtesting with trusted friends, not an anti-cheat or production matchmaking service.
+A static bilingual French/English browser implementation of the TEMELENS collection game. The game rules and catalogue are a JavaScript port of the recovered Python v1.1 engine and catalogue, with the latest v1.2 changes. This is a prototype for playtesting with trusted friends, not an anti-cheat or production matchmaking service.
 
 ## Play immediately
 
@@ -56,9 +56,9 @@ The lobby exposes all parameters listed above plus custom progression, explicit 
 
 Select one or more cards in your hand. The engine provides legal operations for the selection. Select distinct monsters of the same element to collect them in a single movement. Select a power to see its legal targets and available enhanced effects. Select a card to set a trap (when bluffing is enabled) or recycle. Select a monster of the proper element to reactivate a neutralized monster. Use the duel button when a compatible opponent shares your tile, and the trade button to propose a consensual exchange. The discard catalogue is public; opponents' hands and trap types are hidden. The complete card catalogue and quick rules are available from the top bar.
 
-The interface and card text are in French, following the original catalogue. Each element has an original SVG icon and color; power cards with no element use the neutral icon. There are no separate monster illustrations in this initial prototype. Trade and trap promises can be negotiated verbally alongside the game; the app implements card transfer consent, not a binding future promise or voice/text chat.
+The interface, cards, rules, decisions and resolution history are available in French and English. Choose FR or EN in the header at any time. Language is local to each browser; mixed-language rooms share the same gameplay IDs. Creature names remain unchanged. Each element has an original SVG icon and color; power cards with no element use the neutral icon. There are no separate monster illustrations in this initial prototype. Trade and trap promises can be negotiated verbally alongside the game; the app implements card transfer consent, not a binding future promise or voice/text chat.
 
-## Resolution playback and audit history (v1.2.1)
+## Resolution playback and audit history (v1.2.2)
 
 The **Résolution** panel shows the current event in order. Each browser independently selects its preferred speed (default: **Animée**; preference saved locally when storage is available):
 
@@ -99,3 +99,12 @@ The engine suite covers the 23 card effects, collection and affinity, hidden inf
 - The V1.1 Python engine was retrieved as text from the original project, rather than as an executable archive; the browser engine is a reimplementation of those mechanics, not the Python engine itself. It has not been run against the original Python test suite for exact cross-engine equivalence.
 - The v1.2 defaults were recovered from the most recent design conversation. Card descriptions are concise UI paraphrases of the original mechanical definitions. No rule balancing was changed beyond the recovered v1.2 settings.
 - Real public PeerJS signaling was not accessible for an end-to-end network test in the build environment. The two-player UI and message protocol were tested with a substitute transport. The real transport uses the public PeerJS service and can be affected by connectivity, mobile background suspension, or service changes.
+
+## V1.2.2 — Card controls and bilingual interface
+
+- Select a creature and use the prominent Collect button; the preview shows the cumulative threshold and movement before committing. Distinct creatures of the same element may be selected together.
+- Select a power and use Play power. Normal and enhanced options are separate, with target/direction selectors when required. Disabled actions remain visible with a reason (affinity, unavailable target, reaction timing, duplicate creature). Cards have availability labels on the active turn.
+- Clicking a different power or incompatible creature switches the selection by default. Enable Multi-select to select unrelated cards for multi-card recycling or trades. Recycle, trap, duel and trade controls remain separate; End turn is last.
+- FR/EN is a per-browser preference. Engine event strings carry both languages and retain the same audience filter. Exported history uses the selected language and retains bilingual text; no hidden cards are newly exposed. Custom player names are preserved.
+- The room namespace changed to `temelens-v12r3`; every participant needs this release. No game rules or balance defaults changed.
+- Run `npm test`, `python tests/browser_smoke.py`, `python tests/resolution_browser.py` and `python tests/bilingual_browser.py` for regression coverage. Live PeerJS/WebRTC still requires a real-device test.

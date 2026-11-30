@@ -6,7 +6,7 @@ assets={p.stem:'data:image/svg+xml;base64,'+base64.b64encode(p.read_bytes()).dec
 html=(root/'index.html').read_text()
 css=(root/'style.css').read_text()
 parts=[]
-for name in ['catalogue.js','engine.js','app.js']:
+for name in ['catalogue.js','i18n.js','engine.js','app.js']:
     js=(root/name).read_text()
     js=re.sub(r'^import .*?;\s*','',js,flags=re.M)
     js=re.sub(r'^export\s+','',js,flags=re.M)

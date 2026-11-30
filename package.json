@@ -1,1 +1,1 @@
-{"name":"temelens-web","version":"1.2.1","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.js","serve":"python3 -m http.server 8000"}}
+{"name":"temelens-web","version":"1.2.2","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.js","serve":"python3 -m http.server 8000"}}
