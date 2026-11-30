@@ -1,0 +1,1 @@
+PASS: default animated, manual card/affinity/movement sequence, actual animated movement, grouped history, private export, skip and local handoff
