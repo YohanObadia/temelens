@@ -1,4 +1,4 @@
-import {ELEMENTS,DEFS,def,makeDeck,cardName,enName,enDescription,EN_ELEMENTS} from './catalogue.js';
+import {ELEMENTS,DEFS,def,makeDeck,cardName,enName,enDescription,EN_ELEMENTS} from './catalogue.js?v=1.2.2-net1';
 export const DEFAULTS=Object.freeze({height:15,initialHand:6,firstPenalty:1,drawPerTurn:1,powerMultiplier:2,recycleCost:1,recycleLimit:1,discardDraw:true,trade:true,trapTrade:true,traps:true,bluff:true,freeDuels:1,progression:[0,1,2,4,7],seed:null,tiles:null});
 const bi=(fr,en)=>({fr,en});
 const assert=(x,m)=>{if(!x)throw Error(m)};
