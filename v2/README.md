@@ -33,3 +33,11 @@ Local hot-seat and bot play remain available without loading PeerJS. `node v2/te
 The existing engine suite passes 16/16, with 100/100 automatic games completed. Browser integration checks using an asynchronous in-memory PeerJS test double cover a three-participant room, private views, turn authorization, Resonance, remote defensive reaction, bilateral trade, targeted hunt, disconnection/reconnection during a pending choice and resuming play. This environment blocks real WebRTC connectivity; the production PeerJS signaling/ICE path has not been validated. Verify a real two-device session after publishing, ideally from two separate networks.
 
 Future revisions should preserve both local and online modes and add integration tests for new private decisions.
+
+## Correctif playtest (journal et lisibilité)
+- Le journal public conserve et affiche tous les événements (ancienne limite : 60 affichés et transmis). Le bouton sous le journal et l'écran de victoire exportent un JSON en un clic.
+- En solo contre les robots, l'export inclut les états privés, les actions avant/après, les décisions du moteur, les pioches, les chasses, les vols, les affinités et le catalogue. En multijoueur, l'export est public pendant la partie ; après la victoire, l'hôte (ou le joueur local en hotseat) peut exporter le replay privé complet. Les invités reçoivent uniquement le journal public, jamais les mains adverses.
+- Une ancienne sauvegarde conserve son journal existant mais le replay détaillé commence à la reprise (`completeFromSetup: false`). Les informations privées non enregistrées auparavant ne peuvent pas être reconstituées automatiquement.
+- Les collections adverses montrent quatre emplacements, les neutralisations et la valeur du prochain monstre, sans prédire les cartes cachées. Brasier indique l'élément et le propriétaire des cibles ; Confluence affiche ses pouvoirs déverrouillés et son expiration.
+- Le protocole PeerJS passe à `temelens-v2-p2p-2` : tous les participants doivent recharger la V2 et créer une nouvelle salle après le déploiement. Aucun changement de règle ni de catalogue.
+- Validation locale : 16 tests du moteur, 100/100 parties automatiques et test Chromium des nouvelles fonctions, avec contrôle du filtrage de l'observation P2P. Le transport WebRTC réel n'a pas été retesté.
