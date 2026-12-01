@@ -1,9 +1,35 @@
-# TEMELENS V2 — Ascension & Ancrage
+# TEMELENS V2 — Ascension & Ancrage · Peer-to-peer
 
-Add this directory to the root of the existing `temelens` repository. Do not replace any V1 files.
+This update is applied to the existing `v2/` directory at the root of the `temelens` repository. It does not modify V1, the V2 rules engine, or the catalogue and art assets.
 
-Expected Pages URL (main, root): https://yohanobadia.github.io/temelens/v2/
+## Publication
 
-Static browser game; no build required. V1 link and favicon use the existing parent directory. Local play with 2–6 humans or bots. Remote multiplayer is not implemented in V2. All new card illustrations and game code are isolated here. The original bilingual V1 and PeerJS networking remain untouched.
+Copy the `v2/` directory from the patch archive into the existing repository, replacing only the five existing files (`index.html`, `app.js`, `style.css`, `build.py`, `README.md`) and adding `network.js`. No build is required for GitHub Pages.
 
-Run `node v2/tests.cjs` from the repository root to verify the engine.
+```sh
+git add v2/index.html v2/app.js v2/style.css v2/build.py v2/README.md v2/network.js
+git commit -m "Add PeerJS multiplayer to Temelens V2"
+git push origin main
+```
+
+Expected Pages URL: https://yohanobadia.github.io/temelens/v2/
+
+## Play online
+
+- From **Jouer en ligne**, create a room and share the invitation URL or eight-character code.
+- Other players open the same version and join the room. The host can add robots, for 2–6 total seats, then start a normal game or an atelier.
+- A single authoritative engine runs on the host. Guests receive only the public board, their own hand and trap, legal actions for their own turn, and their own private decisions. Opponents' hands, hidden trap cards, deck order and RNG seed/state are not sent. Remote actions and decisions are validated on the host.
+- Reactions, targeted hunts, loot, duels, traps, trades and Resonance use the same engine as the local mode. Choices are routed to the correct participant; guests can respond outside their own turn.
+- A disconnected guest can reconnect using the same browser tab/session (including reloading the invitation page). The engine pauses new actions while any human is disconnected; pending decisions are retained on the host and resent. If the browser loses its session token, the reserved seat cannot be reclaimed automatically.
+- Keep the host tab open. Closing/reloading it ends the room; there is no host migration or persistent online save. Online export is restricted to the public journal.
+- PeerJS 1.5.5 is loaded on demand from jsDelivr, like V1. WebRTC uses PeerJS's default signaling/ICE service. Internet access, signaling availability and compatible NAT/firewall are required; restrictive networks may need a TURN relay (not configured). No dedicated game server is required. The host is trusted and can inspect the complete engine in developer tools; this is not an anti-cheat system.
+
+## Local and offline
+
+Local hot-seat and bot play remain available without loading PeerJS. `node v2/tests.cjs` runs the existing engine regression suite and 100 automated games. `python v2/build.py` produces the standalone HTML (online mode still requires Internet access and a suitable secure web origin; GitHub Pages HTTPS is recommended).
+
+## Verification
+
+The existing engine suite passes 16/16, with 100/100 automatic games completed. Browser integration checks using an asynchronous in-memory PeerJS test double cover a three-participant room, private views, turn authorization, Resonance, remote defensive reaction, bilateral trade, targeted hunt, disconnection/reconnection during a pending choice and resuming play. This environment blocks real WebRTC connectivity; the production PeerJS signaling/ICE path has not been validated. Verify a real two-device session after publishing, ideally from two separate networks.
+
+Future revisions should preserve both local and online modes and add integration tests for new private decisions.
