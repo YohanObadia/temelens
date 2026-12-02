@@ -1,93 +1,41 @@
-# V0.8 adaptative
+# Changements — édition mobile et reprise de session
 
-Migration du catalogue 30 espèces, des presets Roche Tank, des compétences V0.8, de K1/K2/K3 et des agents First2. Voir README_V08.md et test-logs-v08/.
+Base : `Telemens_V08_Salon_Permanent_Racine.zip`. La structure de déploiement reste à la racine. Aucune mécanique ni valeur de carte n'a changé.
 
-# Fichiers modifiés
+- `mobile.js` (nouveau) : navigation mobile, sélection des vues, déplacement vers les actions, alerte de début de tour et vibration facultative, adaptation portrait/paysage.
+- `index.html` : barre de navigation, menu compact, statut de connexion, section Journal, paramètres viewport et version de cache `08-mobile1`.
+- `style.css` : présentation mobile compacte, défilement horizontal des cartes et quotas, vues dédiées, ergonomie tactile, bandeau de décision au-dessus de la navigation, safe areas, paysage.
+- `app.js`, `ux.js` : maintien du défilement et du focus, inspection des joueurs depuis la tour, consultation et retour des décisions, hooks d'interface mobile.
+- `network.js` : resynchronisation ciblée après retour au premier plan, contrôle de liveness par ping/pong, reconnexion après canal silencieux, reprise authentifiée du siège, réponse au prompt seulement après état synchronisé, checkpoint hôte aux points stables, nouveau protocole `temelens-p2p-08-mobile1`.
+- `build.py`, `browser-tests.py`, `lobby-tests.py` adaptés ; `mobile-tests.py` ajouté ; documentation et logs de tests mis à jour.
 
-Tous les chemins sont relatifs à `v2/`. Aucun fichier V1 modifié.
+Moteur, règles/presets, agents, catalogue, illustrations et assets inchangés octet pour octet (54 fichiers vérifiés). Aucun fichier applicatif à supprimer ; le nouveau `mobile.js` doit être ajouté au dépôt. Ne pas recréer les dossiers de versions historiques. Les salles utilisant l'ancien protocole doivent être recréées.
 
-## Modifiés
-- `README.md`
-- `TEST_RESULTS.txt`
-- `agents.js`
-- `app.js`
-- `browser-tests.py`
-- `engine.js`
-- `experimental.js`
-- `index.html`
-- `network.js`
-- `simulation-results.json`
-- `simulation-tests.cjs`
-- `style.css`
-- `ui-rules.js`
-- `variants.js`
+## Historique : édition salon permanent
 
-## Ajoutés
-- `historique/README.md`
-- `historique/agents.js`
-- `historique/app.js`
-- `historique/art.js`
-- `historique/assets/cards/00.svg`
-- `historique/assets/cards/01.svg`
-- `historique/assets/cards/02.svg`
-- `historique/assets/cards/03.svg`
-- `historique/assets/cards/04.svg`
-- `historique/assets/cards/05.svg`
-- `historique/assets/cards/06.svg`
-- `historique/assets/cards/07.svg`
-- `historique/assets/cards/08.svg`
-- `historique/assets/cards/09.svg`
-- `historique/assets/cards/10.svg`
-- `historique/assets/cards/11.svg`
-- `historique/assets/cards/12.svg`
-- `historique/assets/cards/13.svg`
-- `historique/assets/cards/14.svg`
-- `historique/assets/cards/15.svg`
-- `historique/assets/cards/16.svg`
-- `historique/assets/cards/17.svg`
-- `historique/assets/cards/18.svg`
-- `historique/assets/cards/19.svg`
-- `historique/assets/cards/20.svg`
-- `historique/assets/cards/21.svg`
-- `historique/assets/cards/22.svg`
-- `historique/assets/cards/23.svg`
-- `historique/assets/cards/24.svg`
-- `historique/assets/cards/25.svg`
-- `historique/assets/cards/26.svg`
-- `historique/assets/cards/27.svg`
-- `historique/assets/cards/28.svg`
-- `historique/assets/cards/29.svg`
-- `historique/assets/cards/30.svg`
-- `historique/assets/cards/31.svg`
-- `historique/assets/cards/32.svg`
-- `historique/assets/cards/33.svg`
-- `historique/assets/cards/34.svg`
-- `historique/assets/cards/35.svg`
-- `historique/assets/cards/36.svg`
-- `historique/assets/cards/37.svg`
-- `historique/assets/cards/38.svg`
-- `historique/assets/cards/39.svg`
-- `historique/assets/cards/40.svg`
-- `historique/assets/cards/41.svg`
-- `historique/assets/cards/42.svg`
-- `historique/assets/cards/manifest.json`
-- `historique/assets-map.js`
-- `historique/catalogue.js`
-- `historique/engine.js`
-- `historique/experimental.js`
-- `historique/index.html`
-- `historique/network.js`
-- `historique/style.css`
-- `historique/ui-rules.js`
-- `historique/variants.js`
-- `modes-tests.cjs`
-- `references/SPEC_HTML.md`
-- `references/candidate_roche.json`
-- `references/candidate_v07.json`
-- `CHANGES.md`
+# Changements — salon permanent / racine
 
-Les autres fichiers de la V2 sont inclus sans changement.
+## Fichiers applicatifs modifiés
 
-## V0.8 UX — Aide et décisions contextualisées
+- `index.html` : accueil/zone de salon, en-tête et liens racine, cache versionné ; suppression des liens de versions historiques.
+- `network.js` : cycle de vie salon, invitations, slots, connexion, validation des actions et choix, état par match, rematch, projections publiques, diagnostic intégral séparé, token de reprise.
+- `app.js` : configuration locale en écran, accueil, sauvegarde accessible, classement final, actions de revanche et adaptation du journal affiché ; garde contre l'activité des robots pendant l'accueil.
+- `ui-rules.js` : laboratoire repliable, paramètres existants réutilisés.
+- `ux.js` : guide dépendant également du mode en préparation dans le salon.
+- `style.css` : accueil, salon responsive, invitations, liste des places, zone de lancement et classement.
+- `assets-map.js` : exemple d'arborescence obsolète retiré (rendu des cartes inchangé).
+- `.nojekyll` : publication statique à la racine.
 
-Guide express et latéral par configuration, tooltips accessibles, quotas détaillés, prévisions d'action et raisons d'indisponibilité. Toutes les fenêtres en cours de partie sont masquables sans résoudre le choix ; reprise par bandeau permanent, protection des choix privés hotseat et synchronisation des prompts P2P. Métadonnées publiques de réaction et de duel, inspection des collections par joueur/pion, pions nommés, main locale consultable pendant les tours robots. Aide discrète/complète locale. Aucun changement de règle, d'agent ou de catalogue. Voir README_UX.md et TEST_RESULTS_UX.txt.
+Moteur `engine.js`, `experimental.js`, `variants.js`, `catalogue.js`, `agents.js` et `art.js` identiques bit à bit à l'archive source. Les fichiers d'illustration restent identiques. Les paramètres et presets ne sont pas redéfinis.
+
+## Tests et documentation
+
+- `browser-tests.py` adapté aux nouveaux écrans ; tests de reconnexion et revanche ajoutés.
+- `lobby-tests.py`, `static-test.py`, `rtc-test.py` : contrôles supplémentaires.
+- `simulation-results.json`, `v08-smoke-results.json` : résultats régénérés.
+- `README.md`, `TEST_RESULTS.txt`, `test-logs/` : instructions, limites et sorties de cette campagne.
+- Guides historiques conservés sous `references/previous-release/` uniquement. Ne pas suivre leurs anciennes instructions de déploiement.
+
+## Fichiers devenus obsolètes
+
+Aucun fichier moteur à supprimer. Ne pas conserver/recréer les anciennes applications `v2`, `v07`, `historique`, ni l'ancien jeu V1. S'ils sont déjà absents, aucune suppression supplémentaire nécessaire. Ne pas supprimer `assets/`. Les anciens documents de déploiement à la racine (`README_UX.md`, `README_V08.md`, `TEST_RESULTS_UX.txt`, `TEST_RESULTS_V08.txt`) ont été déplacés sous `references/previous-release/`; supprimer les copies anciennes à la racine si elles sont encore présentes. Les tests et références de simulation sont préservés.

@@ -1,0 +1,70 @@
+"""Mobile layout and lifecycle tests in Chromium. Peer transport deliberately simulated."""
+from pathlib import Path
+source=Path(__file__).with_name('browser-tests.py').read_text()
+exec(compile(source[:source.index('with sync_playwright() as pw:')],str(Path(__file__).with_name('browser-tests.py')),'exec'))
+# Test-only transport supports silently dropping data without firing a close event.
+MOCK_BLACKHOLE=MOCK_PEER.replace("bus.postMessage({kind:'data',key:this.key,from:this.local,to:this.remote,m})", "if(!window.__blackhole)bus.postMessage({kind:'data',key:this.key,from:this.local,to:this.remote,m})").replace("if(m.kind==='data')c.emit('data',m.m)","if(m.kind==='data'&&!window.__blackhole)c.emit('data',m.m)")
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
+    errors=[]
+    ctx=browser.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,color_scheme='dark')
+    page=ctx.new_page();page.on('pageerror',lambda e: errors.append(str(e)));load(page)
+    page.locator('#localGame').tap();page.locator('#numPlayers').select_option('2');page.locator('#startGame').tap();page.wait_for_selector('.choice-option');page.locator('.choice-option').filter(has_text='Garder tous').tap();page.wait_for_function('!busy');pause(page)
+    for w,h in [(360,640),(390,844),(430,932),(780,360)]:
+        page.set_viewport_size({'width':w,'height':h});page.wait_for_timeout(150)
+        page.evaluate("mobileView('play')")
+        dims=page.evaluate('''() => ({w:innerWidth,h:innerHeight,scroll:document.documentElement.scrollWidth,hand:document.getElementById('hand').getBoundingClientRect().top,tower:document.getElementById('tower').getBoundingClientRect().height,nav:document.getElementById('mobileNav').getBoundingClientRect().bottom,visible:getComputedStyle(document.getElementById('mobileNav')).display})''')
+        print('DIMENSIONS',w,h,dims,flush=True)
+        check(dims['scroll']<=dims['w']+1 and dims['visible']!='none' and abs(dims['nav']-dims['h'])<=2,f'Mobile {w}×{h} : navigation fixe et aucun débordement')
+        check(dims['tower']<=170 and dims['hand']<dims['h']+100,f'Mobile {w}×{h} : tour compacte et main proche du premier écran')
+    page.set_viewport_size({'width':390,'height':844});page.wait_for_timeout(100)
+    # Use a deterministic hand for scroll and action-panel checks, without changing game rules.
+    page.evaluate('''() => {game.players[0].hand=[20,21,24,28,29,33,35,38,39,40,0,4,8,12,16];render()}''')
+    check(page.locator('#hand').evaluate('(e)=>e.scrollWidth>e.clientWidth'),'Main : défilement horizontal')
+    page.locator('#hand').evaluate('(e)=>e.scrollLeft=350');page.wait_for_timeout(100);before=page.locator('#hand').evaluate('(e)=>e.scrollLeft');page.evaluate('render()');page.wait_for_timeout(100)
+    check(abs(page.locator('#hand').evaluate('(e)=>e.scrollLeft')-before)<8,'Main : défilement conservé après actualisation')
+    page.locator('#hand [data-card="33"]').tap();page.wait_for_timeout(400);check('Rempart' in page.locator('#actionPanel').inner_text() and page.locator('#actionPanel').evaluate('(e)=>e.getBoundingClientRect().top < innerHeight-58'),'Carte tactile : actions immédiatement accessibles')
+    page.locator('[data-mobile-view=tower]').tap();check(page.locator('#tower').evaluate('(e)=>e.clientHeight')>200 and not page.locator('#hand').is_visible(),'Onglet Tour : vue élargie')
+    page.locator('#tower [data-inspect="1"]').tap();check(page.locator('#collectionsHeading').is_visible() and 'Robot 1' in page.locator('#collectionsHeading').inner_text(),'Pion : inspection publique sur mobile')
+    page.locator('[data-mobile-view=journal]').tap();check(page.locator('#log').is_visible() and not page.locator('#collections').is_visible(),'Onglet Journal : accès direct')
+    page.locator('[data-mobile-view=play]').tap();page.evaluate("() => {window.__result=null;tradeCards(0,'Test mobile : choix de cartes').then(x=>window.__result=x)}");page.locator('#modal input[data-index]').first.check();page.locator('#inspectBoard').tap();page.locator('[data-mobile-view=players]').tap();check(page.locator('#resumeDecision').is_visible() and page.locator('#collections').is_visible(),'Décision suspendue : navigation joueurs et bouton de reprise')
+    page.locator('[data-mobile-view=journal]').tap();page.locator('#resumeDecision').tap();check(page.locator('#modal input[data-index]').first.is_checked(),'Décision tactile : sélection conservée après consultation')
+    page.locator('#modal button').filter(has_text='Annuler').first.tap();page.wait_for_function('window.__result===null');page.locator('[data-mobile-view=play]').tap();page.evaluate('window.scrollTo(0,0)');page.screenshot(path='/tmp/telemens-mobile-new.png')
+    check(not errors,'Aucune exception mobile locale : '+str(errors))
+    # Real Chromium DOM, test signalling/data channel, not physical WebRTC.
+    root=browser.new_page(viewport={'width':1000,'height':900});root.on('pageerror',lambda e:errors.append(str(e)));root.on('dialog',lambda d:d.accept())
+    root.set_content('<div style="display:flex"><iframe id="host" style="width:390px;height:844px"></iframe><iframe id="guest" style="width:390px;height:844px"></iframe></div>')
+    root.evaluate('''() => {window.__sendTestMessage=(from,m)=>{for(let f of document.querySelectorAll('iframe'))if(f.contentWindow!==from)setTimeout(()=>f.contentWindow.__receiveTestMessage?.(m),0)}}''')
+    nethtml=HTML.replace('<body>','<body>'+TEST_SHIM+'<script>'+MOCK_BLACKHOLE+'</script>',1)
+    root.evaluate('html=>{for(let f of document.querySelectorAll("iframe"))f.srcdoc=html}',nethtml)
+    host=root.locator('#host').element_handle().content_frame();guest=root.locator('#guest').element_handle().content_frame()
+    host.wait_for_selector('#createOnline');guest.wait_for_selector('#joinOnline');host.locator('#onlineName').fill('Alice');host.locator('#createOnline').click();host.wait_for_selector('.roomcode');code=host.locator('.roomcode').inner_text()
+    guest.locator('#joinOnline').click();guest.locator('#roomCode').fill(code);guest.locator('#onlineName').fill('Bob');guest.locator('#joinOnline').click();host.wait_for_function('P2P.connected');host.locator('#startOnline').click()
+    host.wait_for_selector('.choice-option');host.locator('.choice-option').filter(has_text='Garder tous').click();guest.wait_for_selector('.choice-option');guest.locator('.choice-option').filter(has_text='Garder tous').click();host.wait_for_function('game&&!busy&&!game.openingPending');guest.wait_for_function('game&&!busy&&!game.openingPending&&P2P.connected')
+    def hand():return guest.evaluate('JSON.stringify(game.players[P2P.seat].hand)')
+    def hoststate():return host.evaluate('JSON.stringify({turn:game.turn,round:game.round,players:game.players.map(p=>({pos:p.pos,hand:p.hand,col:p.col})),deck:game.deck,pending:game.pending})')
+    saved=hoststate();myhand=hand()
+    # Same sequence response is larger than 7000 bytes once logs accumulate: make many public log events.
+    host.evaluate("for(let i=0;i<140;i++)game.auditEvent('movement',{player:0,old:1,dst:2,source:'test resynchronisation longue'});P2P.publish()")
+    guest.wait_for_function('game.log.length>=140');saved=hoststate();myhand=hand();guest.evaluate("window.dispatchEvent(new Event('pageshow'))")
+    guest.wait_for_function('P2P.connected',timeout=12000);guest.wait_for_timeout(450)
+    check(guest.evaluate('P2P.connected') and hand()==myhand and hoststate()==saved,'Retour navigateur : resynchronisation fractionnée sans nouvel effet ni perte de main')
+    check(guest.locator('#mobileConnection').inner_text()=='En ligne','Indicateur permanent de connexion sur mobile')
+    # Remote pending choice: preserve selection on healthy wake, then silently drop data.
+    host.evaluate("() => {busy=true;window.__answer=null;P2P.ask(1,'Choix en attente',[{label:'Garder',value:7}],{type:'reaction'}).then(v=>{window.__answer=v;busy=false;P2P.publish()})}")
+    guest.wait_for_selector('.choice-option');guest.locator('#inspectBoard').click();guest.evaluate('P2P.resumeConnection(true)');guest.wait_for_function('P2P.connected');check(guest.locator('#resumeDecision').is_visible(),'Retour navigateur : fenêtre masquée conservée après resynchronisation')
+    guest.evaluate('window.__blackhole=true;P2P.resumeConnection(true)');guest.wait_for_function('!P2P.connected');guest.wait_for_timeout(8500);guest.evaluate('window.__blackhole=false');guest.wait_for_function('P2P.connected',timeout=18000);guest.wait_for_selector('.choice-option');check(guest.evaluate('P2P.seat===1') and hand()==myhand and hoststate()==saved,'Canal bloqué sans événement close : reconnexion automatique, siège/main/état intacts')
+    guest.locator('.choice-option').filter(has_text='Garder').click();host.wait_for_function('window.__answer===7&&!busy');check(host.evaluate('window.__answer===7'),'Choix en attente résolu exactement une fois après reconnexion')
+    # Reload guest while host stays alive; storage is retained by the fixture.
+    guest.evaluate('window.__dropTransport()');root.evaluate('html=>document.getElementById("guest").srcdoc=html',nethtml);guest=root.locator('#guest').element_handle().content_frame();guest.wait_for_function('P2P.connected && P2P.started && game',timeout=20000)
+    check(guest.evaluate('P2P.seat===1 && game.players[0].hand.every(c=>c===null)') and hand()==myhand,'Rechargement complet invité : identité, main et confidentialité préservées')
+    # Host reload while stable: recover the exact authority state from same-tab sessionStorage.
+    saved=hoststate();code_before=code
+    check(host.evaluate("!JSON.parse(sessionStorage.getItem('telemens-host-mobile1')).unsafe"),'Sauvegarde hôte : point stable mémorisé')
+    host.evaluate('window.__dropTransport()');root.evaluate('html=>document.getElementById("host").srcdoc=html',nethtml);host=root.locator('#host').element_handle().content_frame();host.wait_for_function("P2P.mode==='host'&&P2P.started&&game",timeout=15000)
+    guest.wait_for_function('P2P.connected && P2P.started',timeout=20000);host.wait_for_function('P2P.connected',timeout=20000)
+    check(hoststate()==saved and hand()==myhand and code_before in host.locator('#roomBar').inner_text() and guest.evaluate('P2P.seat')==1,'Rechargement hôte à un point stable : même salle, état exact et invités réattribués')
+    host.evaluate("() => {busy=true;P2P.ask(1,'Décision non restaurable',[{label:'Garder',value:1}])}");guest.wait_for_selector('.choice-option');check(host.evaluate("JSON.parse(sessionStorage.getItem('telemens-host-mobile1')).unsafe===true"),'Sauvegarde hôte : action non terminée identifiée explicitement')
+    host.evaluate('window.__dropTransport()');root.evaluate('html=>document.getElementById("host").srcdoc=html',nethtml);host=root.locator('#host').element_handle().content_frame();host.wait_for_selector('#createOnline');check(host.evaluate("!P2P.mode && !game") and 'ne peut pas être reprise' in host.locator('#toast').inner_text(),'Rechargement hôte pendant résolution : refus explicite, aucun rollback silencieux')
+    check(not errors,'Aucune exception navigateur mobile/P2P : '+str(errors))
+    browser.close()

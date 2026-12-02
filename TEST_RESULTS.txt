@@ -1,156 +1,26 @@
-TELEMENS V0.7-web-modes — résultats de tests exécutés
+TELEMENS V0.8 — édition mobile (08-mobile1)
+Source : Telemens_V08_Salon_Permanent_Racine.zip.
+Tests de cette livraison (logs mobile-* dans test-logs/).
+Les autres logs du dossier sont des références héritées, pas des exécutions supplémentaires de cette campagne.
 
+Moteur et régression
+  node tests.cjs             : 21 tests ciblés, 100/100 parties, 11 872 actions
+  node experimental-tests.cjs: 28 scénarios
+  node modes-tests.cjs       : 19 tests
+  node parity-tests.cjs      : 14/14 anciennes comparaisons différentielles
+  node v08-tests.cjs         : 24/24
+  node v08-smoke.cjs         : 20/20 parties V0.8, 2 420 actions
+  Total : 106 tests moteur, 120/120 parties, 14 292 actions.
+  54 fichiers (moteur, règles, catalogue, presets, agents et assets) comparés octet pour octet à l'archive source : identiques.
 
-=== node tests.cjs ===
-PASS 120 cartes, main initiale et 15 étages équilibrés
-PASS conversion locale, choix du second monstre et limite
-PASS premier monstre ne déplace pas; second avance
-PASS ancrage + bonus 3/4 sur le même tour, différés et plafonnés
-PASS record individuel: exploration et non répétition après recul
-PASS quota d’action normale et affinité terrain
-PASS condition hybride et Confluence +1
-PASS Résonance 3/1: deux cartes, trois pioches, +1 et E1
-PASS Résonance Trappe personnelle
-PASS Vague renforcée: déplacement vers soi et vol
-PASS Rempart bloque recul réel de deux et pioche deux
-PASS Brasier, neutralisation et éveil
-PASS recyclage: pas de récupération pendant le tour
-PASS échange multiple consenti et conservation
-PASS duel ouvert, perte et mouvement
-PASS sauvegarde JSON, reprise et victoire
-PASS Pickpocket normal : carte transférée, main nette stable, journal nominatif
-PASS Pickpocket renforcé : choix et conservation
-PASS Pickpocket bloqué : journal explicite, aucun transfert
-PASS Journal complet : noms des cartes, mains, pièges, replay
-PASS Vol d’un doublon : compteur de la carte augmente
-21 tests ciblés réussis
-Automate UI : 100/100 parties terminées, 11872 actions validées, max 13 rounds.
+Chromium / Playwright
+  python browser-tests.py : 74 contrôles (régression, guide, confidentialité, réactions, échanges, salon, replay et revanches)
+  python lobby-tests.py : 15 contrôles (places, invités, retrait, fermeture, reconnexion)
+  python mobile-tests.py : 28 contrôles (360x640, 390x844, 430x932, 780x360 tactile, navigation, absence de débordement, main, choix, resync fractionnée, canal silencieux, rechargement invité, reprise hôte stable et refus de restauration hôte en cours d'action).
+  Total : 117 contrôles PASS, avec transport PeerJS simulé en mémoire et stockage/presse-papier simulés par le fixture.
+  Les dimensions et captures sont réellement observées dans Chromium ; ce n'est pas un test de Safari/iOS ou Firefox réel, ni un verrouillage physique d'appareil.
 
-=== node experimental-tests.cjs ===
-PASS D2 : montée de 3 = 1 ; deux mouvements distincts = 2
-PASS D2 : 4→6→4→6 puis chute sous le départ = 2
-PASS D2 : déplacement imposé, mouvement hors tour et tentative nulle ne comptent pas
-PASS D2 : Tourbillon atomique, une seule montée du joueur actif
-PASS D3 : allers-retours récompensent uniquement une progression finale
-PASS A0 : ancienne altitude record non récompensée
-PASS B : conversion facultative avant la pioche normale, une fois, même élément
-PASS C1 : talents automatiques indépendants de l’identité
-PASS C2 : choix garanti à trois, neutralisation et restauration sans deuxième acquisition
-PASS C2 : seuil 4 distinctes actives
-PASS C3 : identité, seuil sans terrain, neutralisation et éveil
-PASS D1 : pouvoir du même élément bloque le talent ; la conversion ne le bloque pas
-PASS C3 : Fulgar peut déclencher une ascension de fin de tour avant D3
-PASS E2a / E2b : sacrifice tout élément ou même élément, coût atomique
-PASS E2b : même espèce en double peut être sacrifiée
-PASS E3 : remplacement atomique, sans progrès, ancrage ni bonus de seuil
-PASS E1 + E4 + E5 : force, rareté, précondition combinables
-PASS Tour 10/20 : composition, limites, victoire
-PASS Élan : aucun gain immédiat au déblocage, +2 au cycle suivant, D3 ensuite
-PASS Élan : attaque absorbée prive de conversion ; réarmement à la fin
-PASS Élan pioche : 1 pouvoir, pas de déplacement ; neutralisation invalide la réserve
-PASS Gardien : intervient pour un tiers, pioche, une fois par cycle
-PASS Gardien élargi : empêche neutralisation, à 2 joueurs aucun tiers
-PASS Reconstruction : récupère un sacrifice réellement payé, pas les autres défausses
-PASS Rempart actif : prépare Élan non cumulable, conversion au tour suivant
-PASS Interception : prend le recul restant, sans cascade
-PASS Planificateur : pas de lecture des cartes adverses et victoire déterministe
-PASS Snapshot et replay conservent options, compétences, journal, statistiques
-28 scénarios expérimentaux réussis
+Déploiement : static-test.py : 15 références de ressources existent ; aucun lien JS vers l'ancienne URL /v2/. Ouverture URL externe bloquée par la politique Chromium (ERR_BLOCKED_BY_ADMINISTRATOR).
+WebRTC réel : rtc-test.py : échec d'ouverture du canal de données (DataChannel timeout, ICE A/B complete). Aucun fonctionnement PeerJS réel ni passage Wi-Fi/réseau mobile n'est déclaré validé. Voir le protocole manuel de README.md.
 
-=== node parity-tests.cjs ===
-PASS D2 double ascension
-PASS D2 aller-retour puis chute
-PASS D3 retour à altitude initiale
-PASS D3 mouvement imposé
-PASS C1 talent automatique
-PASS C2 enchantement acquis
-PASS C3 identité et neutralisation
-PASS C3 silence
-PASS C3 Fulgar avant D3
-PASS E2b pose avec sacrifice
-PASS Élan +2 et récompense D3
-PASS Élan consommé par une attaque
-PASS Gardien tiers, deux créatures
-PASS Reconstruction du sacrifice
-14/14 scénarios différentiels Python / JS réussis
-
-=== node modes-tests.cjs ===
-PASS Découverte : configuration réelle
-PASS Avancé : R8-wide à 25 étages
-PASS 25 étages : cinq cases par élément
-PASS Découverte : compétences réellement désactivées et pose gratuite
-PASS Avancé : Élan actif
-PASS Résonance réellement désactivée en Découverte
-PASS seuil hybride seul : actif uniquement en Avancé
-PASS renforcement monoélément conservé en Découverte
-PASS R8-wide : Gardien dormant avec deux Roche actives
-PASS R8-wide : Gardien et Reconstruction actifs à trois Roche
-PASS R8-wide : Gardien annule la neutralisation d’un tiers
-PASS 25 étages : pas de victoire à 15
-PASS 25 étages : victoire au sommet et chronométrage
-PASS D2 à 25 : ascensions répétées non plafonnées
-PASS options duels/pièges agissent sur les actions légales
-PASS échange désactivé dans moteur
-PASS bonus désactivable sans retirer l’ancrage
-PASS mode, hauteur et preset conservés sauvegarde/replay
-PASS modification mécanique devient personnalisée
-19 tests modes réussis
-
-=== node simulation-tests.cjs ===
-Découverte 9 6 5 5 6
-Avancé 8 8 9 7 13
-D2-25 8 6 5 8 5
-Custom-min 10 8 13 8 11
-stable 5 6 6 5 8
-d2 5 4 5 5 4
-d3 8 7 7 5 6
-opening 6 6 5 6 7
-c1 8 6 5 5 5
-c2 7 6 6 5 6
-c3 6 5 5 6 6
-sacrifice 11 8 7 7 12
-rare 6 6 6 7 5
-v07 4 7 7 6 6
-rock 5 6 6 7 7
-lab 7 6 6 5 6
-C2-4 7 6 8 5 7
-E2a 6 7 6 5 6
-E3 9 6 6 7 8
-E5 7 5 6 6 5
-D2-rock 5 4 5 5 6
-TOTAL 105 SUCCESS 105 ACTIONS 12244 MAX 18
-
-=== python browser-tests.py (Chromium, transport et clipboard simulés) ===
-PASS Découverte par défaut, options techniques masquées
-PASS Découverte : partie jouée à 15 étages
-PASS Découverte : compétences et indicateur Résonance masqués
-PASS Découverte : descriptions hybrides et Résonance masquées
-PASS Avancé R8-wide à 25 étages
-PASS consultation des règles actives
-PASS personnaliser conserve les réglages Avancé
-PASS thème clair forcé sous OS sombre
-PASS tour de 20 étages réelle
-PASS configuration personnalisée appliquée
-PASS choix chasse : doublon présent en main identifié
-PASS choix chasse : espèce nouvelle identifiée
-PASS main et collections consultables dans la décision
-PASS créature sélectionnée effectivement reçue
-PASS payload JSON exhaustif transmis au presse-papier simulé
-PASS 25 étages réels et navigation visible
-PASS conversion initiale facultative dans vraie interface
-PASS Gardien seuil 3 du mode Avancé
-PASS coût E2b visible avant validation
-PASS compétence Roche visible dans collection
-PASS mobile : aucun débordement horizontal du plateau
-PASS tour mobile : accès sommet
-PASS tour mobile : retour à ma position
-PASS P2P : configuration et robot visibles avant lancement
-PASS P2P : paramètres et profil synchronisés
-PASS P2P : choix initial invité transféré à l’hôte
-PASS P2P : transition vers tour invité
-PASS P2P : action invitée appliquée une seule fois
-PASS P2P : payload de copie complet depuis l’invité
-PASS P2P : données privées non masquées dans replay
-PASS aucune exception JavaScript navigateur : []
-
-Limites : WebRTC/PeerJS public, déploiement GitHub Pages et presse-papier natif non testés. Pas de parité intégrale avec Python ni de simulations Python à 25 étages.
+Vérifier après publication : tous les clients chargent 08-mobile1. L'édition ne nécessite aucune nouvelle dépendance côté serveur. Les anciens salons ne sont pas compatibles.

@@ -1,120 +1,51 @@
-# TEMELENS V2 — Découverte, Avancé et Personnalisé (V0.7-web-modes)
+# TELEMENS — V0.8, salon permanent et édition mobile (racine)
 
-Prototype destiné au playtesting d'un futur jeu physique, pas à une compétition en ligne sécurisée. Version de moteur `V0.7-web-modes`, protocole P2P 5. Le dossier `v2/` est autonome pour le jeu ; le lien V1 et le favicon référencent le dépôt existant. Aucun fichier V1 n'est modifié.
+Version de déploiement unique. L'application part de `Telemens_V08_Salon_Permanent_Racine.zip` et conserve les règles V0.8, les illustrations, les agents adaptatifs et les aides contextuelles. L'état du salon vit dans `network.js`, séparément de `game` dans `app.js`; l'hôte est la seule autorité sur les actions. Aucun serveur de jeu n'est nécessaire, mais le salon en ligne utilise PeerJS 1.5.5 et son service public de signalisation.
 
-## Installation
+## Jouer
 
-Extraire l'archive à la racine du dépôt GitHub existant, accepter le remplacement des fichiers de `v2/` uniquement. Toutes les illustrations de la V2 sont incluses. Aucun npm, serveur applicatif ni compilation obligatoire. GitHub Pages sert `v2/index.html`. Les joueurs doivent actualiser la page et ouvrir une nouvelle salle (protocole 5, différent des anciennes versions). L'hôte doit rester connecté ; le service externe PeerJS doit être disponible. Pour une page locale unique : `python v2/build.py Temelens.html`. Le multijoueur et le presse-papier sont à utiliser de préférence depuis l'URL HTTPS de GitHub Pages.
+- **Créer une partie** : le salon s'ouvre immédiatement. L'hôte peut régler les paramètres avant que le réseau soit opérationnel. Le code à 8 caractères et les boutons de partage deviennent disponibles après l'événement `open` de PeerJS. Une place humaine vacante est proposée par défaut ; elle peut être convertie en robot. Les invités occupent une place libre ou une place ajoutée automatiquement si moins de six participants.
+- **Rejoindre** : saisir code et pseudo, ou ouvrir `https://yohanobadia.github.io/temelens/?room=CODE` (pseudo mémorisé dans le navigateur). L'invité voit les réglages en lecture seule. La partie démarre automatiquement sur tous les appareils.
+- **Partie locale** : configuration sur un écran dédié, sans charger PeerJS. Les sauvegardes locales V0.8 restent accessibles depuis l'accueil ; les décisions hotseat gardent les protections de confidentialité.
+- **Revanche** : le bouton « Rejouer dans le même salon » attend la confirmation des invités et démarre automatiquement avec les mêmes profils, participants, paramètres et une nouvelle graine. « Modifier les paramètres et rejouer » revient au même salon sans relance automatique. Le dernier replay terminé est accessible dans le salon aux participants de cette partie. Le départ d'un participant en cours de partie ne remplace jamais son siège par un nouveau joueur.
+- En cas de perte de connexion, la partie attend le joueur. Le bouton de reprise des décisions et l'inspection des collections restent accessibles. Si une décision distante reste bloquée, l'hôte peut abandonner la partie et revenir au salon ; une partie interrompue n'est pas comptée comme victoire.
 
-```
-git add v2/
-git commit -m "Add Discovery Advanced and Custom playtest modes"
-git push origin main
-```
+## Utilisation sur téléphone
 
-## Utilisation
+- La navigation basse Main / Tour / Joueurs / Journal reste accessible pendant la partie. Le premier écran présente une tour compacte et la main ; toucher Main conduit directement aux cartes. Tour agrandit le plateau. Toucher le pion ou le nom d'un joueur ouvre ses collections publiques ; la main privée ne change pas.
+- Les cartes défilent horizontalement ; toucher une carte montre ses effets complets et les actions, directement sous la main. Le texte sur les cartes est volontairement abrégé visuellement à deux lignes par bloc sur les petits écrans. Les descriptions intégrales sont conservées dans le panneau d'action et le catalogue. Le défilement horizontal est conservé quand l'état se rafraîchit.
+- La fin du tour, les quotas et l'état de connexion restent visibles dans la barre du haut. Les quotas défilent horizontalement si nécessaire. Le menu regroupe les commandes secondaires. Les boutons sont adaptés au toucher et les zones fixes tiennent compte de l'encoche et de la barre système. La disposition passe à deux colonnes en paysage tactile.
+- Une décision masquée conserve ses choix pendant la consultation ; le bandeau de reprise reste au-dessus de la navigation. La vibration, désactivée par défaut, peut être activée dans Menu sur les navigateurs qui la prennent en charge. Safari peut ne pas la proposer. Aucun son, notification système ou service worker n'est ajouté.
+- Pour la reprise, aucun cookie ou compte n'est nécessaire : pseudo et secret du siège invité en stockage navigateur, checkpoint hôte en stockage de session de l'onglet. Il est conseillé de conserver le même navigateur et onglet, et de ne pas fermer l'onglet de l'hôte. Un passage au second plan n'est pas assimilé à un départ volontaire.
 
-Nouvelle partie : 2 à 6 joueurs, humains et robots, profils individuels ou aléatoires, graine facultative, tour de 10/15/20/25 étages, deux niveaux de robots. Même configuration dans le salon P2P avant le départ. Sélectionner un preset puis modifier librement les options avant le lancement. Les règles ne changent plus pendant la partie.
+## Déploiement à la racine
 
-### Trois modes
+1. Extraire tous les fichiers de l'archive **directement dans le dépôt `yohanobadia/temelens`**, avec `index.html`, `network.js`, `app.js`, les autres modules et `assets/` au même niveau. Aucun dossier de version à ajouter. `.nojekyll` est fourni. Conserver les éventuels fichiers de dépôt ou assets supplémentaires utiles.
+2. Contrôler `git status --short`. Si d'anciens dossiers de versions jouables existent encore, les supprimer uniquement après avoir vérifié qu'ils sont obsolètes. Les anciens guides sont archivés dans `references/previous-release/` (documentation uniquement, aucune autre application). Leurs instructions historiques de déploiement ne sont plus valables.
+3. `git add -A`, `git commit -m "Improve mobile navigation and reconnect sessions"`, `git push origin main` (adapter la branche si nécessaire). GitHub Pages doit publier la racine de la branche choisie. Aucun push n'a été effectué par cette livraison.
+4. Ouvrir https://yohanobadia.github.io/temelens/ et actualiser la page sur chaque appareil. Les scripts portent le suffixe `08-mobile1`; le protocole de salle a changé (`temelens-p2p-08-mobile1`). Les salles ouvertes avec les versions précédentes ne sont pas compatibles : les recréer.
 
-- **Découverte (défaut)** : 15 étages, D3, B, C0, E0, pouvoirs hybrides et Résonance désactivés. Les pouvoirs conservent leurs effets monoélémentaires normaux et renforcés. La progression, l’ancrage, les bonus de collection, les affinités, le terrain, les échanges, duels, pièges, réactions, neutralisations et éveils restent actifs. Difficulté simple proposée par défaut, modifiable.
-- **Avancé** : 25 étages, D3, B, C3, E2b, hybride et Résonance actifs ; R8-wide (`candidate_roche.json`) : Élan +2, Granito/Gardien seuil 3 et élargi, Titanroc/Reconstruction seuil 3. Force, rareté et restriction inchangées/désactivées. Interception et pouvoirs Roche actifs expérimentaux désactivés. Difficulté avancée proposée par défaut, modifiable. 5 cases de chaque élément + départ neutre, même distribution de cartes.
-- **Personnalisé** : options complètes dont hauteur 10/15/20/25, anciens presets, Gardien seuil 2/3/4, et options ci-dessous. Modifier un paramètre mécanique convertit un mode fixe en personnalisé ; le bouton dédié conserve ses valeurs. Réglages figés au départ et envoyés par l’hôte. Le JSON copié inclut `config.mode`, `config.preset` et les paramètres effectifs.
+## Confidentialité et reconnexion
 
-La précédente V2 intégrale est accessible à `v2/historique/` via le lien V2 historique (sauvegarde séparée et protocole P2P 4). Le nouveau moteur conserve aussi le preset V2 stable dans Personnalisé. La V1 n’est pas modifiée.
+- Pendant la partie, l'état invité contient sa propre main, les informations publiques et le nombre de cartes des autres. La graine, l'état RNG, l'ordre des pioches, les identités des pièges adverses et le journal brut ne sont pas transmis. Un journal public est produit à partir des événements structurés : déplacements, pouvoirs, compétences, échanges et ressources, sans détail privé. Le moteur continue d'enregistrer **intégralement** les événements/audits, sans modification de leur contenu. L'hôte et le mode local peuvent copier ce diagnostic (accès volontaire aux données privées). Un invité peut copier le diagnostic intégral après la fin (ou depuis le salon pour la partie précédente s'il y a participé et si l'hôte n'a pas rechargé sa page). Il ne s'agit pas d'une protection anti-triche contre l'hôte, qui possède l'état complet.
+- Le navigateur mémorise pseudo, configuration, profil de robot et identifiant de reconnexion secret aléatoire (128 bits) pour le siège. Le secret n'est jamais inclus dans le lien ou le roster. Le même navigateur peut reprendre son siège si l'hôte existe encore ; effacer le stockage ou partager ce navigateur supprime cette garantie. Ce système n'est pas un compte utilisateur/authentification forte. Une copie de ce secret permet de reprendre le siège.
+- **Reprise automatique au retour au premier plan** : les événements `visibilitychange`, `pageshow`, `focus` et `online` provoquent une vérification de la liaison et une resynchronisation depuis l'hôte. Un canal qui paraît ouvert mais ne répond plus est remplacé. Les sondes ne sont pas des actions du jeu. Pendant la resynchronisation de l'invité, les actions et réponses sont bloquées jusqu'à réception d'un état authentifié. Une décision masquée est conservée si le canal fonctionne ; après une coupure, la décision encore en attente est présentée à nouveau. Une réponse déjà appliquée n'est pas rejouée.
+- **Hôte** : tant que l'onglet reste en mémoire, une interruption de signalisation ou de données peut être récupérée. Une sauvegarde de secours du salon et de l'état complet est également écrite en `sessionStorage` aux points stables (entre les actions). Si le téléphone recharge ce même onglet et conserve son stockage de session, l'hôte tente de restaurer le salon avec le même code et les mêmes sièges ; les invités se reconnectent. La récupération exige que le service accepte de nouveau le même identifiant PeerJS. Les replays antérieurs déjà clos ne sont pas sauvegardés dans ce checkpoint ; le replay de la partie restaurée est conservé.
+- Si l'hôte est rechargé pendant une action, une distribution ou une décision en cours, la sauvegarde est marquée non restaurable. Aucune action partiellement résolue n'est rejouée et aucun retour silencieux à un ancien état n'est effectué. Une nouvelle salle est alors nécessaire. La sauvegarde peut également être indisponible si le navigateur supprime son stockage, refuse l'écriture ou dépasse son quota. Aucun serveur ne stocke l'état ; aucune migration d'hôte n'est introduite. Un invité ne peut pas récupérer la partie après disparition définitive de l'hôte. L'identité de reprise ne suit pas automatiquement un changement de navigateur ou d'appareil.
+- Certains réseaux nécessitent un relais TURN fiable : aucun service TURN privé n'est configuré. Les salles PeerJS restent temporaires. En cas d'échec, le mode local demeure utilisable.
+- Les actions sont validées par siège, match, séquence et tour. Les choix distants sont associés à un identifiant unique. Les invités n'envoient jamais de nouvel état du moteur. Les connexions tardives ne peuvent occuper un siège existant sans le secret de reconnexion. Les tests de reconnexion n'émulent pas les conditions réseau d'un vrai téléphone.
 
-### Presets expérimentaux (mode Personnalisé)
+## Validation manuelle sur deux appareils (à faire après déploiement)
 
-- V2 stable : A0/C0, distribution historique, aucun coût, aucun nouveau pouvoir ou compétence. Règles historiques, mais les robots et l'interface sont mis à jour.
-- D2, D3, distribution B, C1, C2, C3 seuls ; sacrifice E2b ; rareté E4.
-- V0.7 finaliste Python : D3 + B + C3 + E2b, restriction désactivée, force et rareté originales.
-- Roche (ancien preset, seuil 2) : finaliste V0.7 + Élan +2, Gardien sur Granito dès 2 actives (neutralisation incluse), Reconstruction sur Titanroc dès 3 actives. Ce preset correspond à la précédente version web, pas à R8-wide.
-- Roche laboratoire : même preset + usages actifs et interception expérimentaux. Ces deux mécaniques n'ont pas été simulées en Python. Elles sont indépendantes.
+1. Sur A (ordinateur, Wi-Fi), actualiser la page officielle, cliquer « Créer une partie ». Vérifier l'état réseau, puis copier le code et partager le lien. Sur B (téléphone, idéalement réseau mobile), ouvrir le lien : saisir uniquement le pseudo si nécessaire et constater l'arrivée dans le salon. Comparer les noms/places affichés.
+2. Sur A, ajouter un robot et une place humaine ; B voit les changements sans contrôle de modification. Vérifier que le lancement est bloqué pendant la vacance, convertir la place vacante en robot, choisir Avancé, lancer. Vérifier la tour de 25 étages et la synchronisation du début de partie.
+3. Faire des actions de chaque humain, une chasse, un échange, un duel et une réaction hors tour. Masquer temporairement la réaction, inspecter l'autre joueur et reprendre. Comparer les positions et les collections. Vérifier que la main privée de A n'apparaît pas sur B dans le jeu, et que B ne peut pas copier le diagnostic brut avant la fin.
+4. Lors d'une décision de B, activer le mode avion quelques secondes. A doit indiquer la déconnexion. Réactiver le réseau, attendre la reconnexion, puis si nécessaire rafraîchir B. Vérifier le siège, la main et la décision restaurés, sans action dupliquée. Tester aussi le rafraîchissement de B au salon.
+5. Terminer une partie, copier le replay intégral depuis chaque appareil et comparer les paramètres et la graine. Cliquer « Rejouer dans le même salon » sur A, puis confirmer la disponibilité sur B. Même code, nouvelle graine, main et positions réinitialisées. Refaire une partie en revenant au salon avec une autre configuration. Tester un départ volontaire et un nouvel invité entre les parties.
+6. Verrouiller le téléphone invité pendant 30 à 60 secondes puis le déverrouiller ; ouvrir WhatsApp puis revenir au navigateur, d'abord hors décision puis pendant une réaction. Vérifier retour automatique dans la partie, bonne main, même position et reprise de décision. Répéter en changeant de Wi-Fi vers réseau mobile. Tester Chrome Android, Firefox et Safari iOS selon les appareils disponibles.
+7. Faire le même essai sur le téléphone hôte. Tester aussi le rafraîchissement volontaire de l'hôte **entre deux actions terminées** : vérifier même salle, invités restaurés, état et replay de la partie identiques. Ne pas rafraîchir l'hôte pendant une résolution en situation de playtest ; cette interruption est explicitement non restaurable. Vérifier le bouton Reconnecter en cas de problème. Tester sur le même Wi-Fi puis deux réseaux différents, partage natif et presse-papier réels.
+8. Couper la connexion Internet après le chargement de la page, ouvrir une partie locale et vérifier qu'elle fonctionne sans signalisation. Le chargement initial de GitHub Pages exige Internet ; aucun service worker n'a été ajouté pour le démarrage hors ligne après fermeture du navigateur.
 
-### Options techniques
+## Tests et sources
 
-| Champ | Valeurs |
-|---|---|
-| `height` | 10, 15, 20, 25 |
-| `mode`, `preset` | mode de jeu et preset expérimental |
-| `hybrid`, `resonance` | false/true |
-| `collection_bonus` | bonus de pioche 3e/4e, progression/ancrage inchangés |
-| `trade`, `duels`, `traps` | false/true |
-| `ascent` | A0 record, D2 chaque ascension réelle, D3 progression nette |
-| `opening` | false/true : B facultative, un pouvoir supplémentaire convertible |
-| `talents` | C0/C1/C2/C3, exclusifs |
-| `enchant_threshold` | 3, 4 (C2) |
-| `silence` | D1 false/true, pour compétences C3 marquées uniquement |
-| `force` | E1 false/true : forces 3/2/1/1 |
-| `pose` | E0, E2a sacrifice en main libre, E2b même élément, E3 remplacement, E5 une créature active préalable |
-| `rarity` | E4 false/true : 5/3/3/1 copies |
-| `rock_elan` | off (Abri), draw, move |
-| `rock_elan_steps` | 1, 2 |
-| `rock_ally` | Gardien off/on |
-| `rock_ally_host` | 14 Granito, 15 Titanroc |
-| `rock_ally_threshold` | 2, 3, 4 |
-| `rock_ally_wide` | Gardien protège aussi la neutralisation |
-| `rock_rebuild` | off, draw, recover |
-| `rock_active` | expérimental : usages actifs des pouvoirs Roche |
-| `rock_intercept` | expérimental : interception volontaire |
-| `difficulty` | simple, advanced |
-
-La désactivation des duels et pièges conserve les cartes Défi ouvert/Trappe/Filet pour chasse ou recyclage. Neutralisation et éveil restent indissociables des pouvoirs existants : pas de sélecteur présenté (pas de comportement alternatif validé pour Brasier et Forteresse). Les réactions restent actives. Les coûts, la force, la rareté et la restriction sont applicables en C3 seulement. Le moteur normalise les options incohérentes en désactivant ces options hors C3. Les deux expérimentations Roche actives peuvent également être essayées sans C3. La force, la rareté et un coût peuvent être combinés. Les coûts concernent les espèces historiquement aux slots 3/4, même si les nouvelles compétences Roche sont débloquées à des seuils plus bas. Le catalogue Python source est dans `catalogue_v07.json` ; `variants.js` contient la définition utilisée dans le navigateur, avec les surcharges Roche. Les identifiants 0–19 et 20–42 sont conservés.
-
-## Résolution des nouvelles règles
-
-A0 conserve la règle stable de record. D2 enregistre toutes les hausses propres au joueur actif, effectivement réalisées, avant réaction d'arrivée/piège ; un échange de positions est atomique. Aucune limite du nombre de récompenses. D3 teste l'altitude finale du joueur actif par rapport au début de son tour, quelle que soit l'origine de la hausse. Les montées gagnantes ne distribuent pas de récompense supplémentaire. Les récompenses sont différées ; les montées de compétence comptent aussi.
-
-B : distribution 4/5, un pouvoir supplémentaire à chaque joueur, décision facultative de convertir un pouvoir monoélémentaire en une créature aléatoire du même élément. Défausses initiales rendues accessibles avant le premier tour. La créature rejoint la main. La conversion normale reste disponible.
-
-Les compétences C1/C2/C3 reposent sur le nombre de créatures distinctes actives, sans bonus du terrain. La neutralisation désactive le porteur et éventuellement d'autres compétences ; l'éveil restaure les effets. C2 garde l'enchantement choisi en mémoire même si désactivé ; acquisition non répétable. C3 : une compétence par espèce porteuse. Une chute ne supprime pas les collections. D1 compte une utilisation effective de pouvoir durant son propre tour, même annulé, y compris les réactions et déclenchements de piège ; pas de défausse, conversion, pose de piège non déclenché ou talent. Les effets éligibles de fin de tour sont pris en snapshot (pas de cascade). Les effets de Tourbillon ne déclenchent pas `power_move`, conformément à la catégorie `swap` du Python.
-
-E2 : la carte sacrifiée est distincte physiquement de celle posée, un doublon de même espèce est légal. E3 : remplacement atomique, sans mouvement, ancrage ni bonus de collection. La neutralisation du remplacé disparaît. E5 : une créature distincte active préalable du même élément. Les espèces restent limitées à 4 par élément ; ajouter de nouvelles espèces exige de faire évoluer l'indexation des deux moteurs.
-
-### Roche
-
-- Élan (Rocobec) : garde passive automatique d'un étage lors d'un recul adverse, une réserve par cycle. Après déblocage, recharge à la fin de son tour ; si la réserve n'a pas été utilisée, conversion à la fin de son tour suivant, +1/+2 étages ou +1 pouvoir selon option. Consommer avant mouvement pour éviter une réutilisation contre un piège. Perte du seuil ou neutralisation annule la réserve ; pas de conversion immédiate lors de l'éveil.
-- Gardien : intervention volontaire après les réactions ordinaires, sur un tiers (ni l'attaquant ni la victime), une fois entre deux débuts de tour du gardien. Réduit de 1 le recul restant ; si option large, annule une neutralisation. Pioche un pouvoir si intervention. Si plusieurs gardiens, choix dans l'ordre cyclique du joueur actif ; premier qui accepte agit. Pas d'intervention tierce à deux joueurs.
-- Reconstruction : pioche ou récupère une carte de créature réellement sacrifiée pour un coût de pose ce tour, en fin de tour. Ne récupère pas une carte quelconque. Avec Gardien porté par Granito, Reconstruction migre sur Titanroc (seuil 3).
-- Expérimental, hors résultats Python : Rempart actif prépare une réserve non cumulable (+1/+2 au prochain tour, absorbe 1 recul). Forteresse active éveille une créature (pioche 1 si renforcée). Bouclier actif prépare une protection d'un autre joueur jusqu'au début du prochain tour du lanceur. Purification active prépare la récupération d'un sacrifice de pose en fin de tour, une fois par tour. Ces usages consomment une carte, le quota normal si non renforcé et Confluence si applicable. La protection préparée n'est pas empilable. Une interception volontaire exige au moins 2 Roche actives, une altitude suffisante et une intervention au plus par cycle ; le tiers subit le recul résiduel, ses défenses ordinaires s'appliquent, sans cascade d'interceptions. Pas de nouvelle règle d'aggro forcée ou de représailles.
-
-Ordre : mouvement et réactions → arrivées/pièges → victoire après action. Fin de tour : snapshot d'éligibilité des compétences → Élan préparé/inné → compétences éligibles (C1/C3 ordre du catalogue, C2 ordre d'acquisition) → éventuelle Purification active → ascension(s) → ancrage et bonus → réarmement Élan → défausses disponibles → tour suivant et pioche. Un sommet atteint par une compétence arrête la partie après résolution du déplacement. Aucun plafond de farming. Watchdogs techniques : 100 actions robot dans un tour et profondeur de chaîne de pièges excessive ; erreur journalisée, non comptée comme victoire.
-
-## Interface et analyse
-
-Thème clair forcé, tour centrale, collections et potentiel adverse, nom et élément des créatures, cibles de neutralisation avec propriétaire. Choix de chasse : état déjà en main/collectée/neutralisée/nouvelle espèce et contexte de main/collection ; aperçu du coût et des compétences potentielles. Confluence indique les pouvoirs bénéficiaires. Les compétences actives, dormantes, bloquées et consommées sont visibles dans les collections et les détails de cartes. La vue développée du journal est chronologique ; la vue compacte conserve tous les événements en ordre inverse. Les mains sont affichées normalement dans l'espace personnel mais le journal et l'export révèlent tout, conformément à la mission de playtesting, également pour les invités. Aucun téléchargement de replay dans l'interface. Cliquer sur « Copier la partie complète » (durant la partie entre actions ou après victoire) puis coller le JSON dans ChatGPT. L'export inclut version, config, profils, graine, catalogue, compétences, actions, choix, pioches, transferts, états avant/après, journal et stats. Il est volontairement volumineux ; sauvegarde locale limitée par le quota du navigateur, sans troncature volontaire du journal. Statistiques visibles à la victoire, plus compteurs détaillés dans le replay. Temps écoulé réel = horloge de l’hôte (y compris pauses/attente et conversion initiale). Tours depuis acquisition = nombre de fins de tour propres depuis le déblocage, pas nombre de rounds globaux. Actions = actions principales moteur, échanges/duels détaillés séparément. La victoire interrompt le tour : le dernier tour non terminé est compté dans les tours individuels globaux, pas dans les tours terminés personnels. Les incidents sont journalisés et ne sont pas des victoires. La tour longue est défilante avec accès au sommet, à sa position et au départ.
-
-## Agents et limites de comparaison
-
-`agents.js` contient 21 profils et deux niveaux. Le niveau avancé évalue la main propre et l'état public, avec une recherche sélective de séquences déterministes (largeur 7, jusqu'à 4 actions) ; acquisitions inconnues évaluées par heuristique, non révélées. Les décisions sont réévaluées après action. Ce n'est pas la politique Python à l'identique, pas une résolution exhaustive ni une optimisation garantie. La négociation automatique est limitée aux robots entre eux, offre 1 contre 1 sur cartes publiées volontairement, au plus une transaction proposée par tour par le robot actif ; un humain peut initier un échange avec un robot ou un autre humain. Les agents ne négocient pas encore explicitement une protection contre paiement, et ne proposent pas spontanément des échanges à un humain. Le moteur conserve les choix explicites de réaction, chasse, sacrifice et enchantement du joueur humain. Sur 25 étages, la valorisation des compétences tient compte du chemin restant en unités de la tour historique (15 étages), sans augmenter la profondeur de recherche. Les deux RNG sont différents : une même graine reproduit une partie dans un moteur, pas le même mélange Python/JS. L'ordre des réactions humaines peut différer des décisions heuristiques Python, tout comme les choix E3. Les échanges et les coûts physiques utilisent des identifiants d'espèce, avec multiplicité et conservation vérifiées.
-
-## Tests et reproduction
-
-Node.js (sans dépendance npm) :
-```
-node v2/tests.cjs
-node v2/experimental-tests.cjs
-node v2/parity-tests.cjs
-node v2/modes-tests.cjs
-node v2/simulation-tests.cjs
-```
-`parity-fixtures.json` provient du moteur Python Roche de référence : 14 scénarios avec pioches ordonnées et états initiaux identiques. Pour régénérer les données à partir de cette archive Python décompressée : `python v2/parity-fixtures.py /chemin/Telemens_Roche`. Les tests comparent positions, mains (joueur actif après récompenses, toutes pour les tests sans transition de tour), collections, compétences, nombre de récompenses. Ils ne constituent pas une preuve de parité intégrale. Le test robot 105 parties couvre 21 configurations x 5 nombres de joueurs, deux niveaux ; il teste la boucle de choix/action, pas les négociations de l'interface ni les taux de victoire à l'équilibre.
-
-Navigateur : `python v2/browser-tests.py` avec Playwright et Chromium installés. L'environnement de vérification bloquait URL locales et presse-papier natif ; l'HTML assemblé est chargé dans Chromium, le stockage et le presse-papier sont remplacés uniquement dans le test. Le test réseau utilise deux contextes de page iframe et un transport PeerJS simulé. Le mode Avancé, sa hauteur 25 et Gardien seuil 3 sont vérifiés avant/après lancement. Aucun test de parité Python à 25 étages : R8-wide est fourni en Python sur 15 étages, et la hauteur 25 est une nouvelle expérience web. Le protocole réel WebRTC, l'accès CDN et la copie native doivent être validés en conditions réelles sur GitHub Pages ; aucun déploiement n'a été effectué. La reconnexion d'une salle réelle n'a pas été validée de bout en bout dans cette campagne. Consulter `TEST_RESULTS.txt` pour les sorties effectives et `simulation-results.json` pour les graines, profils de difficulté, résultats et compteurs.
-
-## Fichiers
-
-- `engine.js` : état et actions V2, conservation, log/replay.
-- `variants.js` / `catalogue_v07.json` : paramètres/presets, catalogue permanent.
-- `experimental.js` : résolution des variantes, coûts, talents, Roche.
-- `agents.js` : profils et planification limitée.
-- `ui-rules.js` / `app.js` / `style.css` / `index.html` : interface.
-- `network.js` : P2P hôte autoritaire, synchronisation des paramètres et choix, export intégral par morceaux.
-- `catalogue.js` / `art.js` / `assets-map.js` / `assets/` : catalogue et illustrations historiques.
-- `build.py` : assemblage facultatif HTML local.
-- Scripts de tests et résultats : ci-dessus.
-
-## Sources et différences de version
-
-`references/` contient les fichiers Python de référence inspectés (configuration R8-wide, V0.7 et SPEC_HTML). La hauteur 25, les modes et les interrupteurs duels/pièges/bonus sont des extensions web à tester, pas de nouveaux résultats Python. Aucune nouvelle carte ou compétence n’a été créée. Les tests de parité historiques sont inchangés et ne démontrent pas la parité complète.
+Voir `TEST_RESULTS.txt`, `test-logs/` et `CHANGES.md`. Les scripts Node peuvent être exécutés sans navigateur. `python browser-tests.py`, `python lobby-tests.py` et `python mobile-tests.py` exigent Playwright et Chromium ; le transport et le presse-papier y sont simulés. `python rtc-test.py` effectue une tentative WebRTC réelle avec signalisation locale (pas PeerJS cloud), et `python static-test.py` vérifie les ressources et tente l'ouverture directe d'une URL interceptée. Aucun test simulé n'est présenté comme preuve du fonctionnement WebRTC réel. Les sources Python/export V0.8 et les guides précédents restent dans `references/` et les fichiers JSON ; aucune modification d'équilibrage n'a été apportée.

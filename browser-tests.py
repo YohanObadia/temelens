@@ -14,7 +14,7 @@ with tempfile.TemporaryDirectory() as d:
 # Mount the in-memory HTML directly; replace clipboard/storage/history in this test only.
 TEST_SHIM=r"""<script>
 window.__copied='';Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.__copied=text},readText:async()=>window.__copied}});
-const store=new Map();Object.defineProperty(window,'localStorage',{value:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)}});
+const store=window.frameElement?(parent.__testStores??=new Map()).get(window.frameElement.id)||(()=>{let m=new Map();parent.__testStores.set(window.frameElement.id,m);return m})():new Map();Object.defineProperty(window,'localStorage',{value:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)}});
 Object.defineProperty(window,'sessionStorage',{value:{getItem:k=>store.get('s'+k)??null,setItem:(k,v)=>store.set('s'+k,String(v)),removeItem:k=>store.delete('s'+k)}});
 history.replaceState=()=>{};
 </script>"""
@@ -28,7 +28,7 @@ function id(){return Math.random().toString(36).slice(2)+Date.now()}
 class Emitter { constructor(){this.handlers={}} on(k,fn){(this.handlers[k]??=[]).push(fn);return this} emit(k,...a){for(let fn of this.handlers[k]||[])fn(...a)} }
 class Conn extends Emitter {constructor(key,local,remote){super();this.key=key;this.local=local;this.remote=remote;this.open=false;conns.set(key,this)} send(m){if(!this.open)throw Error('Closed');bus.postMessage({kind:'data',key:this.key,from:this.local,to:this.remote,m})} close(){if(!this.open)return;this.open=false;bus.postMessage({kind:'close',key:this.key,from:this.local,to:this.remote});this.emit('close')}}
 class Peer extends Emitter {constructor(name){super();this.id=name||id();this.open=false;peers.set(this.id,this);setTimeout(()=>{this.open=true;this.emit('open',this.id)},10)} connect(remote){let key=id(),c=new Conn(key,this.id,remote);bus.postMessage({kind:'connect',key,from:this.id,to:remote});return c} destroy(){this.open=false;for(let c of conns.values())if(c.local===this.id)c.close();peers.delete(this.id);this.emit('close')} reconnect(){this.open=true;this.emit('open',this.id)} }
-bus.onmessage=({data:m})=>{let p=peers.get(m.to);if(!p)return;if(m.kind==='connect'){let c=new Conn(m.key,p.id,m.from);c.open=true;p.emit('connection',c);bus.postMessage({kind:'ack',key:m.key,from:p.id,to:m.from});c.emit('open');return}let c=conns.get(m.key);if(!c)return;if(m.kind==='ack'){c.open=true;c.emit('open')}if(m.kind==='data')c.emit('data',m.m);if(m.kind==='close'){c.open=false;c.emit('close')}};window.Peer=Peer;
+bus.onmessage=({data:m})=>{let p=peers.get(m.to);if(!p)return;if(m.kind==='connect'){let c=new Conn(m.key,p.id,m.from);c.open=true;p.emit('connection',c);bus.postMessage({kind:'ack',key:m.key,from:p.id,to:m.from});c.emit('open');return}let c=conns.get(m.key);if(!c)return;if(m.kind==='ack'){c.open=true;c.emit('open')}if(m.kind==='data')c.emit('data',m.m);if(m.kind==='close'){c.open=false;c.emit('close')}};window.Peer=Peer;window.__dropTransport=()=>{for(const c of conns.values())if(c.open)c.close()};
 })();'''
 
 def check(cond, msg):
@@ -43,7 +43,7 @@ with sync_playwright() as pw:
     ctx=browser.new_context(viewport={'width':1366,'height':900},color_scheme='dark',permissions=['clipboard-read','clipboard-write'])
     errors=[]
     def track(p):p.on('pageerror',lambda e: errors.append(str(e)));return p
-    page=track(ctx.new_page());load(page);page.wait_for_selector('[data-mode=discovery]')
+    page=track(ctx.new_page());load(page);check(page.locator('#createOnline').is_visible() and page.locator('#joinOnline').is_visible() and page.locator('#localGame').is_visible(),'Accueil : trois points d’entrée');page.locator('#localGame').click();page.wait_for_selector('[data-mode=discovery]')
     check(page.locator('[data-mode=discovery]').get_attribute('aria-pressed')=='true' and not page.locator('#customRules').is_visible(),'Découverte par défaut, options techniques masquées')
     check('compétences individuelles et coûts spéciaux sont désactivés' in page.locator('#setupGuideBody').text_content(),'UX : guide express Découverte avant partie')
     page.locator('#numPlayers').select_option('2');page.locator('#startGame').click();page.wait_for_selector('.choice-option');page.locator('.choice-option').filter(has_text='Garder tous').click();page.wait_for_function('!busy');pause(page)
@@ -61,7 +61,7 @@ with sync_playwright() as pw:
     page.locator('#helpPreference').click();check(page.evaluate("document.body.classList.contains('help-minimal')"),'UX : aide discrète activable')
     page.locator('#helpPreference').click();page.locator('#closeGuide').click()
     page.locator('#flags .flag').filter(has_text='Chasse').hover();check('Une chasse normale par tour' in page.locator('#uxTooltip').inner_text(),'UX : tooltip au survol')
-    page.locator('#newBtn').click()
+    page.locator('#newBtn').click();page.locator('#localGame').click()
     page.locator('[data-mode=advanced]').click();check(page.locator('#modeSummary').inner_text()=='Avancé · 25 étages' and page.evaluate('readRules().rock_ally_threshold')==3,'Avancé R8-wide à 25 étages')
     page.locator('#showActiveRules').click();check('Résonance oui' in page.locator('#activeRulesSummary').inner_text(),'consultation des règles actives')
     page.locator('#customizeMode').click();check(page.locator('#customRules').is_visible() and page.evaluate('readRules().mode')=='custom' and page.evaluate('readRules().height')==25,'personnaliser conserve les réglages Avancé')
@@ -86,7 +86,7 @@ with sync_playwright() as pw:
     replay=json.loads(page.evaluate('navigator.clipboard.readText()'))
     check(replay['config']['height']==20 and len(replay['publicLog'])==page.evaluate('game.log.length'),'payload JSON exhaustif transmis au presse-papier simulé')
     # Test new opening and skill display, single human / robot.
-    page.locator('#newBtn').click();page.locator('[data-mode=advanced]').click();page.locator('#numPlayers').select_option('2');page.locator('#startGame').click();page.wait_for_selector('.choice-option');page.locator('.choice-option').filter(has_text='Convertir').first.click();page.wait_for_function('!busy');pause(page)
+    page.locator('#newBtn').click();page.locator('#localGame').click();page.locator('[data-mode=advanced]').click();page.locator('#numPlayers').select_option('2');page.locator('#startGame').click();page.wait_for_selector('.choice-option');page.locator('.choice-option').filter(has_text='Convertir').first.click();page.wait_for_function('!busy');pause(page)
     check(page.locator('#tower .floor').count()==26 and page.locator('#towerNav').is_visible(),'25 étages réels et navigation visible')
     check(page.evaluate('game.players[0].hand.some(c=>isMonster(c))'),'conversion initiale facultative dans vraie interface')
     check(page.evaluate('game.config.rock_ally_threshold')==3,'Gardien seuil 3 du mode Avancé')
@@ -130,34 +130,59 @@ with sync_playwright() as pw:
     root.evaluate("""() => {window.__sendTestMessage=(from,m)=>{for(let f of document.querySelectorAll('iframe'))if(f.contentWindow!==from)setTimeout(()=>f.contentWindow.__receiveTestMessage?.(m),0)}}""")
     nethtml=HTML.replace('<body>','<body>'+TEST_SHIM+'<script>'+MOCK_PEER+'</script>',1)
     root.evaluate("html=>{document.querySelector('#host').srcdoc=html;document.querySelector('#guest').srcdoc=html}",nethtml)
-    root.wait_for_function("document.querySelector('#host').contentDocument.querySelector('#setupOnline') && document.querySelector('#guest').contentDocument.querySelector('#setupOnline')")
+    root.wait_for_function("document.querySelector('#host').contentDocument.querySelector('#createOnline') && document.querySelector('#guest').contentDocument.querySelector('#joinOnline')")
     host=root.locator('#host').element_handle().content_frame();guest=root.locator('#guest').element_handle().content_frame()
     root.set_default_timeout(10000)
-    host.locator('#setupOnline').click();host.locator('#onlineName').fill('Hôte');host.locator('#createOnline').click();host.wait_for_selector('.roomcode');host.wait_for_function("document.querySelector('#networkStatus').textContent.includes('établie')")
-    code=host.locator('.roomcode').inner_text();guest.locator('#setupOnline').click();guest.locator('#onlineName').fill('Invité');guest.locator('#roomCode').fill(code);guest.locator('#joinOnline').click();guest.wait_for_function("document.querySelector('.network-roster')?.textContent.includes('Invité')")
-    host.locator('[data-mode=advanced]').click();host.locator('#onlineBots').select_option('1');host.locator('#onlineProfile').select_option('builder')
+    host.locator('#onlineName').fill('Hôte');host.locator('#createOnline').click();host.wait_for_selector('.roomcode');host.wait_for_function("document.querySelector('#networkStatus').textContent.includes('établie')")
+    code=host.locator('.roomcode').inner_text()
+    check(len(code)==8 and host.locator('#startOnline').is_disabled() and 'En attente' in host.locator('#launchHint').inner_text(),'Salon : code opérationnel, lancement bloqué pour place vacante')
+    host.locator('#copyCode').click();check(host.evaluate('window.__copied')==code,'Salon : copie du code (presse-papier simulé)')
+    host.locator('#copyLink').click();check(host.evaluate('window.__copied')=='https://yohanobadia.github.io/temelens/?room='+code,'Salon : lien officiel à la racine')
+    check(host.evaluate("P2P.inviteCode(window.__copied)")==code,'Salon : détection du code dans le lien')
+    host.locator('#addHuman').click();check(host.locator('#lobbyRoster .lobby-row').count()==3,'Salon : ajouter place humaine')
+    host.locator('[data-toggle="2"]').click();check('Robot 1' in host.locator('#lobbyRoster').inner_text(),'Salon : convertir place humaine en robot')
+    host.locator('[data-toggle="2"]').click();check('Place disponible' in host.locator('#lobbyRoster .lobby-row').nth(2).inner_text(),'Salon : convertir robot en place humaine')
+    host.locator('[data-remove="2"]').click();check(host.locator('#lobbyRoster .lobby-row').count()==2,'Salon : supprimer place')
+    guest.locator('#joinOnline').click();guest.locator('#onlineName').fill('Invité');guest.locator('#roomCode').fill('NOPE');guest.locator('#joinOnline').click();check('8 caractères' in guest.locator('#networkStatus').inner_text(),'Salon : code invalide refusé');guest.locator('#roomCode').fill(code);guest.locator('#joinOnline').click();guest.wait_for_function("document.querySelector('#lobbyRoster')?.textContent.includes('Invité')")
+    host.locator('[data-mode=advanced]').click();host.locator('#addBot').click();host.locator('#botDetails summary').click();host.locator('#onlineProfile').select_option('builder')
     guest.wait_for_function("document.querySelector('.active-rules-summary')?.textContent.includes('25 étages')")
-    check('1 robot(s)' in guest.locator('.active-rules-summary').inner_text(),'P2P : configuration et robot visibles avant lancement')
+    check('Robot 1' in guest.locator('#lobbyRoster').inner_text(),'P2P : configuration et robot visibles avant lancement');check(guest.locator('[data-mode]').count()==0 and guest.locator('#startOnline').count()==0,'Salon : invité en lecture seule')
     host.locator('#startOnline').click();host.wait_for_selector('.choice-option');host.locator('.choice-option').filter(has_text='Garder tous').click();guest.wait_for_selector('.choice-option');guest.locator('.choice-option').filter(has_text='Convertir').first.click()
     host.wait_for_function('game && !busy && !game.openingPending');guest.wait_for_function('game && !busy && !game.openingPending')
     check(guest.evaluate('game.config.height')==25 and guest.evaluate('game.config.mode')=='advanced' and guest.evaluate('game.config.rock_ally_threshold')==3 and guest.evaluate('game.players[2].profile')=='builder','P2P : paramètres et profil synchronisés')
     check(guest.evaluate('game.players[1].hand.some(c=>isMonster(c))'),'P2P : choix initial invité transféré à l’hôte')
-    host.locator('#endBtn').click();guest.wait_for_function('game.active===1 && !busy');check(guest.locator('#endBtn').is_enabled(),'P2P : transition vers tour invité')
+    host.locator('#endBtn').click();guest.wait_for_function('game.active===1 && !busy && P2P.connected && !document.getElementById("endBtn").disabled');check(guest.locator('#endBtn').is_enabled(),'P2P : transition vers tour invité')
     # guest legally converts a power, host authority validates; replay via guest clipboard
     guest.evaluate('''() => {let a=game.legal().find(a=>a.type==='convert');if(!a)throw Error('no convert');execute(a)}''');host.wait_for_function('game.flags.converted && !busy');guest.wait_for_function('game.flags.converted && !busy')
     check(guest.evaluate('game.flags.converted') and host.evaluate('game.flags.converted'),'P2P : action invitée appliquée une seule fois')
-    guest.locator('#exportReplayBtn').click();guest.wait_for_function("document.querySelector('#toast').textContent.includes('copiée')")
-    netreplay=json.loads(guest.evaluate('navigator.clipboard.readText()'))
-    check(len(netreplay['publicLog'])==host.evaluate('game.log.length'),'P2P : payload de copie complet depuis l’invité')
-    check(netreplay['finalState']['players'][0]['hand'][0] is not None,'P2P : données privées non masquées dans replay')
+    check(guest.locator('#exportReplayBtn').is_disabled() and guest.evaluate('game.seed===null'),'P2P : diagnostic privé non transmis avant la fin')
     # Host triggers a legal attack on the robot; remote human can defend it.
     host.evaluate('''() => {paused=true;clearTimeout(botTimer);function pull(c,j,col=false){let p=game.players[j];if(col&&p.col.includes(c))return;for(let a of [p.hand,game.deck,...game.monsters,...game.players.filter(x=>x!==p).map(x=>x.hand)]){let k=a.indexOf(c);if(k>=0){a.splice(k,1);(col?p.col:p.hand).push(c);return}}throw Error('missing '+c)}for(let c of [0,1])pull(c,0,true);pull(FIRE,0);for(let c of [12,13])pull(c,1,true);pull(WALL,1);let q=game.players[2];for(let c of q.hand.filter(c=>[WALL,FORT,SHIELD].includes(c))){q.hand.splice(q.hand.indexOf(c),1);game.deck.push(c)}game.active=0;game.newTurn();game.players[0].pos=4;game.players[1].pos=2;q.pos=7;for(let p of game.players)p.record=Math.max(p.record,p.pos);game.flags.startPos=4;game.check();P2P.publish();let a=game.legal().find(a=>a.type==='power'&&a.c===FIRE&&a.arg===2);if(!a)throw Error('attaque absente');execute(a)}''')
     guest.wait_for_selector('.choice-option');check('Combustion' in guest.locator('.decision-context').inner_text() and 'Hôte' in guest.locator('.decision-context').inner_text(),'UX P2P : métadonnées publiques de réaction synchronisées')
     guest.locator('#inspectBoard').click();guest.wait_for_selector('#pendingDecision');host.evaluate('P2P.publish()');guest.wait_for_timeout(300)
     check(guest.locator('#resumeDecision').is_visible() and not guest.locator('#modal').is_visible() and host.evaluate('busy && game.players[2].pos===7'),'UX P2P : republier un état ne rouvre pas une décision masquée')
     guest.locator('#players [data-inspect="0"]').click();check('Hôte' in guest.locator('#collectionsHeading').inner_text() and guest.evaluate('game.players[0].hand.every(c=>c===null)'),'UX P2P : inspection publique sans dévoiler la main adverse')
-    guest.locator('#resumeDecision').click();guest.locator('.choice-option').filter(has_text='Rempart').click();host.wait_for_function('!busy');guest.wait_for_function('!busy')
+    guest.evaluate('window.__dropTransport()');host.wait_for_function('!P2P.connected');guest.wait_for_function('P2P.connected && document.querySelector("#modal").open',timeout=12000)
+    check(guest.evaluate('P2P.seat===1') and 'Combustion' in guest.locator('.decision-context').inner_text(),'Reconnexion : même siège et décision distante restaurée')
+    guest.locator('.choice-option').filter(has_text='Rempart').click();host.wait_for_function('!busy');guest.wait_for_function('!busy')
     check(host.evaluate('game.players[2].pos===7 && game.flags.defenseRewards.includes(1)') and guest.evaluate('game.players[2].pos===7'),'UX P2P : reprise et réponse unique, état synchronisé')
+    # simulate page refresh by reloading same iframe and preserving browser storage test double
+    before_hand=guest.evaluate('JSON.stringify(game.players[1].hand)')
+    guest.evaluate('window.__dropTransport()');host.wait_for_function('!P2P.connected')
+    root.evaluate('html=>{document.querySelector("#guest").srcdoc=html}',nethtml)
+    guest=root.locator('#guest').element_handle().content_frame();guest.wait_for_function('P2P.connected && game && P2P.seat===1',timeout=15000)
+    check(guest.evaluate('JSON.stringify(game.players[1].hand)')==before_hand and host.evaluate('game.players.length===3'),'Reconnexion : rechargement simulé, main et siège restaurés')
+    # force a valid terminal state for lifecycle testing, not a played match
+    host.evaluate('''() => {paused=true;game.players[0].pos=game.height;game.checkWin();P2P.publish();victory()}''');guest.wait_for_selector('#victoryExport')
+    guest.locator('#victoryExport').click();guest.wait_for_function('window.__copied.startsWith("{")')
+    netreplay=json.loads(guest.evaluate('window.__copied'))
+    check(len(netreplay['publicLog'])==host.evaluate('game.log.length') and netreplay['finalState']['players'][0]['hand'][0] is not None,'P2P : replay diagnostic intégral après partie, sans obfuscation')
+    old_seed=host.evaluate('game.seed');host.locator('#again').click();guest.wait_for_selector('#guestReady')
+    check(host.locator('#startOnline').is_disabled() and host.locator('.roomcode').inner_text()==code,'Revanche : même code, attente de disponibilité')
+    guest.locator('#copyPrevious').click();guest.wait_for_function('window.__copied.startsWith("{")');check(guest.locator('#copyPrevious').is_visible(),'Revanche : replay précédent disponible au salon')
+    guest.locator('#guestReady').click();host.wait_for_selector('.choice-option');host.locator('.choice-option').filter(has_text='Garder tous').click();guest.wait_for_selector('.choice-option');guest.locator('.choice-option').filter(has_text='Garder tous').click();host.wait_for_function('!busy && P2P.match===2');guest.wait_for_function('!busy && P2P.match===2')
+    check(host.evaluate('game.seed')!=old_seed and host.evaluate('game.round===1 && game.turn===1') and guest.evaluate('game.players.length===3 && game.config.height===25'),'Revanche : nouvelle graine, état neuf, paramètres et participants conservés')
+    host.evaluate('''() => {paused=true;game.players[0].pos=game.height;game.checkWin();P2P.publish();victory()}''');guest.wait_for_selector('#victoryExport');host.locator('#modifyAgain').click();guest.wait_for_selector('#guestReady');host.locator('[data-mode=discovery]').click();guest.wait_for_function('document.querySelector("#guestRules")?.textContent.includes("15 étages")');guest.locator('#guestReady').click();host.wait_for_function('!document.querySelector("#startOnline").disabled');host.locator('#startOnline').click();host.wait_for_selector('.choice-option');host.locator('.choice-option').filter(has_text='Garder tous').click();guest.wait_for_selector('.choice-option');guest.locator('.choice-option').filter(has_text='Garder tous').click();host.wait_for_function('!busy && P2P.match===3');guest.wait_for_function('!busy && P2P.match===3')
+    check(host.evaluate('game.config.height===15 && game.turn===1') and guest.evaluate('game.config.height===15'),'Revanche : deuxième partie suivante avec règles modifiées et mêmes connexions')
     check(not errors,'aucune exception JavaScript navigateur : '+str(errors))
     browser.close()
-

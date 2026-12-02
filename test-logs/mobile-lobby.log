@@ -1,0 +1,15 @@
+PASS Salon mobile : aucun débordement horizontal à 390 px
+PASS Salon : deux invités, ajout automatique d’une place humaine
+PASS Salon : pseudo de l’hôte synchronisé
+PASS Salon : capacité maximum de six participants
+PASS Salon : septième participant refusé sans duplication
+PASS Salon : déconnexion bloque le lancement
+PASS Salon : reconnexion même siège, pas de doublon
+PASS Salon : départ volontaire et retour accueil
+PASS Salon : réessai après libération d’une place
+PASS Salon : retrait d’un participant et réindexation synchronisée
+PASS P2P : partie à deux humains démarrée et sièges corrects
+PASS P2P : nouvel invité refusé pendant une partie
+PASS Salon : fermeture hôte explicite, pas de migration silencieuse
+PASS P2P : partie avec un humain et un robot
+PASS Aucune exception navigateur : []
