@@ -1,0 +1,29 @@
+PASS D2 : montée de 3 = 1 ; deux mouvements distincts = 2
+PASS D2 : 4→6→4→6 puis chute sous le départ = 2
+PASS D2 : déplacement imposé, mouvement hors tour et tentative nulle ne comptent pas
+PASS D2 : Tourbillon atomique, une seule montée du joueur actif
+PASS D3 : allers-retours récompensent uniquement une progression finale
+PASS A0 : ancienne altitude record non récompensée
+PASS B : conversion facultative avant la pioche normale, une fois, même élément
+PASS C1 : talents automatiques indépendants de l’identité
+PASS C2 : choix garanti à trois, neutralisation et restauration sans deuxième acquisition
+PASS C2 : seuil 4 distinctes actives
+PASS C3 : identité, seuil sans terrain, neutralisation et éveil
+PASS D1 : pouvoir du même élément bloque le talent ; la conversion ne le bloque pas
+PASS C3 : Fulgar peut déclencher une ascension de fin de tour avant D3
+PASS E2a / E2b : sacrifice tout élément ou même élément, coût atomique
+PASS E2b : même espèce en double peut être sacrifiée
+PASS E3 : remplacement atomique, sans progrès, ancrage ni bonus de seuil
+PASS E1 + E4 + E5 : force, rareté, précondition combinables
+PASS Tour 10/20 : composition, limites, victoire
+PASS Élan : aucun gain immédiat au déblocage, +2 au cycle suivant, D3 ensuite
+PASS Élan : attaque absorbée prive de conversion ; réarmement à la fin
+PASS Élan pioche : 1 pouvoir, pas de déplacement ; neutralisation invalide la réserve
+PASS Gardien : intervient pour un tiers, pioche, une fois par cycle
+PASS Gardien élargi : empêche neutralisation, à 2 joueurs aucun tiers
+PASS Reconstruction : récupère un sacrifice réellement payé, pas les autres défausses
+PASS Rempart actif : prépare Élan non cumulable, conversion au tour suivant
+PASS Interception : prend le recul restant, sans cascade
+PASS Planificateur : pas de lecture des cartes adverses et victoire déterministe
+PASS Snapshot et replay conservent options, compétences, journal, statistiques
+28 scénarios expérimentaux réussis

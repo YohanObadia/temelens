@@ -1,0 +1,23 @@
+PASS 120 cartes, main initiale et 15 étages équilibrés
+PASS conversion locale, choix du second monstre et limite
+PASS premier monstre ne déplace pas; second avance
+PASS ancrage + bonus 3/4 sur le même tour, différés et plafonnés
+PASS record individuel: exploration et non répétition après recul
+PASS quota d’action normale et affinité terrain
+PASS condition hybride et Confluence +1
+PASS Résonance 3/1: deux cartes, trois pioches, +1 et E1
+PASS Résonance Trappe personnelle
+PASS Vague renforcée: déplacement vers soi et vol
+PASS Rempart bloque recul réel de deux et pioche deux
+PASS Brasier, neutralisation et éveil
+PASS recyclage: pas de récupération pendant le tour
+PASS échange multiple consenti et conservation
+PASS duel ouvert, perte et mouvement
+PASS sauvegarde JSON, reprise et victoire
+PASS Pickpocket normal : carte transférée, main nette stable, journal nominatif
+PASS Pickpocket renforcé : choix et conservation
+PASS Pickpocket bloqué : journal explicite, aucun transfert
+PASS Journal complet : noms des cartes, mains, pièges, replay
+PASS Vol d’un doublon : compteur de la carte augmente
+21 tests ciblés réussis
+Automate UI : 100/100 parties terminées, 11872 actions validées, max 13 rounds.

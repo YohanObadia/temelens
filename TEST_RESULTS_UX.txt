@@ -1,0 +1,15 @@
+TELEMENS V2 V0.8 UX — Résultats effectivement exécutés
+
+node tests.cjs             : 21 tests ciblés + 100/100 parties historiques (11 872 actions)
+node experimental-tests.cjs: 28 scénarios expérimentaux
+node modes-tests.cjs       : 19 tests de configuration
+node parity-tests.cjs      : 14/14 scénarios différentiels Python/JS préexistants
+node v08-tests.cjs         : 24/24 nouveaux scénarios V0.8 préexistants
+node v08-smoke.cjs         : 20/20 parties V0.8, 2 420 actions
+python browser-tests.py    : 57 contrôles PASS (31 historiques + 26 UX)
+
+Total : 106 tests/scénarios Node, 120/120 parties, 14 292 actions dans les parties automatiques, 57 vérifications navigateur. Aucun blocage ni erreur d'exécution ou de conservation signalés dans ces campagnes. Aucun test de parité complète du moteur Python V0.8 n'est revendiqué.
+
+Les nouveaux contrôles comprennent la suspension et reprise d'une chasse, la préservation des sélections multiples, le guide selon le mode, le tooltip mobile, l'inspection par nom/pion, la confidentialité hotseat, une Combustion réelle contre un tiers et une protection Rempart renforcée avec bonus, la suspension chez un invité P2P et la retransmission du même état sans réouverture ou duplication. Chromium est exécuté avec un transport PeerJS simulé et un presse-papier de test, pas avec les services publics WebRTC.
+
+Sorties brutes : test-logs-ux/.

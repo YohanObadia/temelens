@@ -1,0 +1,15 @@
+PASS D2 double ascension
+PASS D2 aller-retour puis chute
+PASS D3 retour à altitude initiale
+PASS D3 mouvement imposé
+PASS C1 talent automatique
+PASS C2 enchantement acquis
+PASS C3 identité et neutralisation
+PASS C3 silence
+PASS C3 Fulgar avant D3
+PASS E2b pose avec sacrifice
+PASS Élan +2 et récompense D3
+PASS Élan consommé par une attaque
+PASS Gardien tiers, deux créatures
+PASS Reconstruction du sacrifice
+14/14 scénarios différentiels Python / JS réussis

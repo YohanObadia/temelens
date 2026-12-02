@@ -1,0 +1,21 @@
+{"mode":"D","n":2,"seed":802102,"actions":51,"round":5,"winner":1,"error":null,"skills":0,"pivots":2}
+{"mode":"D","n":3,"seed":802116,"actions":69,"round":5,"winner":0,"error":null,"skills":0,"pivots":2}
+{"mode":"D","n":4,"seed":802130,"actions":111,"round":5,"winner":2,"error":null,"skills":0,"pivots":4}
+{"mode":"D","n":5,"seed":802144,"actions":114,"round":5,"winner":1,"error":null,"skills":0,"pivots":5}
+{"mode":"D","n":6,"seed":802158,"actions":134,"round":5,"winner":0,"error":null,"skills":0,"pivots":6}
+{"mode":"A","n":2,"seed":802167,"actions":71,"round":8,"winner":1,"error":null,"skills":17,"pivots":2}
+{"mode":"A","n":3,"seed":802181,"actions":94,"round":7,"winner":0,"error":null,"skills":13,"pivots":3}
+{"mode":"A","n":4,"seed":802195,"actions":125,"round":7,"winner":0,"error":null,"skills":18,"pivots":4}
+{"mode":"A","n":5,"seed":802209,"actions":264,"round":9,"winner":0,"error":null,"skills":35,"pivots":5}
+{"mode":"A","n":6,"seed":802223,"actions":199,"round":7,"winner":1,"error":null,"skills":21,"pivots":6}
+{"mode":"D2","n":2,"seed":802232,"actions":59,"round":6,"winner":1,"error":null,"skills":9,"pivots":2}
+{"mode":"D2","n":3,"seed":802246,"actions":89,"round":5,"winner":1,"error":null,"skills":15,"pivots":3}
+{"mode":"D2","n":4,"seed":802260,"actions":115,"round":5,"winner":3,"error":null,"skills":13,"pivots":4}
+{"mode":"D2","n":5,"seed":802274,"actions":122,"round":5,"winner":1,"error":null,"skills":7,"pivots":5}
+{"mode":"D2","n":6,"seed":802288,"actions":114,"round":4,"winner":3,"error":null,"skills":8,"pivots":4}
+{"mode":"limited","n":2,"seed":802297,"actions":55,"round":6,"winner":0,"error":null,"skills":6,"pivots":2}
+{"mode":"limited","n":3,"seed":802311,"actions":108,"round":7,"winner":2,"error":null,"skills":23,"pivots":3}
+{"mode":"limited","n":4,"seed":802325,"actions":161,"round":7,"winner":3,"error":null,"skills":24,"pivots":4}
+{"mode":"limited","n":5,"seed":802339,"actions":148,"round":7,"winner":1,"error":null,"skills":18,"pivots":5}
+{"mode":"limited","n":6,"seed":802353,"actions":217,"round":8,"winner":1,"error":null,"skills":23,"pivots":6}
+RESULT 20/20 actions 2420

@@ -1,110 +1,120 @@
-# TEMELENS — Web prototype v1.2.2 (resolution update)
+# TEMELENS V2 — Découverte, Avancé et Personnalisé (V0.7-web-modes)
 
-A static bilingual French/English browser implementation of the TEMELENS collection game. The game rules and catalogue are a JavaScript port of the recovered Python v1.1 engine and catalogue, with the latest v1.2 changes. This is a prototype for playtesting with trusted friends, not an anti-cheat or production matchmaking service.
+Prototype destiné au playtesting d'un futur jeu physique, pas à une compétition en ligne sécurisée. Version de moteur `V0.7-web-modes`, protocole P2P 5. Le dossier `v2/` est autonome pour le jeu ; le lien V1 et le favicon référencent le dépôt existant. Aucun fichier V1 n'est modifié.
 
-## Play immediately
+## Installation
 
-Open `standalone.html` in a recent browser and choose **Tester en local**. It contains the engine, catalogue, styles, icons, and interface in a single HTML file. Local play works without the internet or an HTTP server. The online mode requires internet access and works best when hosted on HTTPS (such as GitHub Pages). The multi-file source uses ES modules, which browsers may block under `file://`; use `standalone.html` for a double-click launch instead.
+Extraire l'archive à la racine du dépôt GitHub existant, accepter le remplacement des fichiers de `v2/` uniquement. Toutes les illustrations de la V2 sont incluses. Aucun npm, serveur applicatif ni compilation obligatoire. GitHub Pages sert `v2/index.html`. Les joueurs doivent actualiser la page et ouvrir une nouvelle salle (protocole 5, différent des anciennes versions). L'hôte doit rester connecté ; le service externe PeerJS doit être disponible. Pour une page locale unique : `python v2/build.py Temelens.html`. Le multijoueur et le presse-papier sont à utiliser de préférence depuis l'URL HTTPS de GitHub Pages.
 
-## Publish on GitHub Pages
+```
+git add v2/
+git commit -m "Add Discovery Advanced and Custom playtest modes"
+git push origin main
+```
 
-1. Create a GitHub repository, e.g. `temelens-game` (a public repository is the simplest option).
-2. Extract the ZIP and upload its contents into the repository root, not into a nested directory. Keep `index.html`, `style.css`, `catalogue.js`, `engine.js`, `app.js`, and `assets/` together. The test and documentation files are optional for hosting.
-3. Go to **Settings → Pages → Build and deployment**.
-4. Choose **Deploy from a branch**, `main`, and `/ (root)`, then save.
-5. Open the published URL shown by GitHub Pages, normally `https://YOUR-USERNAME.github.io/temelens-game/`. No Node build, Python runtime, API key, database, or custom server is required.
+## Utilisation
 
-Alternatively, upload only `standalone.html`, renamed to `index.html`. The same online features will be available when hosted over HTTPS. This single-file version is generated from the same source.
+Nouvelle partie : 2 à 6 joueurs, humains et robots, profils individuels ou aléatoires, graine facultative, tour de 10/15/20/25 étages, deux niveaux de robots. Même configuration dans le salon P2P avant le départ. Sélectionner un preset puis modifier librement les options avant le lancement. Les règles ne changent plus pendant la partie.
 
-## Online play
+### Trois modes
 
-- One player opens the page, enters a name, clicks **Créer une salle en ligne**, and waits for **Salle en ligne**. The room has an eight-character random hexadecimal ID.
-- Share **Copier le code** or **Copier le lien**. Friends open the same page, enter a name, and join via the code. An invitation link prefills the room ID.
-- The host chooses the game settings and clicks **Lancer la partie** once 2–6 players are connected.
-- Each player has their own browser view. Only the active player can perform ordinary actions, but other players can react, consent to deals, pick duel cards, trigger traps, etc. when prompted. A non-active player can also propose an exchange with the active player during the action phase.
-- The host must keep their browser tab open. If a guest disconnects, gameplay pauses until they return. The client attempts reconnection; a token stored in the same tab's session storage can reclaim the seat. The host cannot be migrated and refreshing/closing the host loses the game. If a guest loses their tab session entirely, a running room cannot restore their seat. There is no persistence or spectator mode.
+- **Découverte (défaut)** : 15 étages, D3, B, C0, E0, pouvoirs hybrides et Résonance désactivés. Les pouvoirs conservent leurs effets monoélémentaires normaux et renforcés. La progression, l’ancrage, les bonus de collection, les affinités, le terrain, les échanges, duels, pièges, réactions, neutralisations et éveils restent actifs. Difficulté simple proposée par défaut, modifiable.
+- **Avancé** : 25 étages, D3, B, C3, E2b, hybride et Résonance actifs ; R8-wide (`candidate_roche.json`) : Élan +2, Granito/Gardien seuil 3 et élargi, Titanroc/Reconstruction seuil 3. Force, rareté et restriction inchangées/désactivées. Interception et pouvoirs Roche actifs expérimentaux désactivés. Difficulté avancée proposée par défaut, modifiable. 5 cases de chaque élément + départ neutre, même distribution de cartes.
+- **Personnalisé** : options complètes dont hauteur 10/15/20/25, anciens presets, Gardien seuil 2/3/4, et options ci-dessous. Modifier un paramètre mécanique convertit un mode fixe en personnalisé ; le bouton dédié conserve ses valeurs. Réglages figés au départ et envoyés par l’hôte. Le JSON copié inclut `config.mode`, `config.preset` et les paramètres effectifs.
 
-### Serverless architecture: precise meaning
+La précédente V2 intégrale est accessible à `v2/historique/` via le lien V2 historique (sauvegarde séparée et protocole P2P 4). Le nouveau moteur conserve aussi le preset V2 stable dans Personnalisé. La V1 n’est pas modifiée.
 
-GitHub Pages serves static assets only. PeerJS (pinned browser CDN release 1.5.5) connects the host and guest browsers with WebRTC data channels using its public cloud signaling service. The signaling service maps peer IDs and negotiates connections. STUN/TURN infrastructure can be involved in establishing or relaying WebRTC connections; restrictive networks may need a relay and can fail without a suitable one. No custom backend is deployed or stores game state. Automatic joining with a short ID is not possible with a strictly zero-infrastructure web page, because peers need a way to discover one another. The offline local mode does not load PeerJS at all.
+### Presets expérimentaux (mode Personnalisé)
 
-The host is authoritative: it owns the deck, rules, random generator, and all private data, and validates every action and response against the rules. Guests receive only their filtered observation and their own legal decisions. Duel selections are not disclosed before both have selected. Ordinary peer-to-peer clients cannot inspect opposing hands through the transmitted state, but the host can inspect game memory, and a determined player could infer information through timing or game events. This is not a competitive anti-cheat system. The optional fixed seed is not sent to guests.
+- V2 stable : A0/C0, distribution historique, aucun coût, aucun nouveau pouvoir ou compétence. Règles historiques, mais les robots et l'interface sont mis à jour.
+- D2, D3, distribution B, C1, C2, C3 seuls ; sacrifice E2b ; rareté E4.
+- V0.7 finaliste Python : D3 + B + C3 + E2b, restriction désactivée, force et rareté originales.
+- Roche (ancien preset, seuil 2) : finaliste V0.7 + Élan +2, Gardien sur Granito dès 2 actives (neutralisation incluse), Reconstruction sur Titanroc dès 3 actives. Ce preset correspond à la précédente version web, pas à R8-wide.
+- Roche laboratoire : même preset + usages actifs et interception expérimentaux. Ces deux mécaniques n'ont pas été simulées en Python. Elles sont indépendantes.
 
-See https://peerjs.com/client/faq and https://peerjs.com/client/api/peer for the transport's behavior. Public signaling, CDN, STUN/TURN and GitHub availability are outside this project's control.
+### Options techniques
 
-## Default rules
+| Champ | Valeurs |
+|---|---|
+| `height` | 10, 15, 20, 25 |
+| `mode`, `preset` | mode de jeu et preset expérimental |
+| `hybrid`, `resonance` | false/true |
+| `collection_bonus` | bonus de pioche 3e/4e, progression/ancrage inchangés |
+| `trade`, `duels`, `traps` | false/true |
+| `ascent` | A0 record, D2 chaque ascension réelle, D3 progression nette |
+| `opening` | false/true : B facultative, un pouvoir supplémentaire convertible |
+| `talents` | C0/C1/C2/C3, exclusifs |
+| `enchant_threshold` | 3, 4 (C2) |
+| `silence` | D1 false/true, pour compétences C3 marquées uniquement |
+| `force` | E1 false/true : forces 3/2/1/1 |
+| `pose` | E0, E2a sacrifice en main libre, E2b même élément, E3 remplacement, E5 une créature active préalable |
+| `rarity` | E4 false/true : 5/3/3/1 copies |
+| `rock_elan` | off (Abri), draw, move |
+| `rock_elan_steps` | 1, 2 |
+| `rock_ally` | Gardien off/on |
+| `rock_ally_host` | 14 Granito, 15 Titanroc |
+| `rock_ally_threshold` | 2, 3, 4 |
+| `rock_ally_wide` | Gardien protège aussi la neutralisation |
+| `rock_rebuild` | off, draw, recover |
+| `rock_active` | expérimental : usages actifs des pouvoirs Roche |
+| `rock_intercept` | expérimental : interception volontaire |
+| `difficulty` | simple, advanced |
 
-| Setting | V1.2 |
-| --- | --- |
-| Players | 2–6 |
-| Tower | 15 elemental tiles plus start (balanced shuffled elements) |
-| Deck | 60 monsters + 60 powers (variant C doubles all V1.1 action copies) |
-| Card identities | 20 monsters + 23 powers |
-| Starting hand | 6; the randomly selected first player has 5 |
-| Normal draw | 1 each turn, from deck or top discard |
-| Recycle | optional 1:1, maximum once per turn; deck or previous top discard |
-| Collection progression | cumulative 0 / 1 / 2 / 4 / 7 per element |
-| Duels | 1 free per active turn, on shared elemental tile |
-| Trades | enabled; gifts, requests, consent; active player involved |
-| Traps | 1 per player, bluff enabled, optional triggering, pre-trigger negotiation |
+La désactivation des duels et pièges conserve les cartes Défi ouvert/Trappe/Filet pour chasse ou recyclage. Neutralisation et éveil restent indissociables des pouvoirs existants : pas de sélecteur présenté (pas de comportement alternatif validé pour Brasier et Forteresse). Les réactions restent actives. Les coûts, la force, la rareté et la restriction sont applicables en C3 seulement. Le moteur normalise les options incohérentes en désactivant ces options hors C3. Les deux expérimentations Roche actives peuvent également être essayées sans C3. La force, la rareté et un coût peuvent être combinés. Les coûts concernent les espèces historiquement aux slots 3/4, même si les nouvelles compétences Roche sont débloquées à des seuils plus bas. Le catalogue Python source est dans `catalogue_v07.json` ; `variants.js` contient la définition utilisée dans le navigateur, avec les surcharges Roche. Les identifiants 0–19 et 20–42 sont conservés.
 
-For recycle-to-discard, the previously visible top is taken before the sacrifice is put down. The sacrifice is never the card directly recovered. For ordinary deck draws, if the draw pile is exhausted, the discard is reshuffled, as in the Python engine. A sacrifice can re-enter this reshuffled deck. Powers which draw cards use the normal draw pile, not the top-discard option. The rule engine allows multiple legal actions in a turn, with the configured caps on recycling and free duels.
+## Résolution des nouvelles règles
 
-The lobby exposes all parameters listed above plus custom progression, explicit tile sequence, random seed, starting player penalty, number of normal draws, multiplier for powers, recycle cost/limit, free-duel limit, and toggles for exchanges, discard draws, traps, bluff and trap negotiation. The first player is randomly selected. The default configuration is restored with the reset button.
+A0 conserve la règle stable de record. D2 enregistre toutes les hausses propres au joueur actif, effectivement réalisées, avant réaction d'arrivée/piège ; un échange de positions est atomique. Aucune limite du nombre de récompenses. D3 teste l'altitude finale du joueur actif par rapport au début de son tour, quelle que soit l'origine de la hausse. Les montées gagnantes ne distribuent pas de récompense supplémentaire. Les récompenses sont différées ; les montées de compétence comptent aussi.
 
-## Interface
+B : distribution 4/5, un pouvoir supplémentaire à chaque joueur, décision facultative de convertir un pouvoir monoélémentaire en une créature aléatoire du même élément. Défausses initiales rendues accessibles avant le premier tour. La créature rejoint la main. La conversion normale reste disponible.
 
-Select one or more cards in your hand. The engine provides legal operations for the selection. Select distinct monsters of the same element to collect them in a single movement. Select a power to see its legal targets and available enhanced effects. Select a card to set a trap (when bluffing is enabled) or recycle. Select a monster of the proper element to reactivate a neutralized monster. Use the duel button when a compatible opponent shares your tile, and the trade button to propose a consensual exchange. The discard catalogue is public; opponents' hands and trap types are hidden. The complete card catalogue and quick rules are available from the top bar.
+Les compétences C1/C2/C3 reposent sur le nombre de créatures distinctes actives, sans bonus du terrain. La neutralisation désactive le porteur et éventuellement d'autres compétences ; l'éveil restaure les effets. C2 garde l'enchantement choisi en mémoire même si désactivé ; acquisition non répétable. C3 : une compétence par espèce porteuse. Une chute ne supprime pas les collections. D1 compte une utilisation effective de pouvoir durant son propre tour, même annulé, y compris les réactions et déclenchements de piège ; pas de défausse, conversion, pose de piège non déclenché ou talent. Les effets éligibles de fin de tour sont pris en snapshot (pas de cascade). Les effets de Tourbillon ne déclenchent pas `power_move`, conformément à la catégorie `swap` du Python.
 
-The interface, cards, rules, decisions and resolution history are available in French and English. Choose FR or EN in the header at any time. Language is local to each browser; mixed-language rooms share the same gameplay IDs. Creature names remain unchanged. Each element has an original SVG icon and color; power cards with no element use the neutral icon. There are no separate monster illustrations in this initial prototype. Trade and trap promises can be negotiated verbally alongside the game; the app implements card transfer consent, not a binding future promise or voice/text chat.
+E2 : la carte sacrifiée est distincte physiquement de celle posée, un doublon de même espèce est légal. E3 : remplacement atomique, sans mouvement, ancrage ni bonus de collection. La neutralisation du remplacé disparaît. E5 : une créature distincte active préalable du même élément. Les espèces restent limitées à 4 par élément ; ajouter de nouvelles espèces exige de faire évoluer l'indexation des deux moteurs.
 
-## Resolution playback and audit history (v1.2.2)
+### Roche
 
-The **Résolution** panel shows the current event in order. Each browser independently selects its preferred speed (default: **Animée**; preference saved locally when storage is available):
+- Élan (Rocobec) : garde passive automatique d'un étage lors d'un recul adverse, une réserve par cycle. Après déblocage, recharge à la fin de son tour ; si la réserve n'a pas été utilisée, conversion à la fin de son tour suivant, +1/+2 étages ou +1 pouvoir selon option. Consommer avant mouvement pour éviter une réutilisation contre un piège. Perte du seuil ou neutralisation annule la réserve ; pas de conversion immédiate lors de l'éveil.
+- Gardien : intervention volontaire après les réactions ordinaires, sur un tiers (ni l'attaquant ni la victime), une fois entre deux débuts de tour du gardien. Réduit de 1 le recul restant ; si option large, annule une neutralisation. Pioche un pouvoir si intervention. Si plusieurs gardiens, choix dans l'ordre cyclique du joueur actif ; premier qui accepte agit. Pas d'intervention tierce à deux joueurs.
+- Reconstruction : pioche ou récupère une carte de créature réellement sacrifiée pour un coût de pose ce tour, en fin de tour. Ne récupère pas une carte quelconque. Avec Gardien porté par Granito, Reconstruction migre sur Titanroc (seuil 3).
+- Expérimental, hors résultats Python : Rempart actif prépare une réserve non cumulable (+1/+2 au prochain tour, absorbe 1 recul). Forteresse active éveille une créature (pioche 1 si renforcée). Bouclier actif prépare une protection d'un autre joueur jusqu'au début du prochain tour du lanceur. Purification active prépare la récupération d'un sacrifice de pose en fin de tour, une fois par tour. Ces usages consomment une carte, le quota normal si non renforcé et Confluence si applicable. La protection préparée n'est pas empilable. Une interception volontaire exige au moins 2 Roche actives, une altitude suffisante et une intervention au plus par cycle ; le tiers subit le recul résiduel, ses défenses ordinaires s'appliquent, sans cascade d'interceptions. Pas de nouvelle règle d'aggro forcée ou de représailles.
 
-- **Instantanée**: jump straight to the latest state, with the full history retained.
-- **Animée**: short card reveals and token movements, approximately 420 ms per event and 550 ms for a move. Reduced-motion system preferences disable visual movement effects.
-- **Pas à pas**: click **Étape suivante** to display the next event, or **Tout afficher** to skip to the latest state. The same skip button is available during animated playback.
+Ordre : mouvement et réactions → arrivées/pièges → victoire après action. Fin de tour : snapshot d'éligibilité des compétences → Élan préparé/inné → compétences éligibles (C1/C3 ordre du catalogue, C2 ordre d'acquisition) → éventuelle Purification active → ascension(s) → ancrage et bonus → réarmement Élan → défausses disponibles → tour suivant et pioche. Un sommet atteint par une compétence arrête la partie après résolution du déplacement. Aucun plafond de farming. Watchdogs techniques : 100 actions robot dans un tour et profondeur de chaîne de pièges excessive ; erreur journalisée, non comptée comme victoire.
 
-The game engine is not delayed by presentation timers. A browser cannot send a new game action or required decision until its own playback has caught up; other browsers can have different speeds. Real decisions (e.g. trap triggers, reactions, trades, duel choices) still require the appropriate player to respond. In local mode the normal privacy handoff is maintained. The tower reflects intermediate movements and trap markers; hands, collections, affinity totals and other game controls synchronize to the latest authoritative state when playback catches up. Playback is a presentation of events, not a fully rewindable simulation.
+## Interface et analyse
 
-The **Journal** groups every top-level action with its consequences in chronological order within each expandable group; the newest action appears first. Explanations include collection thresholds, affinity calculation and required threshold, enhanced effects, targets, duel results/rewards, trap activation or decline, bluff and cancellation, and movement before/after. The history is retained for the entire browser session, not truncated to 300 events. **Exporter mon journal** downloads a JSON copy of the events visible to that player, including their private information. **Exporter public** excludes private draw, theft and trade details for sharing playtest feedback. The exports contain current positions and rule configuration (seed omitted); neither is a savegame or a deterministic replay file. Refreshing or closing the host still loses the session.
+Thème clair forcé, tour centrale, collections et potentiel adverse, nom et élément des créatures, cibles de neutralisation avec propriétaire. Choix de chasse : état déjà en main/collectée/neutralisée/nouvelle espèce et contexte de main/collection ; aperçu du coût et des compétences potentielles. Confluence indique les pouvoirs bénéficiaires. Les compétences actives, dormantes, bloquées et consommées sont visibles dans les collections et les détails de cartes. La vue développée du journal est chronologique ; la vue compacte conserve tous les événements en ordre inverse. Les mains sont affichées normalement dans l'espace personnel mais le journal et l'export révèlent tout, conformément à la mission de playtesting, également pour les invités. Aucun téléchargement de replay dans l'interface. Cliquer sur « Copier la partie complète » (durant la partie entre actions ou après victoire) puis coller le JSON dans ChatGPT. L'export inclut version, config, profils, graine, catalogue, compétences, actions, choix, pioches, transferts, états avant/après, journal et stats. Il est volontairement volumineux ; sauvegarde locale limitée par le quota du navigateur, sans troncature volontaire du journal. Statistiques visibles à la victoire, plus compteurs détaillés dans le replay. Temps écoulé réel = horloge de l’hôte (y compris pauses/attente et conversion initiale). Tours depuis acquisition = nombre de fins de tour propres depuis le déblocage, pas nombre de rounds globaux. Actions = actions principales moteur, échanges/duels détaillés séparément. La victoire interrompt le tour : le dernier tour non terminé est compté dans les tours individuels globaux, pas dans les tours terminés personnels. Les incidents sont journalisés et ne sont pas des victoires. La tour longue est défilante avec accès au sommet, à sa position et au départ.
 
-For larger histories, the host splits state messages into bounded chunks and the guest reconstructs them; state is still filtered per recipient. All players should use this updated version: a new room protocol namespace prevents mixing old and new builds. Existing rooms cannot be migrated. The Temelens branding uses a new PeerJS room-ID namespace, storage keys and history export format identifier; use the same branded build on all devices. The game rules and version remain unchanged.
+## Agents et limites de comparaison
 
-## Source map
+`agents.js` contient 21 profils et deux niveaux. Le niveau avancé évalue la main propre et l'état public, avec une recherche sélective de séquences déterministes (largeur 7, jusqu'à 4 actions) ; acquisitions inconnues évaluées par heuristique, non révélées. Les décisions sont réévaluées après action. Ce n'est pas la politique Python à l'identique, pas une résolution exhaustive ni une optimisation garantie. La négociation automatique est limitée aux robots entre eux, offre 1 contre 1 sur cartes publiées volontairement, au plus une transaction proposée par tour par le robot actif ; un humain peut initier un échange avec un robot ou un autre humain. Les agents ne négocient pas encore explicitement une protection contre paiement, et ne proposent pas spontanément des échanges à un humain. Le moteur conserve les choix explicites de réaction, chasse, sacrifice et enchantement du joueur humain. Sur 25 étages, la valorisation des compétences tient compte du chemin restant en unités de la tour historique (15 étages), sans augmenter la profondeur de recherche. Les deux RNG sont différents : une même graine reproduit une partie dans un moteur, pas le même mélange Python/JS. L'ordre des réactions humaines peut différer des décisions heuristiques Python, tout comme les choix E3. Les échanges et les coûts physiques utilisent des identifiants d'espèce, avec multiplicité et conservation vérifiées.
 
-- `index.html` — screen markup and structure
-- `style.css` — responsive layout and card styling
-- `catalogue.js` — physical deck counts, all 43 card definitions, effects and display descriptions
-- `engine.js` — asynchronous authoritative rules engine, legal action enumeration, filtered observations, card conservation, seeded shuffle, rollback
-- `app.js` — room/PeerJS transport, game UI, decisions, local hot-seat mode
-- `assets/` — logo and six element icons (SVG)
-- `build-standalone.py` — combines the static files into `standalone.html` (Python standard library only, not required to run the game)
-- `tests/engine.test.js` — Node's built-in test runner
-- `tests/browser_smoke.py` — offline Chromium UI and simulated-peer integration tests (requires Playwright and Chromium)
-- `tests/resolution_browser.py` — Chromium tests for manual/animated playback, movement, export privacy, skip, and hot-seat handoff
-- `test-results.txt`, `browser-test-results.txt`, `resolution-test-results.txt` — test output for this build
+## Tests et reproduction
 
-## Development and verification
+Node.js (sans dépendance npm) :
+```
+node v2/tests.cjs
+node v2/experimental-tests.cjs
+node v2/parity-tests.cjs
+node v2/modes-tests.cjs
+node v2/simulation-tests.cjs
+```
+`parity-fixtures.json` provient du moteur Python Roche de référence : 14 scénarios avec pioches ordonnées et états initiaux identiques. Pour régénérer les données à partir de cette archive Python décompressée : `python v2/parity-fixtures.py /chemin/Telemens_Roche`. Les tests comparent positions, mains (joueur actif après récompenses, toutes pour les tests sans transition de tour), collections, compétences, nombre de récompenses. Ils ne constituent pas une preuve de parité intégrale. Le test robot 105 parties couvre 21 configurations x 5 nombres de joueurs, deux niveaux ; il teste la boucle de choix/action, pas les négociations de l'interface ni les taux de victoire à l'équilibre.
 
-Run `npm test` with Node.js 18 or later (no npm install necessary). For the multi-file development site, run `python3 -m http.server 8000` and open `http://localhost:8000`. Regenerate the standalone after source changes with `python3 build-standalone.py`.
+Navigateur : `python v2/browser-tests.py` avec Playwright et Chromium installés. L'environnement de vérification bloquait URL locales et presse-papier natif ; l'HTML assemblé est chargé dans Chromium, le stockage et le presse-papier sont remplacés uniquement dans le test. Le test réseau utilise deux contextes de page iframe et un transport PeerJS simulé. Le mode Avancé, sa hauteur 25 et Gardien seuil 3 sont vérifiés avant/après lancement. Aucun test de parité Python à 25 étages : R8-wide est fourni en Python sur 15 étages, et la hauteur 25 est une nouvelle expérience web. Le protocole réel WebRTC, l'accès CDN et la copie native doivent être validés en conditions réelles sur GitHub Pages ; aucun déploiement n'a été effectué. La reconnexion d'une salle réelle n'a pas été validée de bout en bout dans cette campagne. Consulter `TEST_RESULTS.txt` pour les sorties effectives et `simulation-results.json` pour les graines, profils de difficulté, résultats et compteurs.
 
-The engine suite covers the 23 card effects, collection and affinity, hidden information, recycling, trap chaining/negotiation, duels, consent, victory resolution, and invalid decision rollback. It also runs 100 automated technical games with simple agents, not balance-testing agents. Browser tests exercise local gameplay, manual/animated playback, and online host/guest messaging using an in-memory PeerJS-compatible test transport. These do not validate internet signaling, ICE, NAT traversal, or live multi-device behavior. The first real deployment should be tested on two separate devices/networks.
+## Fichiers
 
-## Porting decisions and limitations
+- `engine.js` : état et actions V2, conservation, log/replay.
+- `variants.js` / `catalogue_v07.json` : paramètres/presets, catalogue permanent.
+- `experimental.js` : résolution des variantes, coûts, talents, Roche.
+- `agents.js` : profils et planification limitée.
+- `ui-rules.js` / `app.js` / `style.css` / `index.html` : interface.
+- `network.js` : P2P hôte autoritaire, synchronisation des paramètres et choix, export intégral par morceaux.
+- `catalogue.js` / `art.js` / `assets-map.js` / `assets/` : catalogue et illustrations historiques.
+- `build.py` : assemblage facultatif HTML local.
+- Scripts de tests et résultats : ci-dessus.
 
-- JavaScript uses a seeded Mulberry32 RNG, not Python's Mersenne Twister. Equal seeds reproduce a web game but will not produce the same shuffle as Python.
-- The original decision callbacks are asynchronous in the browser so that remote players can respond. The state is held until the required choices are made; no automatic timeout/pass is imposed. If someone stops responding, the game waits.
-- The V1.1 Python engine was retrieved as text from the original project, rather than as an executable archive; the browser engine is a reimplementation of those mechanics, not the Python engine itself. It has not been run against the original Python test suite for exact cross-engine equivalence.
-- The v1.2 defaults were recovered from the most recent design conversation. Card descriptions are concise UI paraphrases of the original mechanical definitions. No rule balancing was changed beyond the recovered v1.2 settings.
-- Real public PeerJS signaling was not accessible for an end-to-end network test in the build environment. The two-player UI and message protocol were tested with a substitute transport. The real transport uses the public PeerJS service and can be affected by connectivity, mobile background suspension, or service changes.
+## Sources et différences de version
 
-## V1.2.2 — Card controls and bilingual interface
-
-- Select a creature and use the prominent Collect button; the preview shows the cumulative threshold and movement before committing. Distinct creatures of the same element may be selected together.
-- Select a power and use Play power. Normal and enhanced options are separate, with target/direction selectors when required. Disabled actions remain visible with a reason (affinity, unavailable target, reaction timing, duplicate creature). Cards have availability labels on the active turn.
-- Clicking a different power or incompatible creature switches the selection by default. Enable Multi-select to select unrelated cards for multi-card recycling or trades. Recycle, trap, duel and trade controls remain separate; End turn is last.
-- FR/EN is a per-browser preference. Engine event strings carry both languages and retain the same audience filter. Exported history uses the selected language and retains bilingual text; no hidden cards are newly exposed. Custom player names are preserved.
-- The room namespace changed to `temelens-v12r3`; every participant needs this release. No game rules or balance defaults changed.
-- Run `npm test`, `python tests/browser_smoke.py`, `python tests/resolution_browser.py` and `python tests/bilingual_browser.py` for regression coverage. Live PeerJS/WebRTC still requires a real-device test.
+`references/` contient les fichiers Python de référence inspectés (configuration R8-wide, V0.7 et SPEC_HTML). La hauteur 25, les modes et les interrupteurs duels/pièges/bonus sont des extensions web à tester, pas de nouveaux résultats Python. Aucune nouvelle carte ou compétence n’a été créée. Les tests de parité historiques sont inchangés et ne démontrent pas la parité complète.

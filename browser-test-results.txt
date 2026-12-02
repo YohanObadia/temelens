@@ -1,3 +1,0 @@
-PASS: local game, hand privacy, draw, pass, selection, 43-card catalogue
-PASS: mixed playback speeds, required consent after manual playback, chunked 350-event history
-PASS: room creation, ID join, synchronized state, remote draw/pass, non-active private trade and consent (mock transport)
