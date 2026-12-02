@@ -139,3 +139,6 @@ dialog{background:#fff;border-color:#bac8d0;box-shadow:0 20px 70px #1a2a3d40}dia
 @media (max-width:600px), (max-width:1000px) and (max-height:500px) and (pointer:coarse){
  .hand-panel{scroll-margin-top:135px}.hand-grid{align-items:flex-start}.hand-grid .card .effect,.hand-grid .card .skill-line,.hand-grid .card .pose-note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.hand-grid .card{min-height:145px}.hand-grid .card .art{height:42px}.hand-panel .panelhead p{display:block;font-size:10px;margin:0 0 4px;color:#52636e}.hand-panel .panelhead h2{margin-bottom:2px}
 }
+
+/* Export result lives inside the active dialog (outside toasts are hidden by the top layer). */
+.replay-export-result{flex:1 0 100%;width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border:1px solid #c9d6df;border-radius:10px;background:#f3f7fa;color:#263b4b;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:8px}.replay-export-result p{margin:0;color:#263b4b;font-size:13px}.replay-file-link{display:block;padding:12px;border:1px solid #42627c;border-radius:8px;color:#234965;background:white;text-align:center;font-weight:600;text-decoration:underline}.replay-export-result button{min-height:44px}.replay-file-link:focus-visible{outline:2px solid #315d7e;outline-offset:2px}
