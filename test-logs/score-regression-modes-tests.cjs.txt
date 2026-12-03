@@ -1,0 +1,20 @@
+PASS Découverte : configuration réelle
+PASS Avancé : R8-wide à 25 étages
+PASS 25 étages : cinq cases par élément
+PASS Découverte : compétences réellement désactivées et pose gratuite
+PASS Avancé : Élan actif
+PASS Résonance réellement désactivée en Découverte
+PASS seuil hybride seul : actif uniquement en Avancé
+PASS renforcement monoélément conservé en Découverte
+PASS R8-wide : Gardien dormant avec deux Roche actives
+PASS R8-wide : Gardien et Reconstruction actifs à trois Roche
+PASS R8-wide : Gardien annule la neutralisation d’un tiers
+PASS 25 étages : pas de victoire à 15
+PASS 25 étages : victoire au sommet et chronométrage
+PASS D2 à 25 : ascensions répétées non plafonnées
+PASS options duels/pièges agissent sur les actions légales
+PASS échange désactivé dans moteur
+PASS bonus désactivable sans retirer l’ancrage
+PASS mode, hauteur et preset conservés sauvegarde/replay
+PASS modification mécanique devient personnalisée
+19 tests modes réussis

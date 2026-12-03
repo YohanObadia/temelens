@@ -49,3 +49,14 @@ Version de déploiement unique. L'application part de `Telemens_V08_Salon_Perman
 ## Tests et sources
 
 Voir `TEST_RESULTS.txt`, `test-logs/` et `CHANGES.md`. Les scripts Node peuvent être exécutés sans navigateur. `python browser-tests.py`, `python lobby-tests.py` et `python mobile-tests.py` exigent Playwright et Chromium ; le transport et le presse-papier y sont simulés. `python rtc-test.py` effectue une tentative WebRTC réelle avec signalisation locale (pas PeerJS cloud), et `python static-test.py` vérifie les ressources et tente l'ouverture directe d'une URL interceptée. Aucun test simulé n'est présenté comme preuve du fonctionnement WebRTC réel. Les sources Python/export V0.8 et les guides précédents restent dans `references/` et les fichiers JSON ; aucune modification d'équilibrage n'a été apportée.
+
+
+## Correctif export mobile (08-mobile2-export)
+
+Les exports intégraux sont disponibles par copie ou fichier JSON depuis le journal, la victoire, la sauvegarde et le salon (partie précédente). La copie reste inchangée lorsque l'API du presse-papier répond. En cas de refus, un lien fichier et un bouton de nouvelle tentative apparaissent dans le même écran. Au-delà de 256 000 unités de texte, la sélection de secours via textarea est évitée ; ce seuil est un choix de robustesse, pas une limite du presse-papier Firefox. En ligne, les invités récupèrent le replay après la partie et peuvent toucher le lien une fois le transfert terminé. Le diagnostic reste intégral et les restrictions d'accès restent identiques.
+
+Déployer à la racine en remplaçant les fichiers ; la clé de sauvegarde et le protocole réseau restent inchangés. Actualiser le navigateur. Tester sur Firefox mobile : terminer une partie, toucher Télécharger le JSON et joindre le fichier obtenu. Si une copie échoue, utiliser le lien proposé dans la même fenêtre.
+
+## Exploration / Course au sommet
+
+Voir [README_SCORE_WEB.md](README_SCORE_WEB.md) pour les nouveaux presets et la validation de cette livraison.

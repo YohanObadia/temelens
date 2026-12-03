@@ -1,0 +1,112 @@
+PASS 120 cartes, main initiale et 15 étages équilibrés
+PASS conversion locale, choix du second monstre et limite
+PASS premier monstre ne déplace pas; second avance
+PASS ancrage + bonus 3/4 sur le même tour, différés et plafonnés
+PASS record individuel: exploration et non répétition après recul
+PASS quota d’action normale et affinité terrain
+PASS condition hybride et Confluence +1
+PASS Résonance 3/1: deux cartes, trois pioches, +1 et E1
+PASS Résonance Trappe personnelle
+PASS Vague renforcée: déplacement vers soi et vol
+PASS Rempart bloque recul réel de deux et pioche deux
+PASS Brasier, neutralisation et éveil
+PASS recyclage: pas de récupération pendant le tour
+PASS échange multiple consenti et conservation
+PASS duel ouvert, perte et mouvement
+PASS sauvegarde JSON, reprise et victoire
+PASS Pickpocket normal : carte transférée, main nette stable, journal nominatif
+PASS Pickpocket renforcé : choix et conservation
+PASS Pickpocket bloqué : journal explicite, aucun transfert
+PASS Journal complet : noms des cartes, mains, pièges, replay
+PASS Vol d’un doublon : compteur de la carte augmente
+21 tests ciblés réussis
+Automate UI : 100/100 parties terminées, 11872 actions validées, max 13 rounds.
+PASS D2 : montée de 3 = 1 ; deux mouvements distincts = 2
+PASS D2 : 4→6→4→6 puis chute sous le départ = 2
+PASS D2 : déplacement imposé, mouvement hors tour et tentative nulle ne comptent pas
+PASS D2 : Tourbillon atomique, une seule montée du joueur actif
+PASS D3 : allers-retours récompensent uniquement une progression finale
+PASS A0 : ancienne altitude record non récompensée
+PASS B : conversion facultative avant la pioche normale, une fois, même élément
+PASS C1 : talents automatiques indépendants de l’identité
+PASS C2 : choix garanti à trois, neutralisation et restauration sans deuxième acquisition
+PASS C2 : seuil 4 distinctes actives
+PASS C3 : identité, seuil sans terrain, neutralisation et éveil
+PASS D1 : pouvoir du même élément bloque le talent ; la conversion ne le bloque pas
+PASS C3 : Fulgar peut déclencher une ascension de fin de tour avant D3
+PASS E2a / E2b : sacrifice tout élément ou même élément, coût atomique
+PASS E2b : même espèce en double peut être sacrifiée
+PASS E3 : remplacement atomique, sans progrès, ancrage ni bonus de seuil
+PASS E1 + E4 + E5 : force, rareté, précondition combinables
+PASS Tour 10/20 : composition, limites, victoire
+PASS Élan : aucun gain immédiat au déblocage, +2 au cycle suivant, D3 ensuite
+PASS Élan : attaque absorbée prive de conversion ; réarmement à la fin
+PASS Élan pioche : 1 pouvoir, pas de déplacement ; neutralisation invalide la réserve
+PASS Gardien : intervient pour un tiers, pioche, une fois par cycle
+PASS Gardien élargi : empêche neutralisation, à 2 joueurs aucun tiers
+PASS Reconstruction : récupère un sacrifice réellement payé, pas les autres défausses
+PASS Rempart actif : prépare Élan non cumulable, conversion au tour suivant
+PASS Interception : prend le recul restant, sans cascade
+PASS Planificateur : pas de lecture des cartes adverses et victoire déterministe
+PASS Snapshot et replay conservent options, compétences, journal, statistiques
+28 scénarios expérimentaux réussis
+PASS Découverte : configuration réelle
+PASS Avancé : R8-wide à 25 étages
+PASS 25 étages : cinq cases par élément
+PASS Découverte : compétences réellement désactivées et pose gratuite
+PASS Avancé : Élan actif
+PASS Résonance réellement désactivée en Découverte
+PASS seuil hybride seul : actif uniquement en Avancé
+PASS renforcement monoélément conservé en Découverte
+PASS R8-wide : Gardien dormant avec deux Roche actives
+PASS R8-wide : Gardien et Reconstruction actifs à trois Roche
+PASS R8-wide : Gardien annule la neutralisation d’un tiers
+PASS 25 étages : pas de victoire à 15
+PASS 25 étages : victoire au sommet et chronométrage
+PASS D2 à 25 : ascensions répétées non plafonnées
+PASS options duels/pièges agissent sur les actions légales
+PASS échange désactivé dans moteur
+PASS bonus désactivable sans retirer l’ancrage
+PASS mode, hauteur et preset conservés sauvegarde/replay
+PASS modification mécanique devient personnalisée
+19 tests modes réussis
+PASS D2 double ascension
+PASS D2 aller-retour puis chute
+PASS D3 retour à altitude initiale
+PASS D3 mouvement imposé
+PASS C1 talent automatique
+PASS C2 enchantement acquis
+PASS C3 identité et neutralisation
+PASS C3 silence
+PASS C3 Fulgar avant D3
+PASS E2b pose avec sacrifice
+PASS Élan +2 et récompense D3
+PASS Élan consommé par une attaque
+PASS Gardien tiers, deux créatures
+PASS Reconstruction du sacrifice
+14/14 scénarios différentiels Python / JS réussis
+PASS 30 espèces, 75 créatures, 60 pouvoirs, identifiants historiques
+PASS Découverte C0, 15 étages, K1
+PASS Avancé C3, 25 étages, K2, R8-wide
+PASS K2 remplacement atomique avec sacrifice, zéro récompense
+PASS K3 cinquième et sixième sans progression, affinité plafonnée
+PASS Traque imposée à distance et Ferveur, défenseur tout élément
+PASS Combat limité interdit Traque après une attaque
+PASS Roche normale protège un tiers sans bonus
+PASS Roche renforcée deux pouvoirs au premier effet, puis nouveau tour
+PASS Feu récompense mixte uniquement première attaque
+PASS Marée ajuste une destination, une seule ascension D2
+PASS Courant utilise terrain de départ et consomme une seule activation
+PASS Greffe ne finance pas sa propre pose, puis sacrifice croisé
+PASS Relais donne un crédit d’autre élément, Impulsion modifie la distance
+PASS Diversification First2 sur cartes disponibles et pivot persistant
+PASS Catalogue Python : les vingt compétences sont présentes
+PASS Reflux rejoint sans déplacer la cible
+PASS Escale chasse sur terrain voisin sans déplacement
+PASS Semence chasse ciblée à la fin du tour
+PASS Cendres exclut les cartes en défausse différée
+PASS Compost recycle un doublon une fois, sans repioche immédiate
+PASS Symbiose renforce Supercharge une seule fois
+PASS Fortification consomme quota normal et une carte
+PASS Surcharge monte de deux à partir de trois pouvoirs distincts
+RESULT 24/24

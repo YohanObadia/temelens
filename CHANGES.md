@@ -39,3 +39,13 @@ Moteur `engine.js`, `experimental.js`, `variants.js`, `catalogue.js`, `agents.js
 ## Fichiers devenus obsolètes
 
 Aucun fichier moteur à supprimer. Ne pas conserver/recréer les anciennes applications `v2`, `v07`, `historique`, ni l'ancien jeu V1. S'ils sont déjà absents, aucune suppression supplémentaire nécessaire. Ne pas supprimer `assets/`. Les anciens documents de déploiement à la racine (`README_UX.md`, `README_V08.md`, `TEST_RESULTS_UX.txt`, `TEST_RESULTS_V08.txt`) ont été déplacés sous `references/previous-release/`; supprimer les copies anciennes à la racine si elles sont encore présentes. Les tests et références de simulation sont préservés.
+
+
+## 08-mobile2-export
+- `app.js`, `network.js`, `index.html`, `style.css` : export JSON, secours copie et message inline ; pas de changement des règles ni du protocole.
+- `export-tests.py` et `test-logs/export-*.log` : tests et non-régression.
+- Aucun fichier applicatif à supprimer.
+
+## V0.8 — Score / fin de manche
+
+Voir README_SCORE_WEB.md : sélecteur Avancé, score combiné, fin de manche, paramètres indépendants, politiques des robots, terminologie et tests.

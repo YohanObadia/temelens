@@ -1,0 +1,32 @@
+DIMENSIONS 360 640 {'w': 360, 'h': 640, 'scroll': 360, 'hand': 516.59375, 'tower': 121.59375, 'nav': 640, 'visible': 'flex'}
+PASS Mobile 360×640 : navigation fixe et aucun débordement
+PASS Mobile 360×640 : tour compacte et main proche du premier écran
+DIMENSIONS 390 844 {'w': 390, 'h': 844, 'scroll': 390, 'hand': 555.359375, 'tower': 160.359375, 'nav': 844, 'visible': 'flex'}
+PASS Mobile 390×844 : navigation fixe et aucun débordement
+PASS Mobile 390×844 : tour compacte et main proche du premier écran
+DIMENSIONS 430 932 {'w': 430, 'h': 932, 'scroll': 430, 'hand': 563, 'tower': 168, 'nav': 932, 'visible': 'flex'}
+PASS Mobile 430×932 : navigation fixe et aucun débordement
+PASS Mobile 430×932 : tour compacte et main proche du premier écran
+DIMENSIONS 780 360 {'w': 780, 'h': 360, 'scroll': 780, 'hand': 260, 'tower': 105, 'nav': 360, 'visible': 'flex'}
+PASS Mobile 780×360 : navigation fixe et aucun débordement
+PASS Mobile 780×360 : tour compacte et main proche du premier écran
+PASS Main : défilement horizontal
+PASS Main : défilement conservé après actualisation
+PASS Carte tactile : actions immédiatement accessibles
+PASS Onglet Tour : vue élargie
+PASS Pion : inspection publique sur mobile
+PASS Onglet Journal : accès direct
+PASS Décision suspendue : navigation joueurs et bouton de reprise
+PASS Décision tactile : sélection conservée après consultation
+PASS Aucune exception mobile locale : []
+PASS Retour navigateur : resynchronisation fractionnée sans nouvel effet ni perte de main
+PASS Indicateur permanent de connexion sur mobile
+PASS Retour navigateur : fenêtre masquée conservée après resynchronisation
+PASS Canal bloqué sans événement close : reconnexion automatique, siège/main/état intacts
+PASS Choix en attente résolu exactement une fois après reconnexion
+PASS Rechargement complet invité : identité, main et confidentialité préservées
+PASS Sauvegarde hôte : point stable mémorisé
+PASS Rechargement hôte à un point stable : même salle, état exact et invités réattribués
+PASS Sauvegarde hôte : action non terminée identifiée explicitement
+PASS Rechargement hôte pendant résolution : refus explicite, aucun rollback silencieux
+PASS Aucune exception navigateur mobile/P2P : []

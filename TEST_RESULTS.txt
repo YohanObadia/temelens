@@ -24,3 +24,12 @@ Déploiement : static-test.py : 15 références de ressources existent ; aucun l
 WebRTC réel : rtc-test.py : échec d'ouverture du canal de données (DataChannel timeout, ICE A/B complete). Aucun fonctionnement PeerJS réel ni passage Wi-Fi/réseau mobile n'est déclaré validé. Voir le protocole manuel de README.md.
 
 Vérifier après publication : tous les clients chargent 08-mobile1. L'édition ne nécessite aucune nouvelle dépendance côté serveur. Les anciens salons ne sont pas compatibles.
+
+
+08-mobile2-export — tests supplémentaires de ce correctif
+- 106 scénarios moteur réussis (log export-engine-regression.log ; les 100 parties de tests.cjs également réussies).
+- 74 contrôles Chromium de régression réussis (transport P2P simulé).
+- 11 contrôles d'export ciblés réussis, avec refus simulé du presse-papier, contenu Blob JSON de 3 888 718 octets identique au replay, contrôle du clic de téléchargement, reprise de copie, victoire et source asynchrone.
+- PASS téléchargement natif Chromium de Blob JSON : fichier lu et vérifié
+
+- Firefox mobile réel, presse-papier natif mobile et WebRTC réel non testés.

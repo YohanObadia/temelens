@@ -60,7 +60,7 @@ with sync_playwright() as pw:
     check(page.locator('#guidePanel').is_visible() and 'Compétences, coûts et combinaisons' not in page.locator('#guideBody').inner_text(),'UX : guide latéral Découverte sans compétences avancées')
     page.locator('#helpPreference').click();check(page.evaluate("document.body.classList.contains('help-minimal')"),'UX : aide discrète activable')
     page.locator('#helpPreference').click();page.locator('#closeGuide').click()
-    page.locator('#flags .flag').filter(has_text='Chasse').hover();check('Une chasse normale par tour' in page.locator('#uxTooltip').inner_text(),'UX : tooltip au survol')
+    page.locator('#flags .flag').filter(has_text='Invocation').hover();check('Une invocation normale par tour' in page.locator('#uxTooltip').inner_text(),'UX : tooltip au survol')
     page.locator('#newBtn').click();page.locator('#localGame').click()
     page.locator('[data-mode=advanced]').click();check(page.locator('#modeSummary').inner_text()=='Avancé · 25 étages' and page.evaluate('readRules().rock_ally_threshold')==3,'Avancé R8-wide à 25 étages')
     page.locator('#showActiveRules').click();check('Résonance oui' in page.locator('#activeRulesSummary').inner_text(),'consultation des règles actives')
@@ -101,7 +101,7 @@ with sync_playwright() as pw:
     page.locator('#towerTop').click();check(page.locator('#tower').evaluate('(e)=>e.scrollTop')==0,'tour mobile : accès sommet')
     page.locator('#towerMe').click();check(page.locator('#tower .floor.me').evaluate('(e)=>{let r=e.getBoundingClientRect(),t=e.parentElement.getBoundingClientRect();return r.top>=t.top-1&&r.bottom<=t.bottom+1}'),'tour mobile : retour à ma position')
     page.locator('#rulesBtn').click();check('Compétences, coûts et combinaisons' in page.locator('#guideBody').inner_text(),'UX : guide Avancé adapté')
-    page.locator('#closeGuide').click();page.locator('#flags .flag').filter(has_text='Chasse').click();check(page.locator('#uxTooltip').is_visible(),'UX : aide accessible au toucher mobile')
+    page.locator('#closeGuide').click();page.locator('#flags .flag').filter(has_text='Invocation').click();check(page.locator('#uxTooltip').is_visible(),'UX : aide accessible au toucher mobile')
     page.screenshot(path='/tmp/telemens-mobile-v08-ux.png',full_page=True)
     page.set_viewport_size({'width':1366,'height':900})
     # Preserve a multi-selection and its callbacks across suspension.

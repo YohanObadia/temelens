@@ -1,0 +1,11 @@
+PASS Copie simulée réussie, confirmation visible
+PASS Refus clipboard : lien fichier visible
+PASS Blob JSON >3 Mo strictement identique au replay : 3888718 octets
+PASS Nouvelle tentative de copie à partir du même fichier
+PASS Téléchargement direct déclenché depuis le journal (interception du clic)
+PASS Erreur et lien accessibles DANS la fenêtre de victoire
+PASS Téléchargement depuis la victoire (interception du clic)
+PASS Source asynchrone : attend un nouveau geste
+PASS Source asynchrone : clic direct sur le lien
+PASS Nettoyage lors du changement de partie
+PASS Aucune erreur JavaScript : []

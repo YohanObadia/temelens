@@ -1,0 +1,3 @@
+PASS 15 références de ressources de la page, chemins compatibles racine
+PASS aucune URL obsolète dans le code JavaScript
+NON VALIDÉ ouverture URL dans Chromium : Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://yohanobadia.github.io/temelens/?room=AB12CD34

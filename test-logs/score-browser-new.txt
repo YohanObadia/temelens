@@ -1,0 +1,23 @@
+PASS Découverte : aucune complexité supplémentaire par défaut
+PASS Avancé : sélecteur Course / Exploration visible
+PASS Exploration : preset complet B2 manche mains égales
+PASS Sélecteur mobile sans débordement
+PASS Retour Course : paramètres historiques restaurés
+PASS Laboratoire : paramètres indépendants et hauteur 30
+PASS Toggle rétablit les paramètres Exploration sans écraser la hauteur personnalisée
+PASS Partie locale Exploration 30 étages réellement lancée
+PASS Score visible dès le début sur mobile
+PASS Plateau Exploration mobile sans débordement
+PASS Sommet local : passage privé automatique au dernier joueur
+PASS Main du dernier joueur visible seulement après confirmation
+PASS Salon P2P : preset score synchronisé et invité en lecture seule
+PASS Lancement P2P : 5 cartes initiales chacun, extra et pioche normale préservés
+PASS Sommet P2P : dernier tour déclenché, bonus et points identiques
+PASS Dernière manche et premier arrivé annoncés clairement
+PASS Dernière manche : mains et replay intégral encore privés
+PASS Reconnexion en dernière manche : score et déclencheur restaurés
+PASS Victoire du joueur qui n’a pas atteint le sommet, synchronisée
+PASS Classement final détaillé : altitude, créatures, bonus
+PASS Nombre de tours identique pour les deux joueurs
+PASS Replay exporté avec résultat intégral
+PASS Aucune exception JavaScript : []
