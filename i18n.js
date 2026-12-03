@@ -1396,6 +1396,92 @@ const UI_EN = {
 "récupérer le dernier pouvoir": "Recover the last power",
 "en attente de disponibilité": "waiting for readiness"
 };
+
+// Display glossary. The engine's legacy “invocation” is acquisition into the hand;
+// “collect/pose” is the separate action of summoning onto the table.
+const FR_GLOSSARY = {
+  "2 · matérialiser":"2 · Invoquer", "invocation (matérialisation)":"Invocation",
+  "choisis une carte créature de ta main pour la matérialiser dans ta collection. tu peux invoquer plusieurs espèces distinctes par tour, dans la limite de ta collection et des coûts éventuels.":"Choisis une carte créature de ta main pour la matérialiser dans ta collection. Tu peux invoquer plusieurs espèces distinctes par tour, dans la limite de ta collection et des coûts éventuels.",
+  "invoquer une créature de ta main la matérialise dans ta collection. la canalisation donne seulement une carte créature en main.":"Invoquer une créature de ta main la matérialise dans ta collection. La canalisation donne seulement une carte créature en main.",
+  "canalise, invoque, recycle":"canalise, invoque, recycle",
+  "conversion initiale facultative":"Canalisation initiale facultative",
+  "conversion initiale":"Canalisation initiale",
+  "conversion facultative avant le premier tour":"Canalisation facultative avant le premier tour",
+  "pouvoir initial supplémentaire convertible en créature":"Pouvoir initial supplémentaire à canaliser en carte créature",
+  "pouvoir initial supplémentaire convertible avant le premier tour":"pouvoir initial supplémentaire à canaliser avant le premier tour",
+  "un convertible facultativement en créature":"un à canaliser facultativement en carte créature",
+  "convertibles/recyclables":"canalisables/recyclables", "convertible/recyclable":"canalisable/recyclable",
+  "convertir":"Canaliser", "→ créature":"→ carte créature", "garder tous mes pouvoirs":"Garder tous mes pouvoirs",
+  "pas de invocation":"Pas de canalisation", "terrain de invocation":"terrain de canalisation",
+  "permis d'invocation":"source de canalisation", "reçoit une créature":"reçoit une carte créature", "obtenir une créature en main":"obtenir une carte créature en main", "obtenir une créature de sa couleur":"obtenir une carte créature de son élément", "ou de la couleur de ta case":"ou de l'élément de ta case", "un pouvoir contre une créature aléatoire":"un pouvoir contre une carte créature aléatoire", "choisis éventuellement une créature au départ.":"Canalise éventuellement un pouvoir au départ.", "invocation ciblée":"canalisation ciblée", "coût de pose":"coût d'invocation", "coûts de pose":"coûts d'invocation",
+  "sacrifice de pose":"sacrifice d'invocation", "sacrifiée pour une pose":"sacrifiée pour une invocation",
+  "payer une pose":"payer une invocation", "après une pose":"après une invocation",
+  "plusieurs poses sont possibles":"plusieurs invocations sont possibles", "pour poser":"pour invoquer",
+  "poser un doublon":"invoquer un doublon", "pose :":"Invocation :",
+  "matérialiser · +1 affinité":"Invoquer · +1 affinité",
+  "ascension ·":"Invoquer et gravir ·", "ancrage ·":"Invoquer et s'ancrer ·",
+  "remplacement · sans progression":"Invoquer en remplacement · sans progression",
+  "en matérialisant une espèce distincte":"En invoquant une espèce distincte",
+  "matérialise plusieurs espèces différentes":"Invoque plusieurs espèces différentes",
+  "matérialise une espèce différente":"Invoque une espèce différente",
+  "matérialise des espèces différentes":"Invoque des espèces différentes",
+  "tu peux matérialiser plusieurs espèces distinctes":"Tu peux invoquer plusieurs espèces distinctes",
+  "développe tes collections, invoque, recycle":"canalise, invoque, recycle",
+  "invocation et recycle":"Canalise et recycle",
+  "créatures chassées":"Cartes créatures canalisées", "créature → invocation":"Créature → canalisation",
+  "collectées":"matérialisées", "collectée":"matérialisée", "collectés":"matérialisés", "collecté":"matérialisé",
+  "collecter":"invoquer",
+  "invocations":"canalisations", "invocation":"canalisation", "invoquer":"canaliser", "invoque":"canalise",
+  "chasses":"canalisations", "chasse":"canalisation", "chasser":"canaliser", "chassées":"canalisées",
+  "monstres":"créatures", "monstre":"créature", "capture":"canalisation"
+};
+// English translations of the same original strings are kept separate so the
+// existing phrase dictionary can continue to translate historical replays.
+function englishGlossary(s) {
+  return s.replace(/\bOptional initial conversion\b/gi,'Optional initial channeling')
+    .replace(/\bInitial conversion\b/gi,'Initial channeling')
+    .replace(/\bOptional conversion before the first turn\b/gi,'Optional channeling before the first turn')
+    .replace(/\bConvert(?=\s|$)/g,'Channel')
+    .replace(/\bconvertible(?= into a creature| before the first turn|\/recyclable)/gi,'available for channeling')
+    .replace(/\b(?:invocation permit|invocation terrain)\b/gi,m=>/permit/i.test(m)?'channeling source':'channeling terrain')
+    .replace(/\b(?:invocations?|invoke[ds]?)\b/gi,m=>{let v=({invocation:'channeling',invocations:'channeling actions',invoke:'channel',invoked:'channeled',invokes:'channels'})[m.toLowerCase()];return m[0]===m[0].toUpperCase()?v[0].toUpperCase()+v.slice(1):v;})
+    .replace(/\bMaterialize · \+1 affinity\b/gi,'Summon · +1 affinity')
+    .replace(/\bAscent · \+/gi,'Summon and ascend · +')
+    .replace(/\bAnchoring · \+/gi,'Summon and anchor · +')
+    .replace(/\bReplacement · no progression\b/gi,'Summon as replacement · no progression')
+    .replace(/\bmaterialization cost(s?)\b/gi,(m,n)=>(m[0]==='M'?'Summoning':'summoning')+' cost'+n)
+    .replace(/\bmaterialization sacrifice\b/gi,'summoning sacrifice')
+    .replace(/\bfor materialization\b/gi,'for summoning')
+    .replace(/\bto obtain a creature in hand\b/gi,'to obtain a creature card in hand')
+    .replace(/\bto obtain a creature card in hand, of the power's element or your floor's element\b/gi,'to obtain a creature card matching the power or floor element')
+    .replace(/\bMaterialization: /g,'Summoning: ')
+    .replace(/\b(?:materialize|materializing)\b/gi,m=>{let v=m.toLowerCase()==='materializing'?'summoning':'summon';return m[0]===m[0].toUpperCase()?v[0].toUpperCase()+v.slice(1):v;})
+    .replace(/\bcollected\b/gi,m=>m[0]==='C'?'Materialized':'materialized')
+    .replace(/\bplacing a duplicate\b/g,'summoning a duplicate')
+    .replace(/\bCreatures channeled\b/gi,'Creature cards channeled')
+    .replace(/\bdevelop collections, channel, recycle\b/gi,'channel, summon, recycle');
+}
+Object.assign(UI_EN, {
+  "canalisation initiale facultative":"Optional initial channeling",
+  "choisis un pouvoir à canaliser. tu recevras une carte créature du même élément, sans la matérialiser immédiatement.":"Choose a power to channel. You receive a creature card of the same element, without summoning it yet.",
+  "canaliser vers":"Channel into",
+  "carte créature en main":"Creature card in hand",
+  "invoquer et gravir":"Summon and ascend", "invoquer et s'ancrer":"Summon and anchor",
+  "canalisation":"Channeling", "canaliser":"Channel",
+  "canaliser et invoquer":"Channel and summon",
+  "invoquer une créature de ta main la matérialise dans ta collection. la canalisation donne seulement une carte créature en main.":"Summoning a creature from your hand materializes it in your collection. Channeling only gives you a creature card in hand.",
+  "canalisation initiale":"Initial channeling", "coût d'invocation":"Summoning cost",
+  "matérialiser · +1 affinité":"Summon · +1 affinity", "1 · invoquer":"1 · Channel", "une fois par tour, sacrifie un pouvoir pour obtenir une créature de sa couleur ou de la couleur de ta case. sur la case correspondante, regarde 2 créatures et choisis-en une ; l'autre retourne sous la pile.":"Once per turn, spend a power to obtain a creature card matching its element or the element of your floor. On matching terrain, look at 2 creature cards and choose one; the other goes to the bottom of the deck.",
+  "créatures chassées":"Creature cards channeled", "invocation ardente":"Fiery channeling",
+  "ascension ·":"Summon and ascend ·", "ancrage ·":"Summon and anchor ·",
+  "remplacement · sans progression":"Summon as replacement · no progression",
+  "conversion facultative avant le premier tour : un pouvoir contre une créature aléatoire du même élément.":"Optional channeling before the first turn: exchange one power for a random creature card of the same element.",
+  "choisis éventuellement une créature au départ.":"Optionally channel a starting power into a creature card.",
+  "garder tous mes pouvoirs":"Keep all my powers",
+  "carte créature":"Creature card", "carte pouvoir":"Power card",
+  "2 · matérialiser":"2 · Summon", "invocation (matérialisation)":"Summoning", "choisis une carte créature de ta main pour la matérialiser dans ta collection. tu peux invoquer plusieurs espèces distinctes par tour, dans la limite de ta collection et des coûts éventuels.":"Choose a creature card from your hand to materialize it in your collection. You may summon several distinct species per turn, subject to your collection limit and any summoning costs.", "carte choisie":"Selected card", "→ créature":"→ creature card", "reprendre":"take back", "recycler · reprendre":"Recycle · take back", "reçoit une carte créature":"receives a creature card", "reçoit une créature":"receives a creature card", "canalisation ciblée":"Focused channeling", "invocation ciblée":"Focused channeling", "une créature en main":"a creature card in hand", "une créature aléatoire du même élément":"a random creature card of the same element"
+});
+
 ;(() => {
   'use strict';
   const KEY = 'telemens-language';
@@ -1407,7 +1493,8 @@ const UI_EN = {
   const words = Object.keys(UI_EN).sort((a,b)=>b.length-a.length);
   // Match a whole phrase or word, never a portion of a species name or an identifier.
   const matcher = new RegExp('(?<![\\p{L}\\p{N}_])(?:'+words.map(escapeRE).join('|')+')(?![\\p{L}\\p{N}_])','giu');
-  function english(raw, node) {
+  const frMatcher = new RegExp('(?<![\\p{L}\\p{N}_])(?:'+Object.keys(FR_GLOSSARY).sort((a,b)=>b.length-a.length).map(escapeRE).join('|')+')(?![\\p{L}\\p{N}_])','giu');
+  function displayText(raw, node, locale=lang) {
     if (!raw || typeof raw !== 'string') return raw;
     // Player-entered names remain identities, not translated vocabulary.
     const names=[];
@@ -1425,9 +1512,18 @@ const UI_EN = {
       source=source.replace(new RegExp('(?<![\\p{L}\\p{N}_])'+escapeRE(name)+'(?![\\p{L}\\p{N}_])','giu'),protect);
     }
     // “Tour” means tower on the navigation tab, but turn in status and logs.
-    source=source.replace(/\bTour(?=\s+\d)/g,()=>protect('Turn'));
+    if(locale==='en')source=source.replace(/\bTour(?=\s+\d)/g,()=>protect('Turn'));
     // Protect custom text and keep punctuation in names while translating prose.
     source=normalize(source);
+    if(locale==='fr'){
+      // Match once: a new “invocation” must never be treated as the old acquisition verb.
+      let out=source.replace(frMatcher,part=>{
+        const v=FR_GLOSSARY[part.toLowerCase()];
+        if(part===part.toUpperCase()&&part!==part.toLowerCase())return v.toUpperCase();
+        return part[0]===part[0].toUpperCase()?v[0].toUpperCase()+v.slice(1):v[0].toLowerCase()+v.slice(1);
+      });
+      return out.replace(/\uE000(\d+)\uE001/g,(_,n)=>saved[+n]);
+    }
     let out=source.replace(matcher, part => {
       const val=part==='tour'?'turn':UI_EN[part.toLowerCase()]; if(val===undefined)return part;
       if(part.length>1&&part===part.toUpperCase()&&part!==part.toLowerCase())return val.toUpperCase();
@@ -1435,14 +1531,15 @@ const UI_EN = {
       return val;
     });
     // Common grammatical constructions used by dynamic game strings.
-    out=out.replace(/\b(creature|creatures|power|powers) (Fire|Water|Nature|Rock|Lightning)\b/g,'$2 $1')
+    out=out.replace(/\b(creature|creatures|power|powers) (Fire|Water|Nature|Rock|Lightning)\b/gi,(_,kind,el)=>el[0].toUpperCase()+el.slice(1).toLowerCase()+' '+kind.toLowerCase())
       .replace(/\b(1) floors\b/g,'$1 floor').replace(/\b(1) cards\b/g,'$1 card')
       .replace(/\b(1) powers\b/g,'$1 power').replace(/\b(1) creatures\b/g,'$1 creature')
       .replace(/\s+([:?!])/g,'$1').replace(/\bTurn of (.+?)(?= ·|$)/g,"$1's turn");
-    return out.replace(/\uE000(\d+)\uE001/g,(_,n)=>saved[+n]);
+    out=out.replace(/\bcreature card (fire|water|nature|rock|lightning)\b/gi,(_,el)=>el[0].toUpperCase()+el.slice(1).toLowerCase()+' creature card').replace(/(Spend [^·]+ · )receives/g,'$1receive');
+    return englishGlossary(out).replace(/\uE000(\d+)\uE001/g,(_,n)=>saved[+n]);
   }
   // Exposed only for native browser dialogs (no use in game rules or network data).
-  window.uiText = s => lang==='en'?english(s):s;
+  window.uiText = s => displayText(s);
   // Use canonical text if the UI copies a displayed label into another component.
   window.uiOriginalText = el => {if(!el)return '';const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let parts=[],n;while(n=walker.nextNode()){const state=textState.get(n);parts.push(state&&state.last===n.nodeValue?state.original:n.nodeValue)}return parts.join('')};
   const SKIP='script,style,textarea,input,[contenteditable=true],pre,code,[data-i18n-ignore]';
@@ -1452,7 +1549,7 @@ const UI_EN = {
     let state=textState.get(n),now=n.nodeValue;
     if(!state||now!==state.last){state={original:now,last:now};textState.set(n,state)}
     if(state.lang===lang&&now===state.last)return;
-    let next=lang==='en'?english(state.original,n):state.original;
+    let next=displayText(state.original,n);
     state.last=next;state.lang=lang;if(now!==next)n.nodeValue=next;
   }
   const ATTRS=['title','aria-label','placeholder','alt'];
@@ -1462,7 +1559,7 @@ const UI_EN = {
     for(const a of ATTRS){const now=el.getAttribute(a);if(now===null){delete states[a];continue;}
       let st=states[a];if(!st||now!==st.last)st=states[a]={original:now,last:now};
       if(st.lang===lang&&now===st.last)continue;
-      const next=lang==='en'?english(st.original):st.original;st.last=next;st.lang=lang;if(next!==now)el.setAttribute(a,next);
+      const next=displayText(st.original,el.firstChild);st.last=next;st.lang=lang;if(next!==now)el.setAttribute(a,next);
     }
   }
   function walk(node){

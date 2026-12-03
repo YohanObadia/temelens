@@ -154,3 +154,43 @@ dialog{background:#fff;border-color:#bac8d0;box-shadow:0 20px 70px #1a2a3d40}dia
 .language-switch button:focus-visible{outline:2px solid #b2782b;outline-offset:2px}
 .language-dialog-bar{display:flex;justify-content:flex-end;padding:6px 12px 0}
 @media (max-width:600px),(max-width:1000px) and (max-height:500px) and (pointer:coarse){.top-actions .language-switch button{min-width:34px;min-height:40px;font-size:12px;padding:5px}.language-dialog-bar .language-switch button{min-height:44px;min-width:44px}.top .top-actions{flex-wrap:wrap}}
+
+/* Uniform portrait cards for hands, initial channeling, decisions and trades. */
+.card-choices{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));align-items:start;gap:10px}
+.card-choices>.choice-option:not(.card-choice),.card-choices>.opening-help{grid-column:1/-1}
+.card-choices>.opening-help{margin:0;color:#415766;font-size:13px}
+.card-choices>.card-choice{display:flex;flex-direction:column;align-items:stretch!important;gap:6px;padding:6px!important;min-width:0;max-width:100%;height:auto}
+.card-choices>.keep-powers{order:0}
+.card-choices>.card-choice .choice-content{width:100%;min-width:0}
+.decision-card-face.card{display:flex;flex-direction:column;width:100%;aspect-ratio:5/7;min-height:0;min-width:0;padding:7px;cursor:inherit;pointer-events:none;justify-content:flex-start;gap:3px;box-shadow:none}
+.decision-card-face .type{flex:none;min-height:12px}
+.decision-card-face .art{flex:1 1 0;min-height:0;height:auto;margin:2px 0;display:grid;place-items:center}
+.decision-card-face .art svg{width:90%;height:100%;max-height:100%;max-width:100%}
+.decision-card-face .art img{width:100%;height:100%;min-height:0;object-fit:contain}
+.decision-card-face .cname{flex:none;min-height:0;line-height:1.15;font-size:13px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.decision-card-face .effect{flex:none;min-height:0;margin:0;font-size:11px;padding:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-choices .trade-card-face{position:relative;display:block;padding:5px;min-width:0;cursor:pointer;align-self:start}
+.trade-card-face input{position:absolute;z-index:2;right:9px;top:24px;width:22px;height:22px;accent-color:#287c59;margin:0}
+.trade-card-face:has(input:checked){outline:3px solid #287c59;outline-offset:-2px;background:#d9f4e3}
+@media(max-width:800px){
+ .card-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .hand-grid{align-items:flex-start;scroll-snap-type:x mandatory}
+ .hand-grid .card{--hand-card-width:clamp(90px,calc((100vw - 50px)/3),150px);flex:0 0 var(--hand-card-width);width:var(--hand-card-width);height:calc(var(--hand-card-width)*1.4);min-height:0;max-height:none;aspect-ratio:5/7;display:flex;flex-direction:column;justify-content:flex-start;gap:2px;overflow:hidden}
+ .hand-grid .card .type{flex:none;min-height:11px}
+ .hand-grid .card .art,.hand-grid .card:has(.skill-line) .art{flex:1 1 0;min-height:27px;height:auto;margin:1px 0}
+ .hand-grid .card .art svg{width:100%;height:100%;max-height:100%}
+ .hand-grid .card .art img{min-height:0;object-fit:contain}
+ .hand-grid .card .cname{min-height:0;flex:none;font-size:12px;line-height:1.12;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .hand-grid .card .effect,.hand-grid .card .skill-line,.hand-grid .card .pose-note{flex:none;min-height:0;margin:0;padding:2px 3px;font-size:10px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+ .hand-grid .card .skill-line span,.hand-grid .card .skill-line b,.hand-grid .card .skill-state{font-size:9px}
+}
+@media(max-width:900px) and (orientation:landscape){body[data-mobile-view=play] .hand-grid .card{--hand-card-width:126px;flex-basis:var(--hand-card-width);width:var(--hand-card-width);height:calc(var(--hand-card-width)*1.4)}}
+
+@media (min-width:601px){.card-choices{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}.decision-card-face.card{max-width:180px;align-self:center;margin-inline:auto}}
+/* Keep the selection control above the card artwork. */
+.trade-card-face input{pointer-events:auto;z-index:4}
+
+.opening-choices{margin-top:8px}.opening-choices>.keep-powers{min-height:44px!important;align-items:center!important;padding:8px!important}.opening-choices>.card-choice .choice-content b{font-size:12px;line-height:1.25}
+@media (min-width:801px) and (orientation:landscape) and (min-height:601px){
+ .hand-grid{align-items:start}.hand-grid .card{aspect-ratio:5/7;min-height:0;height:auto;display:flex;flex-direction:column;gap:2px;overflow:hidden}.hand-grid .card .art,.hand-grid .card:has(.skill-line) .art{flex:1 1 0;min-height:24px;height:auto;margin:1px 0}.hand-grid .card .art svg{width:100%;height:100%;max-height:100%}.hand-grid .card .cname{flex:none;min-height:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.hand-grid .card .effect,.hand-grid .card .skill-line,.hand-grid .card .pose-note{flex:none;min-height:0;margin:0;padding:2px 3px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+}
