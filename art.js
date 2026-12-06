@@ -1,5 +1,14 @@
 // Original vector illustrations. Legacy asset paths can be registered in assets-map.js.
 const POWER_ART={
+43:`<path d="M5 88 29 55 42 65 54 38 92 88Z"/><path fill="#fff0c4" stroke="none" d="M47 48 53 34 63 48 58 68 45 63Z"/><path d="M51 25 43 12M66 31 79 15M33 36 18 23M72 48 89 39" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="23" cy="47" r="5"/><circle cx="86" cy="57" r="4"/>`,
+44:`<path d="M6 80Q16 22 49 14Q80 7 92 35Q68 18 57 42Q49 59 66 64Q78 69 96 53Q91 81 73 89H6Z"/><path d="M10 80Q35 63 47 77Q66 94 93 69M22 49Q30 24 48 23" stroke="#e9fbff" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+45:`<path d="M50 86V43Q25 47 17 20Q46 18 50 41Q54 18 83 20Q75 47 50 43" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M29 79Q8 62 15 42M71 79Q92 62 85 42M11 46 15 34 25 43M75 43 85 34 89 46" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M36 88 50 78 64 88Z"/>`,
+46:`<path d="M50 8 64 23 50 38 36 23Z"/><path d="M50 36V76M30 46H70M15 68Q22 91 50 92Q78 91 85 68M15 68 27 72 17 57M85 68 73 72 83 57" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+47:`<path d="M8 80 38 68 58 80 28 93Z M38 68V47L8 59V80 M38 47 68 35 88 47 58 59V80 M68 35V14L38 26V47 M68 14 92 25 62 38" fill="none" stroke-width="5" stroke-linejoin="round"/><path d="M18 45 28 35 38 45M28 35V15" stroke-width="4" fill="none"/>`,
+48:`<circle cx="50" cy="50" r="36" stroke-width="3" fill="none" opacity=".55"/><path d="M15 37Q37 12 77 30L68 16M77 30 60 39M85 63Q63 88 23 70L32 84M23 70 40 61" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M50 37 61 50 50 63 39 50Z"/>`,
+49:`<path d="M40 8 16 48 35 48 22 80 54 37 36 37Z" opacity=".6"/><path d="M65 6 36 51 56 51 41 91 84 39 62 39Z"/><path d="M86 10 70 32 84 32 73 61 96 29 83 29Z" opacity=".65"/>`,
+50:`<path d="M9 81 28 46 42 61 61 26 74 40 91 9" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M78 15 91 9 94 24" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="28" cy="46" r="7" fill="#fff0c4"/><circle cx="61" cy="26" r="7" fill="#fff0c4"/><circle cx="42" cy="61" r="6" fill="#fff0c4"/>`,
+
 20:`<path d="M50 7Q76 35 62 45Q88 52 82 75Q74 97 49 95Q15 96 17 70Q20 51 35 39Q33 54 43 58Q57 40 50 7Z"/><path fill="#fff1bb" stroke="none" d="M49 51Q68 72 59 83Q47 94 37 81Q32 69 49 51Z"/><path d="M13 44 5 38M89 25 95 17M91 52 99 50" fill="none" stroke-width="3" stroke-linecap="round"/>`,
 21:`<rect x="22" y="18" width="37" height="58" rx="5" transform="rotate(-14 40 47)" fill="none" stroke-width="4"/><rect x="44" y="26" width="37" height="58" rx="5"/><path d="M52 56 65 45 74 53M65 45V67" stroke="#fff0c4" stroke-width="4" fill="none" stroke-linecap="round"/>`,
 22:`<path d="M19 54 50 9 81 54 50 94Z" fill="none" stroke-width="5"/><path d="M50 22Q65 42 61 48Q76 62 62 77Q43 89 34 71Q26 57 42 46Q39 55 47 59Q57 41 50 22Z"/><path d="M15 16 84 85" stroke="#ffe2a8" stroke-width="5" stroke-linecap="round"/>`,
@@ -24,4 +33,4 @@ const POWER_ART={
 41:`<path d="M16 14 29 21 80 78 71 87 15 30Z"/><path d="M84 14 71 21 20 78 29 87 85 30Z"/><path d="M12 69 35 91M65 91 88 69" fill="none" stroke="#fff2bf" stroke-width="5" stroke-linecap="round"/>`,
 42:`<path d="M10 17 90 17 80 85H20Z" fill="none" stroke-width="5"/><path d="M15 38H85M17 61H83M30 17 40 85M50 17V85M70 17 60 85" stroke-width="2.5" fill="none"/><path d="M50 1V17" stroke-width="4"/>`
 };
-function powerArt(c,cls=''){return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-linejoin="round">${POWER_ART[c]}</g></svg>`}
+function powerArt(c,cls=''){return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-linejoin="round">${POWER_ART[c]||POWER_ART[({43:23,44:26,45:29,46:33,47:34,48:35,49:38,50:40})[c]]||''}</g></svg>`}

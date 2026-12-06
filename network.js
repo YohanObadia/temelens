@@ -1,6 +1,6 @@
 /* Root edition. Host-authoritative PeerJS room, public live views and full diagnostic replay. */
 const P2P=(()=>{
- const VERSION='temelens-p2p-08-score1', PREFIX=VERSION+'-', CDN='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';
+ const VERSION='temelens-p2p-09-energy1', PREFIX=VERSION+'-', CDN='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';
  let replayWait=null,replayParts=null,lobbyConfig=normalizeRules({...RULES_DISCOVERY,difficulty:'simple'}),lobbyScenario='normal',lobbyProfile='aléatoire';
  let hostRetry=null,hostConnecting=false,wakeTimer=null,guestProbe=null,probeSerial=0,lastLifecycle=0;
  let replayParticipants=new Set(),rematchProfiles=null,lastCompletedReplay=null, previousReplay=false, abandoning=false, match=0, launchPending=false, rematch=false, autoRematch=false, lobbyRendered=false, terminal=false, roomToken='', guestName='', mode=null, peer=null, conn=null, room='', seat=0, roster=[], guests=new Map(), ready=false, started=false, seq=0, lastSeq=-1, pending=null, promptId=0, lastPrompt=null, retry=null, generation=0, loading=null, requestInFlight=false, shownVictory=false, errorText='';
@@ -18,7 +18,7 @@ const P2P=(()=>{
  function observation(g,i){
   // Public snapshot excludes private hands, RNG, seed and diagnostic log until the match ends.
   
-  const players=g.players.map((p,j)=>{if(j===i)return clone(p);const q={};for(const k of ['name','bot','profile','pos','record','col','locked','stats','guardUsed','elanReady','preparedElan','ward','enchants','enchantments','skillsUnlocked','skillUsed','skillUses','talents','activeSkills','skillUnlocks','skillReady','skillLast','guardianUsed','enchantOrder','skillActive','acquired','skillAcquiredAt','allyUsed','interceptUsed','recoveryTarget'])if(k in p)q[k]=clone(p[k]);return {...q,hand:Array(p.hand.length).fill(null),trap:p.trap?{pos:p.trap.pos,card:null}:null};});
+  const players=g.players.map((p,j)=>{if(j===i)return clone(p);const q={};for(const k of ['name','bot','profile','pos','record','col','locked','stats','guardUsed','elanReady','preparedElan','ward','enchants','enchantments','skillsUnlocked','skillUsed','skillUses','talents','activeSkills','skillUnlocks','skillReady','skillLast','guardianUsed','enchantOrder','skillActive','acquired','skillAcquiredAt','allyUsed','interceptUsed','recoveryTarget','v09Anchor'])if(k in p)q[k]=clone(p[k]);return {...q,hand:Array(p.hand.length).fill(null),trap:p.trap?{pos:p.trap.pos,card:null}:null};});
   const log=publicLog(g);
   return {rules:g.rules,startedAt:g.startedAt,finishedAt:g.finishedAt,config:clone(g.config),height:g.height,skillCatalog:clone(g.skillCatalog),openingPending:g.openingPending,failure:g.failure,seed:null,tiles:g.tiles.slice(),players,deck:Array(g.deck.length).fill(null),monsters:g.monsters.map(a=>Array(a.length).fill(null)),pd:g.pd.slice(),md:g.md.slice(),pending:Array(g.pending.length).fill(null),active:g.active,round:g.round,turn:g.turn,winner:g.winner,winners:clone(g.winners||[]),firstSummit:g.firstSummit,summitTurn:g.summitTurn,summitActor:g.summitActor,flags:{...clone(g.flags),...(g.active===i?{}:{endDuplicates:[],posePaid:[],currentPower:null})},log,events:[],actions:!busy&&g.active===i&&g.winner===null?g.legal(i):[]};
  }

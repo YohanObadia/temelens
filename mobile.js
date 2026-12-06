@@ -37,9 +37,9 @@ function mobileAfterRender(){
  if(landscapeHand==='selected'&&(selected===null||!p.hand.includes(selected)))handState('closed');
  layoutHand();
  // A miniature full-height overview remains visible while the detailed tower is scrollable.
- $('towerMap').innerHTML=Array.from({length:game.height+1},(_,k)=>game.height-k).map(n=>{
-  let e=game.tiles[n],here=game.players.map((q,j)=>({q,j})).filter(({q})=>q.pos===n);
-  return `<div class="map-floor${n===p.pos?' map-me':''}" data-map-floor="${n}" style="--map-color:${e>=0?COLORS[e]:'#83929a'}" title="Étage ${n}">${here.map(({j})=>`<i style="--pawn:${PLAYER_COLORS[j]}" title="${esc(game.players[j].name)}"></i>`).join('')}</div>`;
+ $('towerMap').innerHTML=Array.from({length:physicalHeight(game)+1},(_,k)=>physicalHeight(game)-k).map(n=>{
+  let e=game.tiles[n],here=game.players.map((q,j)=>({q,j})).filter(({q})=>physicalFloor(game,q.pos)===n);
+  return `<div class="map-floor${n===physicalFloor(game,p.pos)?' map-me':''}" data-map-floor="${n}" style="--map-color:${e>=0?COLORS[e]:'#83929a'}" title="Étage ${n}">${here.map(({j})=>`<i style="--pawn:${PLAYER_COLORS[j]}" title="${esc(game.players[j].name)}"></i>`).join('')}</div>`;
  }).join('');
  $('players').querySelectorAll('[data-player-row]').forEach((row,j)=>row.classList.toggle('turn-player',j===game.active));
  const events=P2P.publicLog(game),last=events.at(-1),eventKey=last?events.length+':'+last.text:'';

@@ -1,0 +1,15 @@
+PASS presets: historique inchangé, exploration avancée, 30 étages, configurations B0-B3
+PASS mains égales avant la conversion initiale
+PASS handicap historique préservé
+PASS score position finale, neutralisée incluse, main exclue, espèce retirée exclue
+PASS B0 à B3 immédiat : égalité score départagée par altitude
+PASS égalité réelle et rang partagé
+PASS fin de manche automatique, pas de pioche supplémentaire pour le déclencheur, dernier tour de tous les sièges
+PASS bonus reste au premier arrivé après recul et second sommet
+PASS sommet au dernier siège : aucun nouveau tour
+PASS Vague vers sommet adverse : acteur ferme son tour, bonus à la cible
+PASS restauration en dernière manche et replay exhaustif
+PASS ancienne sauvegarde migrée vers la course
+PASS agent compétitif refuse un sommet perdant, agent pragmatique peut accepter rang 2
+PASS agent n’accède pas aux futures pioches ou aux mains cachées pour choisir une action
+RESULT 14/14

@@ -39,3 +39,5 @@ body .top-menu-panel .language-switch button[aria-pressed=true]:hover{background
  .top-actions .nav-label{display:none}
 }
 @media (orientation:portrait){body:not(.front-screen) .top-menu-panel{right:8px;width:min(340px,calc(100vw - 16px));}}
+
+.lap-indicator{font-size:.67em;margin-left:2px;color:inherit;font-weight:800} #lightStepBtn[hidden],#epopeeSize[hidden]{display:none!important} #lightStepBtn{white-space:nowrap;min-height:36px;padding:4px 8px} .mode-cards{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}

@@ -1,0 +1,25 @@
+PASS 30 espèces, 75 créatures, 60 pouvoirs, identifiants historiques
+PASS Découverte C0, 15 étages, K1
+PASS Avancé C3, 25 étages, K2, R8-wide
+PASS K2 remplacement atomique avec sacrifice, zéro récompense
+PASS K3 cinquième et sixième sans progression, affinité plafonnée
+PASS Traque imposée à distance et Ferveur, défenseur tout élément
+PASS Combat limité interdit Traque après une attaque
+PASS Roche normale protège un tiers sans bonus
+PASS Roche renforcée deux pouvoirs au premier effet, puis nouveau tour
+PASS Feu récompense mixte uniquement première attaque
+PASS Marée ajuste une destination, une seule ascension D2
+PASS Courant utilise terrain de départ et consomme une seule activation
+PASS Greffe ne finance pas sa propre pose, puis sacrifice croisé
+PASS Relais donne un crédit d’autre élément, Impulsion modifie la distance
+PASS Diversification First2 sur cartes disponibles et pivot persistant
+PASS Catalogue Python : les vingt compétences sont présentes
+PASS Reflux rejoint sans déplacer la cible
+PASS Escale chasse sur terrain voisin sans déplacement
+PASS Semence chasse ciblée à la fin du tour
+PASS Cendres exclut les cartes en défausse différée
+PASS Compost recycle un doublon une fois, sans repioche immédiate
+PASS Symbiose renforce Supercharge une seule fois
+PASS Fortification consomme quota normal et une carte
+PASS Surcharge monte de deux à partir de trois pouvoirs distincts
+RESULT 24/24
