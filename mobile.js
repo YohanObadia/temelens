@@ -115,7 +115,7 @@ function organizeHandActions(){
  const heading=panel.querySelector('h3'),reasons=panel.querySelector('.action-reasons');
  const details=document.createElement('details');details.className='hand-action-details';
  const summary=document.createElement('summary');summary.textContent='Détails de la carte';details.append(summary);
- for(const child of [...panel.children])if(child!==heading&&child!==list&&child!==reasons)details.append(child);
+ for(const child of [...panel.children])if(child!==heading&&child!==list&&child!==reasons&&!child.classList.contains('pose-essential'))details.append(child);
  if(reasons&&list.querySelector('button:not(:disabled)'))details.append(reasons);
  if(details.children.length>1)panel.append(details);
  if(!list.querySelector('button')&&reasons)reasons.before(list);
@@ -127,7 +127,7 @@ function layoutHand(){
  const ids=(track._order||[]).filter(id=>cards.has(id));
  const W=panel.clientWidth,H=panel.clientHeight,short=innerHeight<=530;
  const dockW=Math.max(80,dock.getBoundingClientRect().right-panel.getBoundingClientRect().left-10);
- const peek=short?59:86,closedW=short?82:115;
+ const peek=short?38:62,closedW=short?73:108;
  const selectedId=landscapeHand==='selected'?selected:null;
  const picked=cards.get(selectedId),browsing=landscapeHand==='browse';
  const rest=ids.filter(id=>id!==selectedId);

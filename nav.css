@@ -41,3 +41,74 @@ body .top-menu-panel .language-switch button[aria-pressed=true]:hover{background
 @media (orientation:portrait){body:not(.front-screen) .top-menu-panel{right:8px;width:min(340px,calc(100vw - 16px));}}
 
 .lap-indicator{font-size:.67em;margin-left:2px;color:inherit;font-weight:800} #lightStepBtn[hidden],#epopeeSize[hidden]{display:none!important} #lightStepBtn{white-space:nowrap;min-height:36px;padding:4px 8px} .mode-cards{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+/* V09.1 — keep the entire collection area above the collapsed hand. */
+body:not(.front-screen) #handPanel #actionPanel .pose-essential{display:block;color:#64421d;background:#f8e6bf;border-left:3px solid #b18b4e;border-radius:5px;margin:4px 0;padding:5px 7px;font-size:12px;line-height:1.25;font-weight:650}
+@media (orientation:landscape) {
+ body:not(.front-screen) #board .arena .collections:not(.collection-focus){align-content:start;}
+ body:not(.front-screen) #board .arena .collections:not(.collection-focus) .skill-list{display:none}
+ body:not(.front-screen) #board .arena .collections.collection-focus .skill-list{max-height:none;overflow:visible}
+ body:not(.front-screen) #board .arena .collections:not(.collection-focus) .collection{overflow:visible;}
+ body:not(.front-screen) #board .arena .collections:not(.collection-focus) .slots{flex:none}
+ body:not(.front-screen) #board .arena-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;}
+ body:not(.front-screen) #board .arena-flags{justify-self:end;width:100%;}
+ body:not(.front-screen) #board .arena-activity .arena-history{display:none}
+}
+@media (orientation:landscape) and (max-height:530px){
+ body:not(.front-screen){--dock-height:40px}
+ body:not(.front-screen) #board{row-gap:2px;}
+ body:not(.front-screen) #players{padding:0 1px 2px;gap:4px;}
+ body:not(.front-screen) #players .fantasy-player{grid-template-columns:25px minmax(0,1fr);gap:3px;padding:0;}
+ body:not(.front-screen) #players .medal-letter{font-size:13px}
+ body:not(.front-screen) #players .medal-level{width:14px;height:14px;min-width:14px;font-size:8px}
+ body:not(.front-screen) #players .medal-resources,body:not(.front-screen) #players .medal-elements{margin:0;line-height:1.1}
+ body:not(.front-screen) #players button.inspect-player{font-size:10px;line-height:1.1}
+ body:not(.front-screen) #board .arena{gap:1px;padding:0 2px;}
+ body:not(.front-screen) #board .arena>.panelhead{gap:3px;min-height:16px;flex-wrap:nowrap;}
+ body:not(.front-screen) #board .arena>.panelhead h2{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+ body:not(.front-screen) #board .arena>.panelhead h2::before,body:not(.front-screen) #board .arena>.panelhead h2::after{display:none}
+ body:not(.front-screen) #board .arena>.panelhead p{font-size:9px;min-width:0;max-width:none;flex:1;}
+ body:not(.front-screen) #board .arena #backToMe{font-size:9px;min-height:26px;white-space:nowrap;}
+ body:not(.front-screen) #board .arena .collections:not(.collection-focus){padding:1px 0 2px!important;gap:3px!important;}
+ body:not(.front-screen) #board .arena .collections:not(.collection-focus) .collection{gap:2px!important;padding:0!important;}
+ body:not(.front-screen) #board .arena .collections:not(.collection-focus) .coltitle{padding:0;gap:1px!important;min-height:0;}
+ body:not(.front-screen) #board .arena .collections:not(.collection-focus) .coltitle svg{width:15px;height:15px;padding:2px;}
+ body:not(.front-screen) #board .arena .collections:not(.collection-focus) .coltitle b{font-size:11px;}
+ body:not(.front-screen) #board .arena .collections:not(.collection-focus) .coltitle small{font-size:8px;line-height:1.05;}
+ body:not(.front-screen) #board .arena .collections:not(.collection-focus) .coltitle small:last-child{display:none}
+ body:not(.front-screen) #board .arena .collections:not(.collection-focus) .slots{gap:2px;grid-auto-rows:auto;max-width:76px;}
+ body:not(.front-screen) #board .arena .collections:not(.collection-focus) .slot{height:clamp(23px,7vh,32px);max-width:34px;min-height:0;padding:1px;}
+ body:not(.front-screen) #board .arena .collections:not(.collection-focus) .slot .slotart{width:85%;height:85%;}
+ body:not(.front-screen) #board .arena .collections:not(.collection-focus) .slot small{display:none}
+ body:not(.front-screen) #board .arena-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:4px;}
+ body:not(.front-screen) #board .arena-bottom .arena-label{font-size:8px;margin:0;line-height:1.1;}
+ body:not(.front-screen) #board .arena-activity,body:not(.front-screen) #board .arena-flags{padding:1px 2px;min-width:0;border-top:0;}
+ body:not(.front-screen) #board .arena #arenaEvent{font-size:9px;line-height:1.1;}
+ body:not(.front-screen) #board .arena #reward{display:none;}
+ body:not(.front-screen) #board .arena #flags{max-height:35px;gap:2px;overflow:auto;align-content:start;}
+ body:not(.front-screen) #board .arena #flags .flag{font-size:8px;min-height:15px;line-height:1;padding:2px 4px;white-space:nowrap;}
+ body:not(.front-screen) #board .arena #flags .flag-detail{display:none;}
+ body:not(.front-screen) #board .game-dock .sidebuttons button,body:not(.front-screen) #board .game-dock #endBtn{min-height:36px;font-size:11px;padding:4px 7px;margin:0;}
+ body:not(.front-screen) #board .game-dock #endBtn{min-width:76px;}
+ body:not(.front-screen) #board .game-dock #resumeDecision{min-height:38px;}
+ body:not(.front-screen) #handPanel #actionPanel .pose-essential{font-size:11px;padding:4px;}
+}
+@media (orientation:landscape) and (max-height:350px){
+ body:not(.front-screen) #board .arena-bottom .arena-label{display:none}
+ body:not(.front-screen) #board .arena #flags{max-height:28px;gap:1px;}
+ body:not(.front-screen) #board .arena #flags .flag{min-height:13px;font-size:8px;padding:1px 3px;}
+ body:not(.front-screen) #board .arena .collections:not(.collection-focus) .slot{height:22px;}
+ body:not(.front-screen) #board .arena .collections:not(.collection-focus) .coltitle svg{width:13px;height:13px;}
+}
+@media (orientation:landscape) and (min-height:531px){
+ body:not(.front-screen){--dock-height:64px}
+ body:not(.front-screen) #players .fantasy-player{grid-template-columns:clamp(34px,3.3vw,46px) minmax(0,1fr);padding:2px 3px;gap:6px;}
+ body:not(.front-screen) #players{padding:2px 3px 4px;gap:10px;}
+ body:not(.front-screen) #board .arena .collections:not(.collection-focus) .coltitle svg{width:clamp(28px,4vw,48px);height:clamp(28px,4vw,48px);padding:5px;}
+ body:not(.front-screen) #board .arena .collections:not(.collection-focus) .slot{max-width:70px;}
+ body:not(.front-screen) #board .arena .collections:not(.collection-focus) .slots{max-width:151px;}
+ body:not(.front-screen) #board .arena-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;}
+ body:not(.front-screen) #board .arena #flags .flag-detail{display:none;}
+ body:not(.front-screen) #board .arena-activity,body:not(.front-screen) #board .arena-flags{padding:3px 2px;}
+}
+/* Retain a large target for mandatory decisions. */
+@media (orientation:landscape) and (max-height:530px){body:not(.front-screen) #board .game-dock #resumeDecision{min-height:40px}}

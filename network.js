@@ -1,6 +1,6 @@
 /* Root edition. Host-authoritative PeerJS room, public live views and full diagnostic replay. */
 const P2P=(()=>{
- const VERSION='temelens-p2p-09-energy1', PREFIX=VERSION+'-', CDN='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';
+ const VERSION='temelens-p2p-09-energy2', PREFIX=VERSION+'-', CDN='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';
  let replayWait=null,replayParts=null,lobbyConfig=normalizeRules({...RULES_DISCOVERY,difficulty:'simple'}),lobbyScenario='normal',lobbyProfile='aléatoire';
  let hostRetry=null,hostConnecting=false,wakeTimer=null,guestProbe=null,probeSerial=0,lastLifecycle=0;
  let replayParticipants=new Set(),rematchProfiles=null,lastCompletedReplay=null, previousReplay=false, abandoning=false, match=0, launchPending=false, rematch=false, autoRematch=false, lobbyRendered=false, terminal=false, roomToken='', guestName='', mode=null, peer=null, conn=null, room='', seat=0, roster=[], guests=new Map(), ready=false, started=false, seq=0, lastSeq=-1, pending=null, promptId=0, lastPrompt=null, retry=null, generation=0, loading=null, requestInFlight=false, shownVictory=false, errorText='';

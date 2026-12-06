@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');let ctx=vm.createContext({console,assert,process});for(let f of ['catalogue.js','variants.js','engine.js','experimental.js','agents.js','v09.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f});vm.runInContext(`
-const config={...RULES_EXPLORATION,energy_v09:true,mode:'epopee',height:60,difficulty:'advanced'};
+const config={...RULES_EXPLORATION,pose:'E2a',energy_v09:true,mode:'epopee',height:60,difficulty:'advanced'};
 const mk=(seed=42,cfg=config)=>new Temelens({names:['A','B','C'],bots:[true,true,true],seed,config:cfg,decide:async(i,t,o,m)=>m.type==='reaction'?null:m.type==='inertia'?true:agentDecision(g,i,t,o,m)});
 let g;function give(c,i=0,col=false){let p=g.players[i],dest=col?p.col:p.hand;if(dest.includes(c))return;let piles=[g.deck,...g.monsters,g.pd,g.md,...g.players.map(p=>p.hand)];for(let arr of piles){let k=arr.indexOf(c);if(k>=0){arr.splice(k,1);dest.push(c);return}}throw Error('missing '+c)}
 function pos(i,n){g.players[i].pos=n;g.players[i].record=Math.max(g.players[i].record,n)}
