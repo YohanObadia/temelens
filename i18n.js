@@ -13,6 +13,8 @@ const UI_EN = {
 "fin du tour": "End turn",
 "tes ressources": "YOUR RESOURCES",
 "ta main": "Your hand",
+"détails de la carte": "Card details",
+"main vide": "Empty hand",
 "sélectionne une carte pour voir tous ses effets et tes actions.": "Select a card to see all its effects and available actions.",
 "toutes": "All",
 "pouvoirs": "Powers",
@@ -1487,6 +1489,13 @@ Object.assign(UI_EN, {
   const KEY = 'telemens-language';
   let lang = 'fr';
   try { if (localStorage.getItem(KEY) === 'en') lang = 'en'; } catch {}
+  Object.assign(UI_EN, {
+    "tourne ton écran":"Rotate your screen", "telemens se joue en paysage.":"Telemens is played in landscape.",
+    "ta partie reste ouverte. tourne ton téléphone ou agrandis la fenêtre pour continuer.":"Your game stays open. Rotate your phone or widen the window to continue.",
+    "replier la main":"Collapse hand", "replier":"Collapse", "retour à la main":"Back to hand", "vue complète du parcours":"Full route overview",
+    "dernière action":"Latest action", "actions du tour":"Turn actions", "l'expédition commence.":"The expedition begins.",
+    "journal et pioches":"Log and decks", "plein écran":"Full screen", "quitter le plein écran":"Exit full screen", "plein écran indisponible sur ce navigateur.":"Full screen is unavailable in this browser.", "parcours":"Route", "main cachée":"Hidden hand", "agrandir cette collection":"Expand this collection", "afficher toutes les collections":"Show all collections"
+  });
   const textState = new WeakMap(), attrState = new WeakMap();
   const normalize = s => s.replace(/[’‘]/g,"'");
   const escapeRE = s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');

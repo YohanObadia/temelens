@@ -1,0 +1,68 @@
+/* Continuous hand: real cards, no overlay surface or modal. */
+body:not(.front-screen) #board #handPanel {
+ position:absolute; inset:0 calc(var(--rail-width) + max(14px,env(safe-area-inset-right))) 0 max(6px,env(safe-area-inset-left));
+ display:block!important; z-index:14; pointer-events:none; background:none!important; border:0!important; box-shadow:none!important;
+ border-radius:0; margin:0; padding:0!important; overflow:visible; width:auto; min-width:0; min-height:0;
+}
+body:not(.front-screen)[data-hand-state=closed] #board #handPanel{display:block!important}
+#handPanel>.panelhead,#handPanel #filters,#handPanel #backHand,#handPanel #closeHand,#handPanel #selectedFace{display:none!important}
+body:not(.front-screen) #board #handPanel #hand {
+ position:absolute; inset:0; display:block!important; padding:0; margin:0; width:100%; height:100%; max-height:none;
+ overflow:visible; container-type:normal; pointer-events:none; scroll-snap-type:none;
+}
+#handTrack{position:relative;height:100%;pointer-events:none;min-width:100%}
+body[data-hand-state=browse]:not(.front-screen) #board #handPanel #hand.hand-overflow{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;pointer-events:none;touch-action:pan-x}
+body:not(.front-screen) #board #handPanel #hand .card{
+ position:absolute; left:0; top:0; width:var(--hand-w,100px); height:calc(var(--hand-w,100px)*1.4); min-width:0; max-width:none; min-height:0; max-height:none;
+ transform:translate3d(var(--hand-x,0),var(--hand-y,0),0) rotate(var(--hand-r,0deg)); transform-origin:50% 25%;
+ display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:3px; padding:5px; pointer-events:auto; touch-action:manipulation;
+ transition:transform .28s cubic-bezier(.2,.8,.2,1),width .28s cubic-bezier(.2,.8,.2,1),height .28s cubic-bezier(.2,.8,.2,1),box-shadow .15s;
+ overflow:hidden; background:linear-gradient(155deg,#fff8e4,#ead6a7); border:2px solid color-mix(in srgb,var(--c) 64%,#967a42); box-shadow:inset 0 0 0 1px #fff3d4,0 5px 12px #58472b66; border-radius:10px;
+}
+body:not(.front-screen) #board #handPanel #hand .card .type{order:0;flex:none;min-height:0;line-height:1;font-size:10px}
+body:not(.front-screen) #board #handPanel #hand .card .cname{order:1;flex:none;font-size:clamp(10px,1vw,15px);line-height:1.1;min-height:0;white-space:nowrap;display:block;text-overflow:ellipsis;overflow:hidden;text-align:center}
+body:not(.front-screen) #board #handPanel #hand .card .art{order:2;flex:1 1 0;min-height:22px;max-height:none;margin:0;height:auto}
+body:not(.front-screen) #board #handPanel #hand .card .effect,body:not(.front-screen) #board #handPanel #hand .card .skill-line,body:not(.front-screen) #board #handPanel #hand .card .pose-note{order:3;flex:none;line-height:1.15;font-size:11px;min-height:0;-webkit-line-clamp:2}
+body:not(.front-screen) #board #handPanel #hand .card:not(.hand-raised) .type{font-size:8px}
+body:not(.front-screen) #board #handPanel #hand .card:not(.hand-raised) .cname{font-size:10px}
+body:not(.front-screen) #board #handPanel #hand .card:not(.hand-raised) .effect,body:not(.front-screen) #board #handPanel #hand .card:not(.hand-raised) .skill-line,body:not(.front-screen) #board #handPanel #hand .card:not(.hand-raised) .pose-note{display:none}
+body[data-hand-state=browse]:not(.front-screen) #board #handPanel #hand .card:focus-visible,body[data-hand-state=browse]:not(.front-screen) #board #handPanel #hand .card:hover:not(:active){z-index:90!important;transform:translate3d(var(--hand-x),calc(var(--hand-y) - 6px),0) rotate(0deg);box-shadow:0 10px 20px #54432b80}
+body[data-hand-state=closed]:not(.front-screen) #board #handPanel #hand .card:is(:hover,:focus-visible){z-index:90!important;transform:translate3d(var(--hand-x),calc(var(--hand-y) - 6px),0) rotate(0deg)}
+body:not(.front-screen) #board #handPanel #hand .card.hand-picked{border-color:#9c803a;box-shadow:0 8px 18px #50412d66,0 0 0 2px #f4d38b;}
+body:not(.front-screen) #board #handPanel #actionPanel{display:none!important;}
+body[data-hand-state=selected]:not(.front-screen) #board #handPanel #actionPanel{
+ position:absolute; left:var(--actions-x,0); top:var(--actions-y,0); width:var(--actions-w,280px); max-height:var(--actions-max,200px); height:auto; min-height:0; display:block!important;
+ pointer-events:auto; z-index:101; margin:0; padding:9px; overflow:auto; background:#fff5dfee; color:#4b3924; border:1px solid #bca675; border-radius:15px; box-shadow:0 5px 16px #715b3b44; scrollbar-width:thin;
+ animation:hand-actions-in .2s ease-out;
+}
+@keyframes hand-actions-in{from{opacity:0;transform:translateX(-5px)}to{opacity:1;transform:none}}
+#handPanel #actionPanel h3{margin:0 0 4px;font-size:16px;line-height:1.15}
+#handPanel #actionPanel .actionlist{display:grid;grid-template-columns:1fr;gap:4px;margin:3px 0}
+#handPanel #actionPanel .actionlist button{min-height:32px;padding:6px 9px;border-radius:12px;line-height:1.15;text-align:left;overflow-wrap:anywhere;white-space:normal}
+#handPanel #actionPanel .action-preview{font-size:10px;line-height:1.15;display:block;margin-top:3px}
+#handPanel #actionPanel .hand-action-details{margin-top:5px;font-size:11px;color:#625239;border-top:1px solid #bca67555;padding-top:4px;}
+#handPanel #actionPanel .hand-action-details summary{cursor:pointer;font-weight:650;}
+#handPanel #actionPanel .action-reasons{font-size:10px;margin:3px 0;line-height:1.2;padding:4px}
+#handPanel #confluenceInfo{position:absolute;top:3px;left:8px;max-width:70%;pointer-events:auto;z-index:105;background:#fff2cb;box-shadow:0 2px 6px #806a4344;display:none}
+body[data-hand-state=browse] #handPanel #confluenceInfo:not([hidden]){display:block}
+#handToggle{background:transparent!important;justify-content:flex-start;align-items:flex-end;box-shadow:none!important;border:none;}
+#handToggle .dock-hand-label{position:absolute;left:6px;bottom:2px;z-index:1;align-items:flex-start;color:#5f4b30;font-size:10px;pointer-events:none}
+#handToggle .dock-hand-label b{display:none}#handToggle .dock-hand-label small{font-size:10px;color:#5f4b30;background:#fff2d6c9;border-radius:8px;padding:2px 6px}
+#handToggle .hand-chevron{display:none}
+#handPanel.has-cards~.game-dock #handToggle .dock-hand-label{bottom:1px;left:1px;}
+/* The underlying controls remain usable; the hand never contains other players' cards. */
+body.privacy:not(.decision-suspended.decision-viewer) #handPanel{visibility:hidden!important}
+body.privacy:not(.decision-suspended.decision-viewer) #handPanel *{visibility:hidden!important;pointer-events:none!important}
+@media (orientation:landscape) and (max-height:530px){
+ body:not(.front-screen) #board #handPanel #hand .card{padding:3px;gap:2px;border-radius:7px}
+ body:not(.front-screen) #board #handPanel #hand .card .type{font-size:8px}
+ body:not(.front-screen) #board #handPanel #hand .card .cname{font-size:11px}
+ body:not(.front-screen) #board #handPanel #hand .card .effect,body:not(.front-screen) #board #handPanel #hand .card .skill-line,body:not(.front-screen) #board #handPanel #hand .card .pose-note{font-size:9px;padding:1px 2px}
+ body:not(.front-screen) #board #handPanel #hand .card:not(.hand-raised) .cname{font-size:9px}
+ body[data-hand-state=selected]:not(.front-screen) #board #handPanel #actionPanel{padding:6px;border-radius:10px}
+ #handPanel #actionPanel h3{font-size:13px}#handPanel #actionPanel .actionlist button{font-size:11px;min-height:30px;padding:4px 6px}#handPanel #actionPanel .action-preview{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){body:not(.front-screen) #board #handPanel #hand .card{transition:none!important}#actionPanel{animation:none!important}}
+
+body[data-hand-state=browse] #hand.hand-overflow .card{touch-action:pan-x}
+@media (hover:none){body[data-hand-state=browse]:not(.front-screen) #board #handPanel #hand .card:hover:not(:focus-visible),body[data-hand-state=closed]:not(.front-screen) #board #handPanel #hand .card:hover:not(:focus-visible){transform:translate3d(var(--hand-x),var(--hand-y),0) rotate(var(--hand-r));z-index:var(--hand-z,1)!important}}
