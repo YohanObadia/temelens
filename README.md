@@ -60,3 +60,8 @@ Déployer à la racine en remplaçant les fichiers ; la clé de sauvegarde et le
 ## Exploration / Course au sommet
 
 Voir [README_SCORE_WEB.md](README_SCORE_WEB.md) pour les nouveaux presets et la validation de cette livraison.
+
+
+## Correctif de navigation — UI4
+
+Voir `REFONTE_NAVIGATION.md` pour les changements et les tests.

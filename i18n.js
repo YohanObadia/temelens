@@ -1,5 +1,10 @@
 /* Local UI translations. Canonical engine data and wire protocol remain French. */
 const UI_EN = {
+"décision en attente": "Decision pending",
+"reprendre la décision": "Resume decision",
+"choix conservé": "Choice preserved",
+"voir le plateau": "View board",
+"premier étage": "First floor",
 "temelens · laboratoire élémentaire": "TEMELENS · Elemental Laboratory",
 "ascension & ancrage": "ASCENT & ANCHORING",
 "laboratoire": "LABORATORY",

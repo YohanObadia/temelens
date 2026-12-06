@@ -1,0 +1,2 @@
+long hand swipe [2518, 643] 546
+PASS long hand, 6 players, 25 floors

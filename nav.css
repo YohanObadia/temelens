@@ -1,0 +1,41 @@
+/* One stable header and a separate, bounded disclosure; no flex wrapping on open. */
+body .top,body:not(.front-screen) .top,body.front-screen .top{
+ position:relative;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;min-height:48px;height:auto;
+ padding:3px max(8px,env(safe-area-inset-right)) 3px max(8px,env(safe-area-inset-left));overflow:visible;z-index:32;
+}
+body .top .brand{flex:0 1 auto;min-width:0;white-space:nowrap;}
+body .top .version{margin-left:auto;white-space:nowrap;}
+body .top .top-actions,body:not(.front-screen).mobile-menu-open .top .top-actions,body.mobile-menu-open .top .top-actions{
+ display:flex;flex:0 0 auto;flex-wrap:nowrap;align-items:center;align-self:center;justify-content:flex-end;gap:5px;margin-left:auto;
+ padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;max-width:none;position:static;
+}
+body .top .top-actions > button,body:not(.front-screen) .top .top-actions > button:is(.quiet,.outline,#mobileMenu){
+ box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;
+ height:40px;min-height:40px;min-width:40px;padding:0 12px;font-size:12px;line-height:1;white-space:nowrap;
+ color:#58472f;background:#fbf2da;border:1px solid #c5b28a;border-radius:20px;box-shadow:none;
+}
+body.front-screen .top .top-actions #journalToggle{display:none!important}
+body .top .top-actions > button[aria-expanded=true]{background:#e8d5a5;border-color:#967a4a;}
+body .top .top-actions > button:focus-visible,.top-menu-panel button:focus-visible{outline:2px solid #876730;outline-offset:1px}
+.nav-icon{width:20px;height:20px;flex:none;display:block;pointer-events:none}
+.top-menu-panel[hidden],.top-menu-panel button[hidden]{display:none!important}
+.top-menu-panel{position:absolute;top:calc(100% + 4px);right:max(8px,env(safe-area-inset-right));z-index:2;
+ width:min(340px,calc(100vw - 20px));max-height:calc(100dvh - 60px - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;
+ padding:8px;border:1px solid #bba475;border-radius:15px;background:#fbf1da;color:#58472f;box-shadow:0 6px 20px #67523955;scrollbar-width:thin;
+}
+body:not(.front-screen) .top-menu-panel{right:var(--decision-right,25vw);width:min(340px,var(--decision-width,70vw))}
+.menu-language{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 6px;margin-bottom:6px;border-bottom:1px solid #d6c6a5;font-size:13px;font-weight:650}
+body .top-menu-panel .language-switch{display:flex;gap:3px;padding:0;background:none;border:0;}
+body .top-menu-panel .language-switch button{width:44px;height:40px;min-width:44px;min-height:40px;padding:0;border:1px solid #c5b28a;border-radius:18px;background:#fff8e6;color:#58472f;font-size:12px;}
+body .top-menu-panel .language-switch button[aria-pressed=true]{background:#65784e;color:#fff7de;border-color:#65784e}
+.menu-commands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;}
+body .top-menu-panel .menu-commands button{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;min-width:0;margin:0;padding:5px 7px;border:1px solid #c5b28a;border-radius:14px;background:#fff8e6;color:#58472f;font-size:12px;line-height:1.2;text-align:center;white-space:normal;overflow-wrap:anywhere;}
+body .top-menu-panel button:hover:not(:disabled){background:#f0dfb8;border-color:#967a4a;}
+body .top-menu-panel .language-switch button[aria-pressed=true]:hover{background:#65784e;color:#fff7de}
+@media (max-width:1000px),(pointer:coarse){
+ body .top,body:not(.front-screen) .top,body.front-screen .top{height:45px;min-height:45px;flex-shrink:0;padding-top:2px;padding-bottom:2px;}
+ body .top .brand small,body .top .version{display:none;}
+ body .top .top-actions > button,body:not(.front-screen) .top .top-actions > button:is(.quiet,.outline,#mobileMenu){width:44px;min-width:44px;height:40px;min-height:40px;padding:0;}
+ .top-actions .nav-label{display:none}
+}
+@media (orientation:portrait){body:not(.front-screen) .top-menu-panel{right:8px;width:min(340px,calc(100vw - 16px));}}

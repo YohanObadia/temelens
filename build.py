@@ -2,7 +2,7 @@ from pathlib import Path
 import sys, re
 root=Path(__file__).resolve().parent
 p=(root/'index.html').read_text(encoding='utf-8')
-for css in ['style.css','fantasy.css','hand.css']:
+for css in ['style.css','fantasy.css','hand.css','ui-audit.css','nav.css']:
     p=re.sub(r'<link rel="stylesheet" href="'+re.escape(css)+r'[^"]*">',lambda _: '<style>\n'+(root/css).read_text(encoding='utf-8')+'\n</style>',p)
 for f in ['i18n.js','catalogue.js','variants.js','engine.js','experimental.js','agents.js','art.js','assets-map.js','ui-rules.js','network.js','ux.js','mobile.js','app.js']:
     p=re.sub(r'<script src="'+re.escape(f)+r'[^"]*"></script>',lambda _:'<script>\n'+(root/f).read_text(encoding='utf-8').replace('</script>','<\\/script>')+'\n</script>',p)

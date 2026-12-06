@@ -1,0 +1,21 @@
+START 1366 768 [37, 40, 20, 24, 42, 39, 0, 4] []
+SELECT Flamio ?
+Invoquer · +1 affinité
+Étage prévu 0 → 0 (avant effets d'arrivée).
+Recycler · piocher un po
+EXEC [0] False
+PASS 1366 768
+START 780 360 [34, 25, 39, 33, 21, 20, 0, 4] []
+SELECT Flamio ?
+Invoquer · +1 affinité
+Étage prévu 0 → 0 (avant effets d'arrivée).
+Recycler · piocher un po
+EXEC [0] False
+PASS 780 360
+START 932 430 [22, 35, 21, 34, 30, 37, 0, 4] []
+SELECT Flamio ?
+Invoquer · +1 affinité
+Étage prévu 0 → 0 (avant effets d'arrivée).
+Recycler · piocher un po
+EXEC [0] False
+PASS 932 430

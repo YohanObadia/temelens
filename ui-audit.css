@@ -1,0 +1,89 @@
+/* Overlay and touch audit. Never cover the tower with transient UI. */
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media (orientation:landscape){
+ body:not(.front-screen) #modal[open]{position:fixed;inset:auto;left:var(--decision-left,8px);top:50%;transform:translateY(-50%);margin:0;width:min(760px,var(--decision-width,70vw));max-width:var(--decision-width,70vw);max-height:calc(100dvh - max(16px,env(safe-area-inset-top)) - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;border-radius:16px;scrollbar-width:thin}
+ body:not(.front-screen) #modal::backdrop{background:rgba(60,48,30,.14);backdrop-filter:none}
+ body:not(.front-screen).privacy #modal::backdrop{background:rgba(48,40,25,.75)}
+ body:not(.front-screen) #modal .language-dialog-bar{display:none}
+ body:not(.front-screen) #modal .modalwrap{padding:10px 12px 12px}
+ body:not(.front-screen) #modal .modal-tools{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:nowrap;background:#fbf1da;border-bottom:1px solid #d9c8a4;margin:-10px -12px 8px;padding:6px 12px;box-shadow:0 2px 3px #8e744411}
+ body:not(.front-screen) #modal .modal-tools button{min-height:40px;padding:6px 12px;border-radius:20px;white-space:nowrap;font-size:12px;background:#fff8e6;color:#5d472a;border-color:#bca675}
+ body:not(.front-screen) #modal .modal-tools small{font-size:11px;color:#75603d}
+ body:not(.front-screen) #modal .decision-context{background:#f4ead1;border-color:#d6c6a5;padding:7px 9px;margin:6px 0;font-size:12px;line-height:1.35;gap:3px}
+ body:not(.front-screen) #modal .choice-context{background:#f7ecd4;border-color:#d6c6a5;padding:4px 8px;margin:5px 0}
+ body:not(.front-screen) #modal .choice-context summary{padding:7px 0;min-height:30px}
+ body:not(.front-screen) #modal .opening-floor{grid-column:1/-1;display:flex;align-items:center;gap:7px;padding:5px 8px;border:1px solid color-mix(in srgb,var(--c) 55%,#c9b17c);border-radius:11px;background:color-mix(in srgb,var(--c) 12%,#fff5dc);color:#4d3e2d;font-size:12px;line-height:1.25}
+ .opening-floor svg{width:20px;height:20px;color:var(--c);flex:none}
+ body:not(.front-screen) #modal .choices{margin-top:7px;gap:6px}
+ body:not(.front-screen) #modal .choices:not(.card-choices){grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+ body:not(.front-screen) #modal .choice-option:not(.card-choice){min-height:44px!important;align-items:center!important;padding:7px 10px!important;border-radius:12px}
+ body:not(.front-screen) #modal .choice-option .choice-content{min-width:0;overflow-wrap:anywhere}
+ body:not(.front-screen) #modal .modalactions{gap:6px;margin-top:8px;position:sticky;bottom:0;background:#fbf1da;padding:6px 0 2px;z-index:4}
+ body:not(.front-screen) #modal .modalactions button{min-height:42px;flex:1 1 135px;border-radius:14px;white-space:normal;overflow-wrap:anywhere}
+ body:not(.front-screen) #modal .modalhead button,body:not(.front-screen) #modal #revealChoice,body:not(.front-screen) #modal #passReady,body:not(.front-screen) #modal #tradeReady{min-height:44px}
+ /* The resume control replaces disabled game actions in their existing dock; no overlay. */
+ body:not(.front-screen) #pendingDecision[hidden]{display:none!important}
+ body:not(.front-screen) #pendingDecision:not([hidden]){position:relative;inset:auto!important;transform:none;width:auto;max-width:100%;display:flex;flex:0 0 auto;align-items:center;justify-content:flex-end;gap:7px;border:0;background:none;box-shadow:none;padding:0;margin:0;color:#685232;z-index:15}
+ body:not(.front-screen).decision-suspended .game-dock .sidebuttons,body:not(.front-screen).decision-suspended .game-dock #endBtn{display:none!important}
+ body:not(.front-screen) #resumeDecision{min-height:42px;font-size:12px;line-height:1.2;padding:6px 13px;border-radius:22px;max-width:100%;white-space:normal;background:linear-gradient(#f6e5b7,#dec38a);color:#5d4323;border-color:#b49961;box-shadow:0 2px 5px #8e744433}
+ .decision-pause-label{font-size:11px;font-weight:650;max-width:75px;line-height:1.2}
+ /* Guide, journal and transient notices share the same exclusion zone. */
+ body:not(.front-screen) .guide-panel{inset:8px var(--decision-right,25vw) calc(var(--dock-height) + 10px) auto!important;width:min(430px,var(--decision-width,70vw));max-width:var(--decision-width,70vw)}
+ body:not(.front-screen) .land-drawer{right:var(--decision-right,25vw);width:min(520px,var(--decision-width,70vw));max-width:var(--decision-width,70vw)}
+ body:not(.front-screen) #toast:not(:empty),body:not(.front-screen).decision-suspended #toast:not(:empty){left:calc(var(--decision-left,8px) + var(--decision-width,70vw)/2);bottom:calc(var(--dock-height) + 8px);max-width:calc(var(--decision-width,70vw) - 16px);max-height:64px;overflow:auto;padding:6px 9px;pointer-events:none}
+ body:not(.front-screen) #mobileNotice{left:var(--decision-left,8px);right:auto;max-width:var(--decision-width,70vw)}
+}
+@media (orientation:landscape) and (max-height:530px){
+ body:not(.front-screen){--dock-height:49px}
+ body:not(.front-screen) .game-dock .sidebuttons button,body:not(.front-screen) .game-dock #endBtn{min-height:42px;font-size:12px;line-height:1.15;padding:5px 8px}
+ body:not(.front-screen) #resumeDecision{min-height:44px;max-width:180px}
+ .decision-pause-label{display:none}
+ body:not(.front-screen) .top-actions :is(.quiet,.outline,#mobileMenu){min-height:34px;font-size:11px;padding:4px 7px}
+ body:not(.front-screen) #modal .modal-tools button{min-height:40px}
+ body:not(.front-screen) #modal .modalwrap h2{font-size:16px;line-height:1.2;margin:4px 0 5px}
+ body:not(.front-screen) #modal .modalwrap p{font-size:12px;line-height:1.3}
+ body:not(.front-screen) #modal .card-choices{grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr))}
+ body:not(.front-screen) #modal .decision-card-face.card{max-width:94px}
+ body:not(.front-screen) #modal .choice-option .choice-content b{font-size:11px;line-height:1.25}
+ #handPanel #actionPanel .actionlist button{min-height:40px;font-size:12px;padding:5px 8px}
+ #handPanel #actionPanel .hand-action-details summary{min-height:36px;padding:8px 0;line-height:1.25}
+ .drawer-head button,.guide-head button{min-height:40px;min-width:44px}
+ /* Three compact navigation controls must remain usable without consuming the route. */
+ body:not(.front-screen) .tower-nav button{min-height:28px!important;font-size:9px!important;padding:3px!important;flex:1 1 auto}
+}
+/* Explicit non-overlapping scroll area and fixed controls. */
+.nav-short{display:none}
+@media (orientation:landscape){
+ body:not(.front-screen) #modal:has(.decision-scroll){overflow:hidden}
+ body:not(.front-screen) #modal .modalwrap:has(.decision-scroll){display:flex;flex-direction:column;max-height:calc(100dvh - max(18px,env(safe-area-inset-top)) - env(safe-area-inset-bottom));padding:0;min-height:0;overflow:hidden}
+ body:not(.front-screen) #modal .modalwrap:has(.decision-scroll)>.modal-tools{position:relative;top:auto;flex:none;margin:0;padding:5px 12px;box-shadow:none}
+ body:not(.front-screen) #modal .decision-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px 12px 12px;scrollbar-width:thin;scroll-padding-block:6px;flex:0 1 auto}
+ body:not(.front-screen) #modal .decision-scroll .modalactions{position:static}
+ body:not(.front-screen) #modal .decision-footer{flex:none;position:relative;bottom:auto;margin:0;border-top:1px solid #d9c8a4;padding:6px 12px;background:#fbf1da}
+}
+@media (orientation:landscape) and (max-height:530px){
+ body:not(.front-screen) #modal .modalwrap:has(.decision-scroll)>.modal-tools{padding:3px 10px}
+ body:not(.front-screen) #modal .decision-scroll{padding:6px 10px 9px}
+ body:not(.front-screen) #modal .decision-footer{padding:5px 10px}
+ body:not(.front-screen) #modal .opening-choices>.opening-floor{grid-column:1/3;min-height:42px}
+ body:not(.front-screen) #modal .opening-choices>.keep-powers{grid-column:3/-1;min-height:42px!important}
+ body:not(.front-screen) #modal .opening-choices>.card-choice .choice-content b{font-size:10px}
+ body:not(.front-screen) #modal .opening-choices .decision-card-face.card{max-width:83px}
+ body:not(.front-screen) #modal .decision-scroll .eyebrow{font-size:9px;line-height:1.1}
+ body:not(.front-screen) #modal .decision-scroll .decision-context{font-size:11px}
+ body:not(.front-screen) .tower-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ body:not(.front-screen) .tower-nav #towerDistance{grid-column:1/-1}
+ body:not(.front-screen) .tower-nav button{min-width:0;width:100%;min-height:32px!important;font-size:15px!important;line-height:1;padding:3px!important}
+ .tower-nav .nav-long{display:none}.tower-nav .nav-short{display:inline}
+}
+@media(orientation:landscape) and (max-width:560px){body:not(.front-screen) #modal .opening-choices>.opening-floor,body:not(.front-screen) #modal .opening-choices>.keep-powers{grid-column:1/-1}}
+@media (orientation:landscape){
+ body:not(.front-screen) #modal[open]{top:0;bottom:0;transform:none;margin-block:auto;height:fit-content}
+}
+@media (orientation:landscape) and (max-height:530px){
+ body:not(.front-screen) #towerNav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ body:not(.front-screen) #towerNav button{min-width:0;width:100%;min-height:32px!important}
+ body:not(.front-screen) #modal .opening-choices>.card-choice .choice-content{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ body:not(.front-screen) #modal .opening-choices>.card-choice{position:relative;min-height:0!important;padding:5px!important}
+ body:not(.front-screen) #modal .opening-choices>.card-choice .decision-card-face{margin:auto}
+}
