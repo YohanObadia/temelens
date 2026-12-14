@@ -1,0 +1,19 @@
+PASS CSV final : 58 cartes, quantités, forces et seuils Avancé unifiés dans tous les modes
+PASS deck discovery
+PASS deck advanced
+PASS deck epopee
+PASS Brasier normal, minimum, défausse
+PASS Brasier renforcé même adversaire
+PASS Récupération normale défausse finale
+PASS Récupération renforcée
+PASS Confluence cumul et ultime
+PASS Ondulo + Aquino, choix D3 unique
+PASS Ondulo D3 : exactement une créature et un pouvoir
+PASS Lianes, permutation intégrale et expiration différée en défausse
+PASS défense contre destruction
+SMOKE discovery 1 turns 23 actions 72 winner 1
+SMOKE discovery 2 turns 18 actions 47 winner 2
+SMOKE advanced 1 turns 37 actions 89 winner 0
+SMOKE advanced 2 turns 48 actions 107 winner 2
+SMOKE epopee 1 turns 69 actions 170 winner 1
+SMOKE epopee 2 turns 54 actions 146 winner 2

@@ -12,26 +12,26 @@ body .top .top-actions,body:not(.front-screen).mobile-menu-open .top .top-action
 body .top .top-actions > button,body:not(.front-screen) .top .top-actions > button:is(.quiet,.outline,#mobileMenu){
  box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;
  height:40px;min-height:40px;min-width:40px;padding:0 12px;font-size:12px;line-height:1;white-space:nowrap;
- color:#58472f;background:#fbf2da;border:1px solid #c5b28a;border-radius:20px;box-shadow:none;
+ color:#cbc8e0;background:#141425;border:1px solid #3b355f;border-radius:20px;box-shadow:none;
 }
 body.front-screen .top .top-actions #journalToggle{display:none!important}
-body .top .top-actions > button[aria-expanded=true]{background:#e8d5a5;border-color:#967a4a;}
-body .top .top-actions > button:focus-visible,.top-menu-panel button:focus-visible{outline:2px solid #876730;outline-offset:1px}
+body .top .top-actions > button[aria-expanded=true]{background:#18172b;border-color:#3b355f;}
+body .top .top-actions > button:focus-visible,.top-menu-panel button:focus-visible{outline:2px solid #312c4e;outline-offset:1px}
 .nav-icon{width:20px;height:20px;flex:none;display:block;pointer-events:none}
 .top-menu-panel[hidden],.top-menu-panel button[hidden]{display:none!important}
 .top-menu-panel{position:absolute;top:calc(100% + 4px);right:max(8px,env(safe-area-inset-right));z-index:2;
  width:min(340px,calc(100vw - 20px));max-height:calc(100dvh - 60px - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;
- padding:8px;border:1px solid #bba475;border-radius:15px;background:#fbf1da;color:#58472f;box-shadow:0 6px 20px #67523955;scrollbar-width:thin;
+ padding:8px;border:1px solid #3b355f;border-radius:15px;background:#141425;color:#cbc8e0;box-shadow:0 6px 20px #05061155;scrollbar-width:thin;
 }
 body:not(.front-screen) .top-menu-panel{right:var(--decision-right,25vw);width:min(340px,var(--decision-width,70vw))}
-.menu-language{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 6px;margin-bottom:6px;border-bottom:1px solid #d6c6a5;font-size:13px;font-weight:650}
+.menu-language{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 6px;margin-bottom:6px;border-bottom:1px solid #3b355f;font-size:13px;font-weight:650}
 body .top-menu-panel .language-switch{display:flex;gap:3px;padding:0;background:none;border:0;}
-body .top-menu-panel .language-switch button{width:44px;height:40px;min-width:44px;min-height:40px;padding:0;border:1px solid #c5b28a;border-radius:18px;background:#fff8e6;color:#58472f;font-size:12px;}
-body .top-menu-panel .language-switch button[aria-pressed=true]{background:#65784e;color:#fff7de;border-color:#65784e}
+body .top-menu-panel .language-switch button{width:44px;height:40px;min-width:44px;min-height:40px;padding:0;border:1px solid #3b355f;border-radius:18px;background:#131323;color:#cbc8e0;font-size:12px;}
+body .top-menu-panel .language-switch button[aria-pressed=true]{background:#2c2b50;color:#e5e3fa;border-color:#3b355f}
 .menu-commands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;}
-body .top-menu-panel .menu-commands button{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;min-width:0;margin:0;padding:5px 7px;border:1px solid #c5b28a;border-radius:14px;background:#fff8e6;color:#58472f;font-size:12px;line-height:1.2;text-align:center;white-space:normal;overflow-wrap:anywhere;}
-body .top-menu-panel button:hover:not(:disabled){background:#f0dfb8;border-color:#967a4a;}
-body .top-menu-panel .language-switch button[aria-pressed=true]:hover{background:#65784e;color:#fff7de}
+body .top-menu-panel .menu-commands button{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;min-width:0;margin:0;padding:5px 7px;border:1px solid #3b355f;border-radius:14px;background:#131323;color:#cbc8e0;font-size:12px;line-height:1.2;text-align:center;white-space:normal;overflow-wrap:anywhere;}
+body .top-menu-panel button:hover:not(:disabled){background:#161629;border-color:#3b355f;}
+body .top-menu-panel .language-switch button[aria-pressed=true]:hover{background:#2c2b50;color:#e5e3fa}
 @media (max-width:1000px),(pointer:coarse){
  body .top,body:not(.front-screen) .top,body.front-screen .top{height:45px;min-height:45px;flex-shrink:0;padding-top:2px;padding-bottom:2px;}
  body .top .brand small,body .top .version{display:none;}
@@ -41,8 +41,8 @@ body .top-menu-panel .language-switch button[aria-pressed=true]:hover{background
 @media (orientation:portrait){body:not(.front-screen) .top-menu-panel{right:8px;width:min(340px,calc(100vw - 16px));}}
 
 .lap-indicator{font-size:.67em;margin-left:2px;color:inherit;font-weight:800} #lightStepBtn[hidden],#epopeeSize[hidden]{display:none!important} #lightStepBtn{white-space:nowrap;min-height:36px;padding:4px 8px} .mode-cards{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
-/* V09.1 — keep the entire collection area above the collapsed hand. */
-body:not(.front-screen) #handPanel #actionPanel .pose-essential{display:block;color:#64421d;background:#f8e6bf;border-left:3px solid #b18b4e;border-radius:5px;margin:4px 0;padding:5px 7px;font-size:12px;line-height:1.25;font-weight:650}
+/* V09.1 : keep the entire collection area above the collapsed hand. */
+body:not(.front-screen) #handPanel #actionPanel .pose-essential{display:block;color:#cbc8e0;background:#161528;border-left:3px solid #3b355f;border-radius:5px;margin:4px 0;padding:5px 7px;font-size:12px;line-height:1.25;font-weight:650}
 @media (orientation:landscape) {
  body:not(.front-screen) #board .arena .collections:not(.collection-focus){align-content:start;}
  body:not(.front-screen) #board .arena .collections:not(.collection-focus) .skill-list{display:none}

@@ -1,0 +1,18 @@
+PASS deck discovery
+PASS deck advanced
+PASS deck epopee
+PASS Brasier normal, minimum, défausse
+PASS Brasier renforcé même adversaire
+PASS Récupération normale défausse finale
+PASS Récupération renforcée
+PASS Confluence cumul et ultime
+PASS Ondulo + Aquino, choix D3 unique
+PASS Ondulo D3 : exactement une créature et un pouvoir
+PASS Lianes, permutation intégrale et expiration
+PASS défense contre destruction
+SMOKE discovery 1 turns 23 actions 67 winner 1
+SMOKE discovery 2 turns 17 actions 61 winner 1
+SMOKE advanced 1 turns 41 actions 100 winner 1
+SMOKE advanced 2 turns 22 actions 50 winner 0
+SMOKE epopee 1 turns 57 actions 165 winner 2
+SMOKE epopee 2 turns 48 actions 97 winner 2

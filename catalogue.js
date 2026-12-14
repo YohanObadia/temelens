@@ -1,7 +1,7 @@
 // TEMELENS V2 · Catalogue V0.6. IDs identiques au simulateur Python.
 const ELEMENTS=['Feu','Eau','Nature','Roche','Foudre'];
-const COLORS=['#e96b52','#4ca8db','#83bf78','#d2aa70','#b19aef'];
-const DARK=['#6c2c26','#174a70','#28553e','#615035','#493477'];
+const COLORS=['#ff715d','#45c8ff','#64ec95','#b8bdcd','#ffe34e'];
+const DARK=['#572328','#153e62','#174a3b','#414755','#5c4816'];
 const MONSTERS=[['Flamio','Brazy','Pyrocorne','Drakou'],['Bublo','Aquino','Nautilo','Leviak'],['Poussy','Floriko','Moussor','Sylvar'],['Caillou','Rocobec','Granito','Titanroc'],['Zippy','Voltino','Fulgar','Tonnerox']].flat();
 const DESCRIPTIONS=['Renard de feu','Salamandre ardente','Bélier volcanique','Dragon de lave','Poisson-bulle','Loutre aquatique','Tortue marine','Dragon des océans','Pousse animée','Renard végétal','Créature de mousse','Gardien de la forêt','Galet vivant','Oiseau de pierre','Golem de granit','Colosse minéral','Souris électrique','Lièvre électrique','Rapace de foudre','Dragon des orages'];
 const [FIRE,STEAL,BURN,ERUP,WAVE,PASS,SWAP,INVERT,DRAW,RECOVER,BLOOM,MARKET,COAL,WALL,FORT,SHIELD,TRAP,DISARM,DASH,SUPER,SHORT,DUEL,NET]=Array.from({length:23},(_,i)=>20+i);

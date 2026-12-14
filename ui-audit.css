@@ -6,26 +6,26 @@
  body:not(.front-screen).privacy #modal::backdrop{background:rgba(48,40,25,.75)}
  body:not(.front-screen) #modal .language-dialog-bar{display:none}
  body:not(.front-screen) #modal .modalwrap{padding:10px 12px 12px}
- body:not(.front-screen) #modal .modal-tools{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:nowrap;background:#fbf1da;border-bottom:1px solid #d9c8a4;margin:-10px -12px 8px;padding:6px 12px;box-shadow:0 2px 3px #8e744411}
- body:not(.front-screen) #modal .modal-tools button{min-height:40px;padding:6px 12px;border-radius:20px;white-space:nowrap;font-size:12px;background:#fff8e6;color:#5d472a;border-color:#bca675}
- body:not(.front-screen) #modal .modal-tools small{font-size:11px;color:#75603d}
- body:not(.front-screen) #modal .decision-context{background:#f4ead1;border-color:#d6c6a5;padding:7px 9px;margin:6px 0;font-size:12px;line-height:1.35;gap:3px}
- body:not(.front-screen) #modal .choice-context{background:#f7ecd4;border-color:#d6c6a5;padding:4px 8px;margin:5px 0}
+ body:not(.front-screen) #modal .modal-tools{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:nowrap;background:#141425;border-bottom:1px solid #3b355f;margin:-10px -12px 8px;padding:6px 12px;box-shadow:0 2px 3px #05061111}
+ body:not(.front-screen) #modal .modal-tools button{min-height:40px;padding:6px 12px;border-radius:20px;white-space:nowrap;font-size:12px;background:#131323;color:#cbc8e0;border-color:#3b355f}
+ body:not(.front-screen) #modal .modal-tools small{font-size:11px;color:#b2add1}
+ body:not(.front-screen) #modal .decision-context{background:#151526;border-color:#3b355f;padding:7px 9px;margin:6px 0;font-size:12px;line-height:1.35;gap:3px}
+ body:not(.front-screen) #modal .choice-context{background:#151426;border-color:#3b355f;padding:4px 8px;margin:5px 0}
  body:not(.front-screen) #modal .choice-context summary{padding:7px 0;min-height:30px}
- body:not(.front-screen) #modal .opening-floor{grid-column:1/-1;display:flex;align-items:center;gap:7px;padding:5px 8px;border:1px solid color-mix(in srgb,var(--c) 55%,#c9b17c);border-radius:11px;background:color-mix(in srgb,var(--c) 12%,#fff5dc);color:#4d3e2d;font-size:12px;line-height:1.25}
+ body:not(.front-screen) #modal .opening-floor{grid-column:1/-1;display:flex;align-items:center;gap:7px;padding:5px 8px;border:1px solid color-mix(in srgb,var(--c) 55%,#3b355f);border-radius:11px;background:color-mix(in srgb,var(--c) 12%,#141424);color:#cbc8e0;font-size:12px;line-height:1.25}
  .opening-floor svg{width:20px;height:20px;color:var(--c);flex:none}
  body:not(.front-screen) #modal .choices{margin-top:7px;gap:6px}
  body:not(.front-screen) #modal .choices:not(.card-choices){grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
  body:not(.front-screen) #modal .choice-option:not(.card-choice){min-height:44px!important;align-items:center!important;padding:7px 10px!important;border-radius:12px}
  body:not(.front-screen) #modal .choice-option .choice-content{min-width:0;overflow-wrap:anywhere}
- body:not(.front-screen) #modal .modalactions{gap:6px;margin-top:8px;position:sticky;bottom:0;background:#fbf1da;padding:6px 0 2px;z-index:4}
+ body:not(.front-screen) #modal .modalactions{gap:6px;margin-top:8px;position:sticky;bottom:0;background:#141425;padding:6px 0 2px;z-index:4}
  body:not(.front-screen) #modal .modalactions button{min-height:42px;flex:1 1 135px;border-radius:14px;white-space:normal;overflow-wrap:anywhere}
  body:not(.front-screen) #modal .modalhead button,body:not(.front-screen) #modal #revealChoice,body:not(.front-screen) #modal #passReady,body:not(.front-screen) #modal #tradeReady{min-height:44px}
  /* The resume control replaces disabled game actions in their existing dock; no overlay. */
  body:not(.front-screen) #pendingDecision[hidden]{display:none!important}
- body:not(.front-screen) #pendingDecision:not([hidden]){position:relative;inset:auto!important;transform:none;width:auto;max-width:100%;display:flex;flex:0 0 auto;align-items:center;justify-content:flex-end;gap:7px;border:0;background:none;box-shadow:none;padding:0;margin:0;color:#685232;z-index:15}
+ body:not(.front-screen) #pendingDecision:not([hidden]){position:relative;inset:auto!important;transform:none;width:auto;max-width:100%;display:flex;flex:0 0 auto;align-items:center;justify-content:flex-end;gap:7px;border:0;background:none;box-shadow:none;padding:0;margin:0;color:#cbc8e0;z-index:15}
  body:not(.front-screen).decision-suspended .game-dock .sidebuttons,body:not(.front-screen).decision-suspended .game-dock #endBtn{display:none!important}
- body:not(.front-screen) #resumeDecision{min-height:42px;font-size:12px;line-height:1.2;padding:6px 13px;border-radius:22px;max-width:100%;white-space:normal;background:linear-gradient(#f6e5b7,#dec38a);color:#5d4323;border-color:#b49961;box-shadow:0 2px 5px #8e744433}
+ body:not(.front-screen) #resumeDecision{min-height:42px;font-size:12px;line-height:1.2;padding:6px 13px;border-radius:22px;max-width:100%;white-space:normal;background:linear-gradient(#161629,#1a192f);color:#cbc8e0;border-color:#3b355f;box-shadow:0 2px 5px #05061133}
  .decision-pause-label{font-size:11px;font-weight:650;max-width:75px;line-height:1.2}
  /* Guide, journal and transient notices share the same exclusion zone. */
  body:not(.front-screen) .guide-panel{inset:8px var(--decision-right,25vw) calc(var(--dock-height) + 10px) auto!important;width:min(430px,var(--decision-width,70vw));max-width:var(--decision-width,70vw)}
@@ -59,7 +59,7 @@
  body:not(.front-screen) #modal .modalwrap:has(.decision-scroll)>.modal-tools{position:relative;top:auto;flex:none;margin:0;padding:5px 12px;box-shadow:none}
  body:not(.front-screen) #modal .decision-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px 12px 12px;scrollbar-width:thin;scroll-padding-block:6px;flex:0 1 auto}
  body:not(.front-screen) #modal .decision-scroll .modalactions{position:static}
- body:not(.front-screen) #modal .decision-footer{flex:none;position:relative;bottom:auto;margin:0;border-top:1px solid #d9c8a4;padding:6px 12px;background:#fbf1da}
+ body:not(.front-screen) #modal .decision-footer{flex:none;position:relative;bottom:auto;margin:0;border-top:1px solid #3b355f;padding:6px 12px;background:#141425}
 }
 @media (orientation:landscape) and (max-height:530px){
  body:not(.front-screen) #modal .modalwrap:has(.decision-scroll)>.modal-tools{padding:3px 10px}
