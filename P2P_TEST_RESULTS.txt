@@ -1,0 +1,56 @@
+PASS Création / connexion, 3 humains, 3 sièges distincts
+PASS Mode Avancé synchronisé
+Choix initial, visibilité: 0 True
+Choix initial, visibilité: 1 True
+Choix initial, visibilité: 2 True
+PASS Main privée invité 1
+PASS Main privée invité 2
+PASS Paquet 137, démarrage et choix initiaux
+PASS Main privée invité 1
+PASS Main privée invité 2
+PASS Tour transmis à Bob, Claire ne peut pas jouer
+PASS Main privée invité 1
+PASS Main privée invité 2
+PASS Recyclage à distance synchronisé
+PASS Duel obligatoire : choix privé du joueur déplacé, deux adversaires
+PASS Reconnexion en plein duel, choix restauré
+PASS Main privée invité 1
+PASS Main privée invité 2
+PASS Duel obligatoire : choix de Claire et résultat unique, synchronisé
+PASS Main privée invité 1
+PASS Main privée invité 2
+PASS Deux duels consécutifs, décisions distantes et positions finales cohérentes
+PASS Rechargement invité : siège et main retrouvés
+PASS Main privée invité 1
+PASS Main privée invité 2
+PASS Réaction distante proposée hors de son tour
+PASS Main privée invité 1
+PASS Main privée invité 2
+PASS Rempart bloque le recul, réaction consommée et état cohérent
+PASS Main privée invité 1
+PASS Main privée invité 2
+PASS Leviak commandé par invité : rapprochement et une activation par tour
+PASS Rechargement hôte à l’arrêt : état complet et mains préservés
+PASS Main privée invité 1
+PASS Main privée invité 2
+PASS Aucune exception JavaScript : []
+
+--- Salon ---
+PASS Salon mobile : aucun débordement horizontal à 850 px
+PASS Salon : deux invités, ajout automatique d’une place humaine
+PASS Salon : pseudo de l’hôte synchronisé
+PASS Salon : capacité maximum de six participants
+PASS Salon : septième participant refusé sans duplication
+PASS Salon : déconnexion bloque le lancement
+PASS Salon : reconnexion même siège, pas de doublon
+PASS Salon : départ volontaire et retour accueil
+PASS Salon : réessai après libération d’une place
+PASS Salon : retrait d’un participant et réindexation synchronisée
+PASS P2P : partie à deux humains démarrée et sièges corrects
+PASS P2P : nouvel invité refusé pendant une partie
+PASS Salon : fermeture hôte explicite, pas de migration silencieuse
+PASS P2P : partie avec un humain et un robot
+PASS Aucune exception navigateur : []
+
+--- WebRTC natif ---
+DataChannel timeout; ICE gathering complete; connection state new on both peers. External DNS unavailable.

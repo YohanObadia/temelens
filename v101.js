@@ -8,14 +8,14 @@ const v101Mode=r=>r.mode==='discovery'?'discovery':'advanced';
 const v101Min=(r,c)=>V101_MAP.get(c)?.min??0;
 const v101Threshold=(r,c)=>V101_MAP.get(c)?.threshold??99;
 const v101OldNormalize=normalizeRules;
-normalizeRules=function(input={}){let mode=input.mode||'custom';let r=v101OldNormalize(input);return {...r,mode,preset:mode,energy_v09:mode!=='discovery',catalogue_size:6,architecture:mode==='discovery'?'K1':'K2',talents:mode==='discovery'?'C0':'C3',pose:mode==='discovery'?'E0':'E2a',skill_version:'v08',ascent:'D3',hybrid:false,resonance:false,collection_bonus:false,fire_reward:'off',rock_reward:'off',rock_ally_cards:'all',rock_ally:true,rock_ally_wide:false,rock_ally_host:14,rock_ally_threshold:3,rock_elan:'move',rock_rebuild:'off',rock_active:false,rock_intercept:false,native_rock:0,purify_ally:false,traps:false,combat:'free',silence:false,force:false,duels:true,trade:true,traque_force:true,traque_range:25,traque_fire_element:true,traque_defender_any:true,mode};};
+normalizeRules=function(input={}){let mode=input.mode||'custom';let r=v101OldNormalize(input);return {...r,height:mode==='epopee'?60:r.height,mode,preset:mode,energy_v09:true,catalogue_size:6,architecture:mode==='discovery'?'K1':'K2',talents:mode==='discovery'?'C0':'C3',pose:mode==='discovery'?'E0':'E2a',skill_version:'v08',ascent:'D3',hybrid:false,resonance:false,collection_bonus:false,fire_reward:'off',rock_reward:'off',rock_ally_cards:'all',rock_ally:true,rock_ally_wide:false,rock_ally_host:14,rock_ally_threshold:3,rock_elan:'move',rock_rebuild:'off',rock_active:false,rock_intercept:false,native_rock:0,purify_ally:false,traps:false,combat:'free',silence:false,force:false,duels:true,trade:true,traque_force:true,traque_range:25,traque_fire_element:true,traque_defender_any:true,mode};};
 const v101MakeSkills=makeSkills;
-makeSkills=function(r){let s=v101MakeSkills(r);const ids={1:['draw','attack'],2:['traque','immediate'],3:['cendres','attack'],5:['courant','immediate'],6:['maree','immediate'],7:['reflux','immediate'],9:['semence','anchor'],10:['greffe','immediate'],11:['symbiose','immediate'],13:['guard','guard'],14:['ally_guard','ally_guard'],15:['recover_sacrifice','sacrifice'],17:['draw','always'],18:['impulsion','immediate'],19:['surcharge','always'],100:['ferveur','immediate'],102:['escale','immediate'],104:['compost','immediate'],106:['fortification','immediate'],108:['relais','always']};return Object.entries(ids).map(([m,[effect,trigger]])=>{m=Number(m);let old=s.find(x=>x.monster===m)||{};let id=m===13?'rocobec_elan':old.id||'v101_'+m;SKILL_NAMES[id]??=CARDS[m].name;return {...old,id,monster:m,element:CARDS[m].e,threshold:V101_MAP.get(m).threshold,effect,trigger,maxActivations:1,silenceEligible:false}})};
+makeSkills=function(r){let s=v101MakeSkills(r);const ids={1:['draw','attack'],2:['traque','immediate'],3:['cendres','attack'],5:['courant','immediate'],6:['maree','immediate'],7:['attraction','immediate'],9:['semence','anchor'],10:['greffe','immediate'],11:['symbiose','immediate'],13:['guard','guard'],14:['ally_guard','ally_guard'],15:['recover_sacrifice','sacrifice'],17:['draw','always'],18:['impulsion','immediate'],19:['surcharge','always'],100:['ferveur','immediate'],102:['escale','immediate'],104:['compost','immediate'],106:['fortification','immediate'],108:['relais','always']};return Object.entries(ids).map(([m,[effect,trigger]])=>{m=Number(m);let old=s.find(x=>x.monster===m)||{};let id=m===13?'rocobec_elan':old.id||'v101_'+m;SKILL_NAMES[id]??=CARDS[m].name;if(m===7)SKILL_NAMES[id]='Attraction';return {...old,id,monster:m,element:CARDS[m].e,threshold:V101_MAP.get(m).threshold,effect,trigger,maxActivations:1,silenceEligible:false}})};
 const v101OldSkillText=skillText;skillText=function(s,r){return V101_MAP.has(s.monster)?v101Text(V101_MAP.get(s.monster).effect):v101OldSkillText(s,r)};
 const V101_BASE={};for(const k of ['initExperimental','beginExperimentalTurn','check','move','poseCosts','restoreAnchor','inertiaCandidates','duel','steal','rewardElement','payPose','refreshSkills','skillStatus'])V101_BASE[k]=Temelens.prototype[k];
 Object.assign(Temelens.prototype,{
  initExperimental(config,profiles){V101_BASE.initExperimental.call(this,config,profiles);for(let p of this.players){p.v101Lianes=[];p.v101ReactionOwn=false;p.v101ReactionOther=false;p.v101Attacked=false;p.v101RocoReady=false;}}
- ,copies(c){return V101_MAP.get(c)?.[v101Mode(this.config)]||0}
+ ,copies(c){return V101_MAP.get(c)?.advanced||0}
  ,strength(c){return V101_MAP.get(c)?.strength||0}
  ,collectionCap(){return 4}
  ,isSpecial(c){return V101_MAP.get(c)?.type==='SPÉCIALE'}
@@ -33,7 +33,36 @@ Object.assign(Temelens.prototype,{
  ,async react(target,kind,amount,attacker,allowThird=true,context={}){if(amount<=0)return 0;let q=this.players[target];if(target!==attacker)q.v101Attacked=true;amount=await this.passiveGuard(target,kind,amount,attacker);if(!amount)return 0;let order=[target,...this.players.map((_,j)=>j).filter(j=>j!==target&&j!==attacker)];for(let i of order){if(!this.v101CanReaction(i))continue;let p=this.players[i],opts=[{label:'Ne pas réagir',value:null}];for(let c of new Set(p.hand)){if(c===SHIELD||c===WALL&&kind==='recoil'||c===FORT&&kind==='destruction')opts.push({label:CARDS[c].name+' · '+(this.enhanced(i,c)?'renforcé':'normal'),card:c,value:c})}if(opts.length===1)continue;let c=await this.choose(i,'Protection de '+q.name,opts,{type:'reaction',kind,amount,target,attacker,sourceCard:this.flags.currentPower,...context});if(c===null)continue;let en=this.enhanced(i,c);this.v101UseReaction(i);this.markPower(i,c);this.remove(i,c);let left=c===SHIELD?0:Math.max(0,amount-(en?2:1));this.note(`${p.name} protège ${q.name} : ${amount} → ${left}.`);if(en&&left<amount)this.draw(i,c===SHIELD?2:1,CARDS[c].name);return allowThird?this.thirdParty(target,kind,left,attacker,context):left;}return allowThird?this.thirdParty(target,kind,amount,attacker,context):amount}
  ,inertiaCandidates(i=this.active){return V101_BASE.inertiaCandidates.call(this,i).filter(j=>this.v101CanReaction(j))}
  ,v101LianePenalty(i){return this.players.reduce((n,p,j)=>n+(j===i?0:(p.v101Lianes||[]).filter(x=>!x.exempt.includes(i)).reduce((a,x)=>a+x.amount,0)),0)}
- ,async move(i,delta,actor,source,depth=0,protect=true){let p=this.players[i],f=this.flags;let power=isPower(f.currentPower)&&source===CARDS[f.currentPower].name;let forcedDuel=f.currentPower===DUEL&&source==='duel';let byPower=power||forcedDuel;if(delta>0&&byPower){if(i!==actor&&protect&&!(await this.react(i,'forced_up',delta,actor,true,{source})))return 0;delta=Math.max(0,delta-this.v101LianePenalty(i));if(delta>0&&p.pos<this.height&&i===this.active&&i===actor&&f.v101Moves===1&&this.hasSkill(i,'impulsion'))delta++;}if(delta<0&&protect&&p.pos>0&&i!==actor)delta=-(await this.react(i,'recoil',Math.min(-delta,p.pos),actor,true,{source}));else if(delta<0&&i!==actor)p.v101Attacked=true;let n=await V101_BASE.move.call(this,i,delta,actor,source,depth,false);if(n>0&&byPower&&i===this.active&&i===actor)f.v101Moves++;if(n<0&&i!==actor&&actor===this.active&&!f.traqueTargets.includes(i))f.traqueTargets.push(i);return n}
+ ,async move(i,delta,actor,source,depth=0,protect=true){
+  let p=this.players[i],f=this.flags;let power=isPower(f.currentPower)&&source===CARDS[f.currentPower].name;let forcedDuel=f.currentPower===DUEL&&source==='duel'&&!this._arrivalDuelDepth;let byPower=power||forcedDuel;
+  if(delta>0&&i!==actor&&protect&&(byPower||source==='Leviak')&&!(await this.react(i,'forced_up',delta,actor,true,{source})))return 0;if(delta>0&&byPower){delta=Math.max(0,delta-this.v101LianePenalty(i));if(delta>0&&p.pos<this.height&&i===this.active&&i===actor&&f.v101Moves===1&&this.hasSkill(i,'impulsion'))delta++;}
+  if(delta<0&&protect&&p.pos>0&&i!==actor)delta=-(await this.react(i,'recoil',Math.min(-delta,p.pos),actor,true,{source}));else if(delta<0&&i!==actor)p.v101Attacked=true;
+  let old=p.pos,dst=Math.max(0,Math.min(this.height,old+delta)),n=dst-old;
+  if(!n){if(delta)this.note(`${p.name} reste à l’étage ${old} (${source} : limite du plateau).`);return 0;}
+  p.pos=dst;this.displacement(i,old,dst,actor,source);this.note(`${p.name} : ${old} → ${dst} (${source}).`);
+  if(n>0&&byPower&&i===this.active&&i===actor)f.v101Moves++;
+  if(n<0&&i!==actor&&actor===this.active&&!f.traqueTargets.includes(i))f.traqueTargets.push(i);
+  await this.arrive(i,actor,depth);return n;
+ }
+ ,async arrive(i,actor,depth=0){
+  let p=this.players[i],at=p.pos;if(at>p.record){p.record=at;if(i===this.active&&actor===i&&at<this.height)this.flags.explore=this.tile(i);}
+  let others=this.players.map((q,j)=>({q,j})).filter(({q,j})=>j!==i&&q.pos===at);if(!others.length)return;
+  // The departure has no elemental colour: both players have zero eligible force.
+  let root=!this._arrivalDuelDepth;this._arrivalDuelDepth=(this._arrivalDuelDepth||0)+1;
+  try{if(this._arrivalDuelDepth>128){this.fail('Enchaînement de duels non résolu.');throw Error(this.failure);}
+   let j=await this.choose(i,'Duel obligatoire : choisis ton adversaire',others.map(({q,j})=>({label:q.name,value:j})),{type:'arrival_duel',element:this.tile(i)});
+   let old=this.flags.inTraque;this.flags.inTraque=false;try{await this.duel(i,j,this.tile(i),false,false)}finally{this.flags.inTraque=old}
+  }finally{this._arrivalDuelDepth--;if(root)delete this._arrivalDuelDepth;}
+ }
+ ,async v09Swap(i,j,source){
+  let p=this.players[i],q=this.players[j],old=p.pos,dst=q.pos;if(old===dst)return false;
+  if(!await this.react(j,'swap',Math.abs(dst-old),i))return false;
+  p.pos=dst;q.pos=old;this.displacement(i,old,dst,i,CARDS[SWAP].name);this.displacement(j,dst,old,i,CARDS[SWAP].name);
+  this.note(`${p.name} échange sa position avec ${q.name} (${old} → ${dst} ; ${dst} → ${old}).`);
+  // Both positions change simultaneously; resolve arrivals in turn order, only if still there.
+  for(let k of [i,j].sort((a,b)=>(a-this.active+this.players.length)%this.players.length-(b-this.active+this.players.length)%this.players.length))if(this.players[k].pos===(k===i?dst:old))await this.arrive(k,i);
+  return true;
+ }
  ,async steal(i,j,k=1,protect=true,context={}){if(i!==j)this.players[j].v101Attacked=true;let n=await V101_BASE.steal.call(this,i,j,k,protect,context);if(n&&i===this.active&&!this.flags.traqueTargets.includes(j))this.flags.traqueTargets.push(j);return n}
  ,async duel(i,j,e,forced=false,en=false){if(i!==j)this.players[j].v101Attacked=true;return V101_BASE.duel.call(this,i,j,e,forced,en)}
  ,poseCosts(i,c){let out=V101_BASE.poseCosts.call(this,i,c);if(this.isSpecial(c)&&this.config.talents==='C3'&&this.hasSkill(i,'greffe')){let p=this.players[i],own=p.col.filter(x=>CARDS[x].e===CARDS[c].e);if(p.col.includes(c))return [];let repl=own.length<4?[null]:[];if(this.config.architecture==='K2')repl.push(...own);for(let replace of repl)for(let sacrifice of new Set(p.hand.filter(isPower)))out.push({replace,sacrifice,greffe:false})}return out}
@@ -47,7 +76,7 @@ Object.assign(Temelens.prototype,{
  else if(c===COAL)power(c,'Lianes : ralentir les adversaires');
  else if(c===FIRE||c===WAVE){for(let j=0;j<this.players.length;j++){let q=this.players[j];if(q.pos>0)power(c,'Reculer '+q.name+' de '+(en?2:1),c===WAVE?[j,-1]:j);if(c===WAVE&&q.pos<this.height)power(c,'Avancer '+q.name+' de '+(en?2:1),[j,1])}}
  else if([STEAL,ERUP,CAT].includes(c)){for(let {q,j} of others)if(c===CAT?q.pos>0:q.hand.length||c===ERUP&&en&&q.pos>0)power(c,d.name+' · '+q.name,j)}
- else if(c===SWAP||c===TSU){for(let {q,j} of others){let gap=Math.abs(q.pos-p.pos);if(gap>0&&gap<=(c===SWAP?en?4:2:en?10:4)){power(c,'Échanger avec '+q.name,j);if(c===SWAP&&this.usableSkill(i,'reflux'))add('reflux',c,'Rejoindre '+q.name+' sans échange',j)}}}
+ else if(c===SWAP||c===TSU){for(let {q,j} of others){let gap=Math.abs(q.pos-p.pos);if(gap>0&&gap<=(c===SWAP?en?4:2:en?10:4)){power(c,'Échanger avec '+q.name,j);}}}
  else if(c===BLOOM){for(let x of es)if(this.monsters[x].length)power(c,'Floraison · '+ELEMENTS[x],x);}
  else if(c===MARKET){for(let m of new Set(p.hand.filter(isMonster)))for(let x of es)if(this.monsters[x].length)power(c,CARDS[m].name+' → '+ELEMENTS[x],[m,x])}
  else if(c===REN){let xs=this.v09SpeciesElements(i);for(let x of xs){if(!en||xs.length===1)power(c,'Renaissance · '+ELEMENTS[x],[x]);else for(let y of xs)if(y>x)power(c,'Renaissance · '+ELEMENTS[x]+' + '+ELEMENTS[y],[x,y])}}
@@ -59,19 +88,19 @@ Object.assign(Temelens.prototype,{
  }
  if(this.hasSkill(i,'symbiose')&&f.sylvarColor===null)for(let e of es)add('sylvar',null,'Sylvar · +1 '+ELEMENTS[e],e);
  if(this.usableSkill(i,'traque')&&p.hand.some(m=>isMonster(m)&&CARDS[m].e===0))for(let j of new Set(f.traqueTargets))if(j!==i)add('traque',null,'Pyrocorne · duel Feu contre '+this.players[j].name,j);
- if(!f.duel&&this.tile(i)>=0&&p.hand.some(m=>isMonster(m)&&CARDS[m].e===this.tile(i)))for(let {q,j} of others)if(q.pos===p.pos)add('duel',null,'Duel gratuit · '+q.name,j);return A}
- ,async extraAction(i,a){let p=this.players[i],f=this.flags,c=a.c;if(a.type==='sylvar'){f.sylvarColor=a.arg;return true}if(a.type==='recycle'){this.remove(i,c);f.v101Recycle++;if(a.arg===null)this.draw(i,1,'recyclage');else await this.hunt(i,a.arg,'recyclage');return true}if(a.type==='fortify'){this.remove(i,c);await this.move(i,1,i,'Silexo');return true}if(a.type==='traque'){this.useSkill(i,'traque');f.inTraque=true;try{await this.duel(i,a.arg,0)}finally{f.inTraque=false}return true}if(a.type==='reflux'){this.useSkill(i,'reflux');this.markPower(i,c);this.remove(i,c);f.currentPower=c;await this.move(i,this.players[a.arg].pos-p.pos,i,CARDS[c].name);return true}return false}
+ if(this.usableSkill(i,'attraction'))for(let {q,j} of others)if(q.pos!==p.pos)add('attraction',null,'Leviak · rapprocher '+q.name+' de 1 étage',j);return A}
+ ,async extraAction(i,a){let p=this.players[i],f=this.flags,c=a.c;if(a.type==='sylvar'){f.sylvarColor=a.arg;return true}if(a.type==='recycle'){this.remove(i,c);f.v101Recycle++;if(a.arg===null)this.draw(i,1,'recyclage');else await this.hunt(i,a.arg,'recyclage');return true}if(a.type==='fortify'){this.remove(i,c);await this.move(i,1,i,'Silexo');return true}if(a.type==='traque'){this.useSkill(i,'traque');f.inTraque=true;try{await this.duel(i,a.arg,0)}finally{f.inTraque=false}return true}if(a.type==='attraction'){this.useSkill(i,'attraction');await this.move(a.arg,Math.sign(p.pos-this.players[a.arg].pos),i,'Leviak');return true}return false}
  ,async power(i,c,arg){let p=this.players[i],f=this.flags,d=CARDS[c],en=this.enhanced(i,c);if(this.aff(i,d.e)<v101Min(this.config,c))throw Error('Énergie insuffisante');f.currentPower=c;this.auditEvent('power',{player:i,card:c,arg,enhanced:en,affinity:this.aff(i,d.e)});this.markPower(i,c);this.remove(i,c);this.note(`${p.name} joue ${d.name}${en?' ★':''}.`);
  if(c===BURN){let [j,...ms]=arg,q=this.players[j];let left=await this.react(j,'destruction',ms.length,i,true,{monsters:ms});if(left>0){let selected=ms.slice();while(selected.length>left){let save=await this.choose(j,'Créature protégée',selected.map(m=>({label:CARDS[m].name,value:m,card:m})),{type:'protect_creature'});selected.splice(selected.indexOf(save),1)}for(let m of selected){q.col.splice(q.col.indexOf(m),1);this.discard(m)}f.effectiveAttacks++;if(!f.traqueTargets.includes(j))f.traqueTargets.push(j);await this.refreshSkills(j)}}
  else if(c===INVERT){f.energyBonus[arg]+=en?2:1;this.note(`Confluence : +${en?2:1} énergie ${ELEMENTS[arg]} ce tour.`)}
  else if(c===RECOVER){for(let n=0;n<(en?2:1)&&this.pd.length;n++){let x=await this.choose(i,'Récupération · choisir un pouvoir',[...new Set(this.pd)].map(x=>({label:CARDS[x].name,card:x,value:x})),{type:'recover_power'});this.pd.splice(this.pd.indexOf(x),1);p.hand.push(x)}}
  else if(c===COAL){this.pending.splice(this.pending.lastIndexOf(c),1);let x={amount:en?2:1,exempt:[]};p.v101Lianes.push(x);for(let j=0;j<this.players.length;j++)if(j!==i&&!await this.react(j,'lianes',1,i,true,{sourceCard:COAL}))x.exempt.push(j)}
  else if(c===FIRE)await this.move(arg,en?-2:-1,i,d.name);
- else if(c===WAVE){let [j,sign]=arg,before=this.players[j].pos;await this.move(j,sign*(en?2:1),i,d.name);if(en&&j!==i&&before!==this.players[j].pos&&p.pos===this.players[j].pos)await this.steal(i,j)}
+ else if(c===WAVE){let [j,sign]=arg,before=this.players[j].pos,own=p.pos;let moved=await this.move(j,sign*(en?2:1),i,d.name);if(en&&j!==i&&moved&&before+moved===own)await this.steal(i,j)}
  else if(c===STEAL||c===ERUP){await this.steal(i,arg,c===STEAL&&en?2:1);if(c===ERUP&&en)await this.move(arg,-3,i,d.name)}
  else if(c===CAT){await this.move(arg,en?-3:-2,i,d.name);if(en)for(let j=0;j<this.players.length;j++)if(j!==i&&j!==arg)await this.move(j,-1,i,d.name)}
  else if(c===PASS){let n=1;if(en)for(let k=1;k<=3;k++)if(this.tiles[p.pos+k]===1){n=k;break}await this.routeMove(i,c,n)}
- else if(c===SWAP||c===TSU){let old=p.pos;if(await this.v09Swap(i,arg,d.name)){f.effectiveAttacks++;if(!f.traqueTargets.includes(arg))f.traqueTargets.push(arg);if(p.pos>old&&++f.v101Moves===2&&this.hasSkill(i,'impulsion'))await this.move(i,1,i,'Fulgar');}}
+ else if(c===SWAP||c===TSU){let old=p.pos,dst=this.players[arg].pos;if(await this.v09Swap(i,arg,d.name)){f.effectiveAttacks++;if(!f.traqueTargets.includes(arg))f.traqueTargets.push(arg);if(dst>old&&++f.v101Moves===2&&this.hasSkill(i,'impulsion'))await this.move(i,1,i,'Fulgar');}}
  else if(c===DRAW)this.draw(i,en?3:2,d.name);
  else if(c===BLOOM){let pile=this.monsters[arg],seen=[];for(let n=0;n<(en?4:3)&&pile.length;n++)seen.push(pile.pop());for(let n=0;n<(en?2:1)&&seen.length;n++){let x=await this.choose(i,'Floraison · garder une créature',[...new Set(seen)].map(x=>({label:CARDS[x].name,card:x,value:x})),{type:'hunt',element:arg});seen.splice(seen.indexOf(x),1);p.hand.push(x);p.stats.hunts++;}for(let x of seen)pile.unshift(x)}
  else if(c===MARKET){this.remove(i,arg[0]);for(let k=0;k<(en?2:1);k++)await this.hunt(i,arg[1],d.name)}
@@ -92,7 +121,7 @@ botScore=function(g,a){let i=g.active,p=g.players[i],c=a.c,en=isPower(c)&&g.enha
  if(a.type==='sylvar')return 2+p.hand.filter(x=>isPower(x)&&CARDS[x].e===a.arg).length;
  if(a.type==='recycle')return p.hand.length>1?(a.arg!==null&&isMonster(c)&&p.col.includes(c)?2:.45):-.5;
  if(a.type==='fortify')return p.pos+1>=g.height?100:.65;
- if(a.type==='traque')return 1.6;
+ if(a.type==='traque')return 1.6;if(a.type==='attraction'){let q=g.players[a.arg];return q.pos>p.pos?1.8:Math.abs(q.pos-p.pos)===1?1.1:0.15;}
  if(a.type==='collect'||a.type==='anchor'){let n=PROGRESSION[g.activeCount(i,CARDS[c].e)]||0;if(a.arg?.replace!=null)return -.5;return a.type==='collect'?(p.pos+n>=g.height?100:2+n):1+n*(p.hand.filter(isPower).length<3?1.2:.25)}
  if(c===BURN&&a.type==='power')return .9+(a.arg.length-1)*.8+g.players[j].pos/g.height;
  if(c===INVERT&&a.type==='power'){let b=en?2:1;return p.hand.some(x=>x!==c&&isPower(x)&&CARDS[x].e===a.arg&&((g.aff(i,a.arg)<v101Threshold(g.config,x)&&g.aff(i,a.arg)+b>=v101Threshold(g.config,x))||(g.aff(i,a.arg)<v101Min(g.config,x)&&g.aff(i,a.arg)+b>=v101Min(g.config,x))))?3:-2}
